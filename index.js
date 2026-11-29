@@ -16,8 +16,10 @@ import notificationRouter from "./api/notification.routes.js";
 import expediaLinkRouter from "./api/expediaLink.routes.js";
 import adminRouter from "./api/admin.routes.js";
 import healthRouter from "./api/health.routes.js";
+import archiveRouter from "./api/archive.routes.js";
 import { serveAdminHtml } from "./controllers/admin.controller.js";
 import startVisualCrossingCron from "./cron/visualCrossingCron.js";
+import startObsArchiveCron from "./cron/obsArchiveCron.js";
 import { errorHandler } from "./middleware/errorMiddleware.js";
 
 const publicDir = join(dirname(fileURLToPath(import.meta.url)), "public");
@@ -58,6 +60,7 @@ app.use("/api/notifications", notificationRouter);
 app.use("/api/expedia-links", expediaLinkRouter);
 app.use("/api/admin", adminRouter);
 app.use("/api/health", healthRouter);
+app.use("/api/archive", archiveRouter);
 app.get("/admin", serveAdminHtml);
 app.use("/admin", express.static(publicDir));
 
@@ -71,4 +74,6 @@ app.listen(port, () => {
 
   // Start Visual Crossing Cron Job
   startVisualCrossingCron();
+  // Observation archive stays unscheduled until ENABLE_OBS_ARCHIVE is "true".
+  startObsArchiveCron();
 });
