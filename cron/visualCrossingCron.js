@@ -8,6 +8,12 @@ import {
   finalizeForecastIngest,
   runScheduledFreshnessCheck,
 } from "../services/forecastMonitor.js";
+import {
+  exportForecastSnapshotDay,
+  pruneForecastSnapshots,
+  recordVisualCrossingIngest,
+} from "../services/forecastSnapshotArchive.js";
+import { mountainDayKey } from "../utils/forecastFreshness.js";
 
 const startVisualCrossingCron = () => {
   // Global Weather Data Update (averaged to ~6:30 UTC)
@@ -46,7 +52,10 @@ const startVisualCrossingCron = () => {
           resortId: resorts[index]?.resortId,
           resortName: resorts[index]?.resortName,
         }));
-        summary = await finalizeForecastIngest({ startedAt, settledResults });
+        summary = await recordVisualCrossingIngest({
+          startedAt,
+          settledResults,
+        });
       }
 
       console.log("✅ Global Visual Crossing weather data update completed.");
@@ -78,6 +87,33 @@ const startVisualCrossingCron = () => {
           );
         }
       }
+    }
+  }, {
+    timezone: "MST"
+  });
+
+  // Nightly gzip NDJSON of the day's snapshots. No Visual Crossing calls.
+  // Skips, and logs once, unless ARCHIVE_EXPORT_BUCKET and S3 credentials are set.
+  // Retention deletes nothing unless FORECAST_SNAPSHOT_RETENTION_DAYS is a positive integer.
+  cron.schedule("0 7 * * *", async () => {
+    const now = new Date();
+    const runDateMT = mountainDayKey(now);
+    console.log(`⏳ Exporting forecast snapshots for ${runDateMT}...`);
+    try {
+      await exportForecastSnapshotDay({ runDateMT, now });
+    } catch (err) {
+      console.error(
+        "ALERT forecast snapshot export failed:",
+        sanitizeForecastError(err)
+      );
+    }
+    try {
+      await pruneForecastSnapshots({ now });
+    } catch (err) {
+      console.error(
+        "ALERT forecast snapshot prune failed:",
+        sanitizeForecastError(err)
+      );
     }
   }, {
     timezone: "MST"

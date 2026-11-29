@@ -70,10 +70,12 @@ export async function finalizeForecastIngest({
   const summary = summarizeForecastBatch(settledResults);
   logIngestFailures(summary);
 
+  let ingestRunId = null;
   try {
-    await ForecastIngestRun.create(
+    const created = await ForecastIngestRun.create(
       buildIngestRunDocument({ startedAt, finishedAt: now, summary })
     );
+    ingestRunId = created?._id ?? null;
   } catch (err) {
     console.error(
       "ALERT forecast ingest could not persist run:",
@@ -93,7 +95,7 @@ export async function finalizeForecastIngest({
     );
   }
 
-  return summary;
+  return { ...summary, ingestRunId };
 }
 
 export async function getForecastFreshnessReport(now = new Date()) {
