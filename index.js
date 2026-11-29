@@ -19,6 +19,7 @@ import healthRouter from "./api/health.routes.js";
 import archiveRouter from "./api/archive.routes.js";
 import { serveAdminHtml } from "./controllers/admin.controller.js";
 import startVisualCrossingCron from "./cron/visualCrossingCron.js";
+import startObsArchiveCron from "./cron/obsArchiveCron.js";
 import { errorHandler } from "./middleware/errorMiddleware.js";
 
 const publicDir = join(dirname(fileURLToPath(import.meta.url)), "public");
@@ -73,4 +74,6 @@ app.listen(port, () => {
 
   // Start Visual Crossing Cron Job
   startVisualCrossingCron();
+  // Observation archive stays unscheduled until ENABLE_OBS_ARCHIVE is "true".
+  startObsArchiveCron();
 });

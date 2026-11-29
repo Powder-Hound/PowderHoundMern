@@ -679,7 +679,11 @@ describe("GET /api/archive/forecast", () => {
       routes,
       /archiveRouter\.get\(\s*"\/forecast",\s*verifyToken,\s*requireAdminCrm,\s*getForecastArchive/
     );
-    assert.equal(routes.match(/archiveRouter\.get\(/g).length, 1);
+    assert.equal(routes.match(/archiveRouter\.get\(/g).length, 2);
+    assert.match(
+      routes,
+      /archiveRouter\.get\("\/obs", verifyToken, requireAdminCrm, getObsArchive\)/
+    );
     assert.doesNotMatch(routes, /\/public/);
     assert.match(index, /app\.use\("\/api\/archive", archiveRouter\)/);
 

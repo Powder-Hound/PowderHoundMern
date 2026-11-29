@@ -1,6 +1,9 @@
 import { Resort } from "../models/resorts.model.js";
 import ResortWeatherData from "../models/resortWeatherData.model.js";
-import { ForecastIngestRun } from "../models/forecastIngestRun.model.js";
+import {
+  ForecastIngestRun,
+  FORECAST_INGEST_JOBS,
+} from "../models/forecastIngestRun.model.js";
 import { ForecastAlertDebounce } from "../models/forecastAlertDebounce.model.js";
 import {
   buildIngestRunDocument,
@@ -98,12 +101,20 @@ export async function finalizeForecastIngest({
   return { ...summary, ingestRunId };
 }
 
+/**
+ * Latest Visual Crossing ingest. obsArchive runs share forecastIngestRuns
+ * and must not become the freshness pointer.
+ */
+export const VISUAL_CROSSING_RUN_FILTER = {
+  job: { $ne: FORECAST_INGEST_JOBS.obsArchive },
+};
+
 export async function getForecastFreshnessReport(now = new Date()) {
   const [resortDocs, weatherRows, lastRun] = await Promise.all([
     Resort.find({}, { resortName: 1 }).lean(),
     ResortWeatherData.find({}, { resortId: 1, lastChecked: 1 }).lean(),
     ForecastIngestRun.findOne(
-      {},
+      VISUAL_CROSSING_RUN_FILTER,
       {
         startedAt: 1,
         finishedAt: 1,
