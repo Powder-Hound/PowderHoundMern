@@ -8,6 +8,7 @@ import {
 
 export const updateWeatherData = async (resorts, fetchFn, dataKey) => {
   const lastChecked = new Date();
+  const archive = [];
 
   console.log(`Starting weather data update for ${resorts.length} resorts...`);
 
@@ -86,6 +87,18 @@ export const updateWeatherData = async (resorts, fetchFn, dataKey) => {
         console.log(
           `Successfully updated weather data for resort: ${matchedResort.resortName}`
         );
+        if (dataKey === "visualCrossing" && Array.isArray(weatherData.archiveDays)) {
+          archive.push({
+            resortId: matchedResort._id,
+            units: uom,
+            point: {
+              lat: matchedResort.Latitude ?? null,
+              lon: matchedResort.Longitude ?? null,
+              elevM: null,
+            },
+            days: weatherData.archiveDays,
+          });
+        }
         return {
           resortId: matchedResort._id,
           resortName: matchedResort.resortName,
@@ -124,5 +137,6 @@ export const updateWeatherData = async (resorts, fetchFn, dataKey) => {
   return {
     success: summary.successes,
     failed: summary.failures,
+    archive,
   };
 };

@@ -5,6 +5,7 @@ import { getAllResorts } from "../utils/mongoResortHelper.js";
 import { updateWeatherData } from "../utils/updateWeatherData.js";
 import { sanitizeForecastError } from "../utils/forecastIngestSummary.js";
 import { fetchVisualCrossingAlerts } from "../services/weatherAlertService.js";
+import { recordVisualCrossingIngest } from "../services/forecastSnapshotArchive.js";
 import {
   STORM_ALERTS_LOCKED_MESSAGE,
   isPowderAlertCronEnabled,
@@ -44,11 +45,16 @@ export const updateAllVisualCrossingData = async (req, res) => {
         .send({ success: false, message: "No resorts found." });
     }
 
+    const startedAt = new Date();
     const results = await updateWeatherData(
       resorts,
       fetchVisualCrossing,
       "visualCrossing"
     );
+    await recordVisualCrossingIngest({
+      startedAt,
+      settledResults: [{ status: "fulfilled", value: results }],
+    });
 
     const successCount = results.success.length;
     const failedCount = results.failed.length;
@@ -56,7 +62,10 @@ export const updateAllVisualCrossingData = async (req, res) => {
     res.status(200).send({
       success: true,
       message: `Weather data update completed: ${successCount} succeeded, ${failedCount} failed.`,
-      results,
+      results: {
+        success: results.success,
+        failed: results.failed,
+      },
     });
   } catch (err) {
     console.error(
