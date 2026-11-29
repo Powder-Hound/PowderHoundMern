@@ -1,0 +1,7984 @@
+{
+  "source": "powalert-accuracy/data/accuracy.sqlite tables actuals and snotel_daily",
+  "window": {
+    "from": "2026-11-05",
+    "to": "2026-11-28"
+  },
+  "note": "The collector does not emit the incomplete local day. This export has no 2026-11-28 actuals; the last complete day is 2026-11-27. snotel_daily starts 2026-11-04 so the Nov 5 delta has a prior depth.",
+  "pilots": [
+    {
+      "key": "park-city",
+      "resortId": "66eb1b97cbd1c8aacee63a72",
+      "name": "Park City Mountain Resort",
+      "triplet": "814:UT:SNTL",
+      "method": "snwd_delta",
+      "match": "good",
+      "miles": 2.3
+    },
+    {
+      "key": "snowbird",
+      "resortId": "66eb1b97cbd1c8aacee63a70",
+      "name": "Snowbird",
+      "triplet": "766:UT:SNTL",
+      "method": "snwd_delta",
+      "match": "good",
+      "miles": 0.9
+    },
+    {
+      "key": "alta",
+      "resortId": "66eb1b97cbd1c8aacee63a6f",
+      "name": "Alta Ski Area",
+      "triplet": "1308:UT:SNTL",
+      "method": "snwd_delta",
+      "match": "good",
+      "miles": 0.2
+    },
+    {
+      "key": "brighton",
+      "resortId": "66eb1b97cbd1c8aacee63a73",
+      "name": "Brighton Resort",
+      "triplet": "366:UT:SNTL",
+      "method": "snwd_delta",
+      "match": "good",
+      "miles": 0.1
+    },
+    {
+      "key": "deer-valley",
+      "resortId": "66eb1b97cbd1c8aacee63a71",
+      "name": "Deer Valley Resort",
+      "triplet": "814:UT:SNTL",
+      "method": "snwd_delta",
+      "match": "moderate",
+      "miles": 3.0
+    },
+    {
+      "key": "vail",
+      "resortId": "66eb1b97cbd1c8aacee63a7d",
+      "name": "Vail",
+      "triplet": "842:CO:SNTL",
+      "method": "snwd_delta",
+      "match": "good",
+      "miles": 1.6
+    },
+    {
+      "key": "breckenridge",
+      "resortId": "66eb1b97cbd1c8aacee63a7c",
+      "name": "Breckenridge",
+      "triplet": "531:CO:SNTL",
+      "method": "snwd_delta",
+      "match": "moderate",
+      "miles": 8.4
+    },
+    {
+      "key": "steamboat",
+      "resortId": "66eb1b97cbd1c8aacee63a80",
+      "name": "Steamboat",
+      "triplet": "457:CO:SNTL",
+      "method": "snwd_delta",
+      "match": "moderate",
+      "miles": 4.3
+    },
+    {
+      "key": "winter-park",
+      "resortId": "66eb1b97cbd1c8aacee63a83",
+      "name": "Winter Park Resort",
+      "triplet": "1186:CO:SNTL",
+      "method": "snwd_delta",
+      "match": "moderate",
+      "miles": 5.8
+    },
+    {
+      "key": "aspen-snowmass",
+      "resortId": "66eb1b97cbd1c8aacee63a7b",
+      "name": "Aspen Snowmass",
+      "triplet": "1101:CO:SNTL",
+      "method": "snwd_delta",
+      "match": "weak",
+      "miles": 17.5
+    },
+    {
+      "key": "palisades",
+      "resortId": "66eb1b97cbd1c8aacee63a8e",
+      "name": "Squaw Valley Alpine Meadows (Palisades Tahoe)",
+      "triplet": "784:CA:SNTL",
+      "method": "snwd_delta",
+      "match": "good",
+      "miles": 1.7
+    },
+    {
+      "key": "heavenly",
+      "resortId": "66eb1b97cbd1c8aacee63a8f",
+      "name": "Heavenly Mountain Resort",
+      "triplet": "518:CA:SNTL",
+      "method": "snwd_delta",
+      "match": "good",
+      "miles": 1.4
+    },
+    {
+      "key": "jackson-hole",
+      "resortId": "66eb1b97cbd1c8aacee63abc",
+      "name": "Jackson Hole Mountain Resort",
+      "triplet": "689:WY:SNTL",
+      "method": "snwd_delta",
+      "match": "moderate",
+      "miles": 6.5
+    },
+    {
+      "key": "big-sky",
+      "resortId": "66eb1b97cbd1c8aacee63ac1",
+      "name": "Big Sky Resort",
+      "triplet": "590:MT:SNTL",
+      "method": "snwd_delta",
+      "match": "good",
+      "miles": 1.4
+    },
+    {
+      "key": "mammoth",
+      "resortId": "66eb1b97cbd1c8aacee63a8d",
+      "name": "Mammoth Mountain",
+      "triplet": "MHP:CA:MSNT",
+      "method": "swe_x10",
+      "match": "weak",
+      "miles": 1.4
+    },
+    {
+      "key": "mt-bachelor",
+      "resortId": "66eb1b97cbd1c8aacee63aa5",
+      "name": "Mt. Bachelor",
+      "triplet": "815:OR:SNTL",
+      "method": "snwd_delta",
+      "match": "weak",
+      "miles": 11.6
+    },
+    {
+      "key": "stevens-pass",
+      "resortId": "66eb1b97cbd1c8aacee63a9e",
+      "name": "Stevens Pass",
+      "triplet": "791:WA:SNTL",
+      "method": "snwd_delta",
+      "match": "good",
+      "miles": 0.2
+    },
+    {
+      "key": "crystal",
+      "resortId": "66eb1b97cbd1c8aacee63a9d",
+      "name": "Crystal Mountain",
+      "triplet": "642:WA:SNTL",
+      "method": "snwd_delta",
+      "match": "good",
+      "miles": 2.1
+    },
+    {
+      "key": "stowe",
+      "resortId": "66eb1b97cbd1c8aacee63acc",
+      "name": "Stowe Mountain Resort",
+      "triplet": "2041:VT:SCAN",
+      "method": "snwd_delta",
+      "match": "weak",
+      "miles": 2.7
+    },
+    {
+      "key": "killington",
+      "resortId": "66eb1b97cbd1c8aacee63acd",
+      "name": "Killington Resort",
+      "triplet": "2042:VT:SCAN",
+      "method": "snwd_delta",
+      "match": "weak",
+      "miles": 41.0
+    }
+  ],
+  "snotelDaily": [
+    {
+      "triplet": "1101:CO:SNTL",
+      "date": "2026-11-04",
+      "snwdIn": 13.0,
+      "wteqIn": 1.4
+    },
+    {
+      "triplet": "1101:CO:SNTL",
+      "date": "2026-11-05",
+      "snwdIn": 11.0,
+      "wteqIn": 1.3
+    },
+    {
+      "triplet": "1101:CO:SNTL",
+      "date": "2026-11-06",
+      "snwdIn": 9.0,
+      "wteqIn": 1.3
+    },
+    {
+      "triplet": "1101:CO:SNTL",
+      "date": "2026-11-07",
+      "snwdIn": 8.0,
+      "wteqIn": 1.2
+    },
+    {
+      "triplet": "1101:CO:SNTL",
+      "date": "2026-11-08",
+      "snwdIn": 8.0,
+      "wteqIn": 1.3
+    },
+    {
+      "triplet": "1101:CO:SNTL",
+      "date": "2026-11-09",
+      "snwdIn": 7.0,
+      "wteqIn": 1.3
+    },
+    {
+      "triplet": "1101:CO:SNTL",
+      "date": "2026-11-10",
+      "snwdIn": 7.0,
+      "wteqIn": 1.3
+    },
+    {
+      "triplet": "1101:CO:SNTL",
+      "date": "2026-11-11",
+      "snwdIn": 6.0,
+      "wteqIn": 1.4
+    },
+    {
+      "triplet": "1101:CO:SNTL",
+      "date": "2026-11-12",
+      "snwdIn": 7.0,
+      "wteqIn": 1.4
+    },
+    {
+      "triplet": "1101:CO:SNTL",
+      "date": "2026-11-13",
+      "snwdIn": 7.0,
+      "wteqIn": 1.4
+    },
+    {
+      "triplet": "1101:CO:SNTL",
+      "date": "2026-11-14",
+      "snwdIn": 7.0,
+      "wteqIn": 1.6
+    },
+    {
+      "triplet": "1101:CO:SNTL",
+      "date": "2026-11-15",
+      "snwdIn": 8.0,
+      "wteqIn": 1.4
+    },
+    {
+      "triplet": "1101:CO:SNTL",
+      "date": "2026-11-16",
+      "snwdIn": 8.0,
+      "wteqIn": 1.5
+    },
+    {
+      "triplet": "1101:CO:SNTL",
+      "date": "2026-11-17",
+      "snwdIn": 10.0,
+      "wteqIn": 1.8
+    },
+    {
+      "triplet": "1101:CO:SNTL",
+      "date": "2026-11-18",
+      "snwdIn": 9.0,
+      "wteqIn": 1.4
+    },
+    {
+      "triplet": "1101:CO:SNTL",
+      "date": "2026-11-19",
+      "snwdIn": 9.0,
+      "wteqIn": 1.8
+    },
+    {
+      "triplet": "1101:CO:SNTL",
+      "date": "2026-11-20",
+      "snwdIn": 10.0,
+      "wteqIn": 1.9
+    },
+    {
+      "triplet": "1101:CO:SNTL",
+      "date": "2026-11-21",
+      "snwdIn": 13.0,
+      "wteqIn": 1.8
+    },
+    {
+      "triplet": "1101:CO:SNTL",
+      "date": "2026-11-22",
+      "snwdIn": 11.0,
+      "wteqIn": 1.9
+    },
+    {
+      "triplet": "1101:CO:SNTL",
+      "date": "2026-11-23",
+      "snwdIn": 13.0,
+      "wteqIn": 2.2
+    },
+    {
+      "triplet": "1101:CO:SNTL",
+      "date": "2026-11-24",
+      "snwdIn": 12.0,
+      "wteqIn": 2.0
+    },
+    {
+      "triplet": "1101:CO:SNTL",
+      "date": "2026-11-25",
+      "snwdIn": null,
+      "wteqIn": 2.2
+    },
+    {
+      "triplet": "1101:CO:SNTL",
+      "date": "2026-11-26",
+      "snwdIn": 12.0,
+      "wteqIn": 2.2
+    },
+    {
+      "triplet": "1101:CO:SNTL",
+      "date": "2026-11-27",
+      "snwdIn": 11.0,
+      "wteqIn": 2.4
+    },
+    {
+      "triplet": "1186:CO:SNTL",
+      "date": "2026-11-04",
+      "snwdIn": 2.0,
+      "wteqIn": 0.6
+    },
+    {
+      "triplet": "1186:CO:SNTL",
+      "date": "2026-11-05",
+      "snwdIn": 2.0,
+      "wteqIn": 0.6
+    },
+    {
+      "triplet": "1186:CO:SNTL",
+      "date": "2026-11-06",
+      "snwdIn": 2.0,
+      "wteqIn": 0.7
+    },
+    {
+      "triplet": "1186:CO:SNTL",
+      "date": "2026-11-07",
+      "snwdIn": 2.0,
+      "wteqIn": 0.7
+    },
+    {
+      "triplet": "1186:CO:SNTL",
+      "date": "2026-11-08",
+      "snwdIn": 2.0,
+      "wteqIn": 0.7
+    },
+    {
+      "triplet": "1186:CO:SNTL",
+      "date": "2026-11-09",
+      "snwdIn": 2.0,
+      "wteqIn": 0.7
+    },
+    {
+      "triplet": "1186:CO:SNTL",
+      "date": "2026-11-10",
+      "snwdIn": 2.0,
+      "wteqIn": 0.7
+    },
+    {
+      "triplet": "1186:CO:SNTL",
+      "date": "2026-11-11",
+      "snwdIn": 2.0,
+      "wteqIn": 0.7
+    },
+    {
+      "triplet": "1186:CO:SNTL",
+      "date": "2026-11-12",
+      "snwdIn": 2.0,
+      "wteqIn": 0.7
+    },
+    {
+      "triplet": "1186:CO:SNTL",
+      "date": "2026-11-13",
+      "snwdIn": 2.0,
+      "wteqIn": 0.7
+    },
+    {
+      "triplet": "1186:CO:SNTL",
+      "date": "2026-11-14",
+      "snwdIn": 2.0,
+      "wteqIn": 0.8
+    },
+    {
+      "triplet": "1186:CO:SNTL",
+      "date": "2026-11-15",
+      "snwdIn": 2.0,
+      "wteqIn": 0.8
+    },
+    {
+      "triplet": "1186:CO:SNTL",
+      "date": "2026-11-16",
+      "snwdIn": 2.0,
+      "wteqIn": 0.8
+    },
+    {
+      "triplet": "1186:CO:SNTL",
+      "date": "2026-11-17",
+      "snwdIn": 2.0,
+      "wteqIn": 0.9
+    },
+    {
+      "triplet": "1186:CO:SNTL",
+      "date": "2026-11-18",
+      "snwdIn": 2.0,
+      "wteqIn": 0.9
+    },
+    {
+      "triplet": "1186:CO:SNTL",
+      "date": "2026-11-19",
+      "snwdIn": 2.0,
+      "wteqIn": 0.9
+    },
+    {
+      "triplet": "1186:CO:SNTL",
+      "date": "2026-11-20",
+      "snwdIn": 2.0,
+      "wteqIn": 1.0
+    },
+    {
+      "triplet": "1186:CO:SNTL",
+      "date": "2026-11-21",
+      "snwdIn": 4.0,
+      "wteqIn": 1.2
+    },
+    {
+      "triplet": "1186:CO:SNTL",
+      "date": "2026-11-22",
+      "snwdIn": 4.0,
+      "wteqIn": 1.2
+    },
+    {
+      "triplet": "1186:CO:SNTL",
+      "date": "2026-11-23",
+      "snwdIn": 2.0,
+      "wteqIn": 1.3
+    },
+    {
+      "triplet": "1186:CO:SNTL",
+      "date": "2026-11-24",
+      "snwdIn": 4.0,
+      "wteqIn": 1.3
+    },
+    {
+      "triplet": "1186:CO:SNTL",
+      "date": "2026-11-25",
+      "snwdIn": 4.0,
+      "wteqIn": 1.3
+    },
+    {
+      "triplet": "1186:CO:SNTL",
+      "date": "2026-11-26",
+      "snwdIn": 4.0,
+      "wteqIn": 1.3
+    },
+    {
+      "triplet": "1186:CO:SNTL",
+      "date": "2026-11-27",
+      "snwdIn": 4.0,
+      "wteqIn": 1.3
+    },
+    {
+      "triplet": "1308:UT:SNTL",
+      "date": "2026-11-04",
+      "snwdIn": 5.0,
+      "wteqIn": 1.3
+    },
+    {
+      "triplet": "1308:UT:SNTL",
+      "date": "2026-11-05",
+      "snwdIn": 5.0,
+      "wteqIn": 1.2
+    },
+    {
+      "triplet": "1308:UT:SNTL",
+      "date": "2026-11-06",
+      "snwdIn": 4.0,
+      "wteqIn": 1.2
+    },
+    {
+      "triplet": "1308:UT:SNTL",
+      "date": "2026-11-07",
+      "snwdIn": 4.0,
+      "wteqIn": 1.2
+    },
+    {
+      "triplet": "1308:UT:SNTL",
+      "date": "2026-11-08",
+      "snwdIn": 4.0,
+      "wteqIn": 1.1
+    },
+    {
+      "triplet": "1308:UT:SNTL",
+      "date": "2026-11-09",
+      "snwdIn": 3.0,
+      "wteqIn": 0.9
+    },
+    {
+      "triplet": "1308:UT:SNTL",
+      "date": "2026-11-10",
+      "snwdIn": 3.0,
+      "wteqIn": 0.8
+    },
+    {
+      "triplet": "1308:UT:SNTL",
+      "date": "2026-11-11",
+      "snwdIn": 3.0,
+      "wteqIn": 0.6
+    },
+    {
+      "triplet": "1308:UT:SNTL",
+      "date": "2026-11-12",
+      "snwdIn": 2.0,
+      "wteqIn": 0.3
+    },
+    {
+      "triplet": "1308:UT:SNTL",
+      "date": "2026-11-13",
+      "snwdIn": 2.0,
+      "wteqIn": 0.3
+    },
+    {
+      "triplet": "1308:UT:SNTL",
+      "date": "2026-11-14",
+      "snwdIn": 7.0,
+      "wteqIn": 1.0
+    },
+    {
+      "triplet": "1308:UT:SNTL",
+      "date": "2026-11-15",
+      "snwdIn": 5.0,
+      "wteqIn": 1.0
+    },
+    {
+      "triplet": "1308:UT:SNTL",
+      "date": "2026-11-16",
+      "snwdIn": 5.0,
+      "wteqIn": 1.0
+    },
+    {
+      "triplet": "1308:UT:SNTL",
+      "date": "2026-11-17",
+      "snwdIn": 18.0,
+      "wteqIn": 2.9
+    },
+    {
+      "triplet": "1308:UT:SNTL",
+      "date": "2026-11-18",
+      "snwdIn": 17.0,
+      "wteqIn": 3.0
+    },
+    {
+      "triplet": "1308:UT:SNTL",
+      "date": "2026-11-19",
+      "snwdIn": 21.0,
+      "wteqIn": 3.7
+    },
+    {
+      "triplet": "1308:UT:SNTL",
+      "date": "2026-11-20",
+      "snwdIn": 25.0,
+      "wteqIn": 4.4
+    },
+    {
+      "triplet": "1308:UT:SNTL",
+      "date": "2026-11-21",
+      "snwdIn": 26.0,
+      "wteqIn": 4.6
+    },
+    {
+      "triplet": "1308:UT:SNTL",
+      "date": "2026-11-22",
+      "snwdIn": 24.0,
+      "wteqIn": 4.6
+    },
+    {
+      "triplet": "1308:UT:SNTL",
+      "date": "2026-11-23",
+      "snwdIn": 23.0,
+      "wteqIn": 4.6
+    },
+    {
+      "triplet": "1308:UT:SNTL",
+      "date": "2026-11-24",
+      "snwdIn": 22.0,
+      "wteqIn": 4.6
+    },
+    {
+      "triplet": "1308:UT:SNTL",
+      "date": "2026-11-25",
+      "snwdIn": 21.0,
+      "wteqIn": 4.6
+    },
+    {
+      "triplet": "1308:UT:SNTL",
+      "date": "2026-11-26",
+      "snwdIn": 20.0,
+      "wteqIn": 4.6
+    },
+    {
+      "triplet": "1308:UT:SNTL",
+      "date": "2026-11-27",
+      "snwdIn": 19.0,
+      "wteqIn": 4.6
+    },
+    {
+      "triplet": "2041:VT:SCAN",
+      "date": "2026-11-04",
+      "snwdIn": 0.0,
+      "wteqIn": null
+    },
+    {
+      "triplet": "2041:VT:SCAN",
+      "date": "2026-11-05",
+      "snwdIn": 0.0,
+      "wteqIn": null
+    },
+    {
+      "triplet": "2041:VT:SCAN",
+      "date": "2026-11-06",
+      "snwdIn": 0.0,
+      "wteqIn": null
+    },
+    {
+      "triplet": "2041:VT:SCAN",
+      "date": "2026-11-07",
+      "snwdIn": 0.0,
+      "wteqIn": null
+    },
+    {
+      "triplet": "2041:VT:SCAN",
+      "date": "2026-11-08",
+      "snwdIn": 0.0,
+      "wteqIn": null
+    },
+    {
+      "triplet": "2041:VT:SCAN",
+      "date": "2026-11-09",
+      "snwdIn": 0.0,
+      "wteqIn": null
+    },
+    {
+      "triplet": "2041:VT:SCAN",
+      "date": "2026-11-10",
+      "snwdIn": 0.0,
+      "wteqIn": null
+    },
+    {
+      "triplet": "2041:VT:SCAN",
+      "date": "2026-11-11",
+      "snwdIn": 0.0,
+      "wteqIn": null
+    },
+    {
+      "triplet": "2041:VT:SCAN",
+      "date": "2026-11-12",
+      "snwdIn": 0.0,
+      "wteqIn": null
+    },
+    {
+      "triplet": "2041:VT:SCAN",
+      "date": "2026-11-13",
+      "snwdIn": 0.0,
+      "wteqIn": null
+    },
+    {
+      "triplet": "2041:VT:SCAN",
+      "date": "2026-11-14",
+      "snwdIn": 3.0,
+      "wteqIn": null
+    },
+    {
+      "triplet": "2041:VT:SCAN",
+      "date": "2026-11-15",
+      "snwdIn": 2.0,
+      "wteqIn": null
+    },
+    {
+      "triplet": "2041:VT:SCAN",
+      "date": "2026-11-16",
+      "snwdIn": 2.0,
+      "wteqIn": null
+    },
+    {
+      "triplet": "2041:VT:SCAN",
+      "date": "2026-11-17",
+      "snwdIn": 2.0,
+      "wteqIn": null
+    },
+    {
+      "triplet": "2041:VT:SCAN",
+      "date": "2026-11-18",
+      "snwdIn": 3.0,
+      "wteqIn": null
+    },
+    {
+      "triplet": "2041:VT:SCAN",
+      "date": "2026-11-19",
+      "snwdIn": 2.0,
+      "wteqIn": null
+    },
+    {
+      "triplet": "2041:VT:SCAN",
+      "date": "2026-11-20",
+      "snwdIn": 2.0,
+      "wteqIn": null
+    },
+    {
+      "triplet": "2041:VT:SCAN",
+      "date": "2026-11-21",
+      "snwdIn": 2.0,
+      "wteqIn": null
+    },
+    {
+      "triplet": "2041:VT:SCAN",
+      "date": "2026-11-22",
+      "snwdIn": 2.0,
+      "wteqIn": null
+    },
+    {
+      "triplet": "2041:VT:SCAN",
+      "date": "2026-11-23",
+      "snwdIn": 2.0,
+      "wteqIn": null
+    },
+    {
+      "triplet": "2041:VT:SCAN",
+      "date": "2026-11-24",
+      "snwdIn": 3.0,
+      "wteqIn": null
+    },
+    {
+      "triplet": "2041:VT:SCAN",
+      "date": "2026-11-25",
+      "snwdIn": 3.0,
+      "wteqIn": null
+    },
+    {
+      "triplet": "2041:VT:SCAN",
+      "date": "2026-11-26",
+      "snwdIn": 3.0,
+      "wteqIn": null
+    },
+    {
+      "triplet": "2041:VT:SCAN",
+      "date": "2026-11-27",
+      "snwdIn": 2.0,
+      "wteqIn": null
+    },
+    {
+      "triplet": "2042:VT:SCAN",
+      "date": "2026-11-04",
+      "snwdIn": 0.0,
+      "wteqIn": null
+    },
+    {
+      "triplet": "2042:VT:SCAN",
+      "date": "2026-11-05",
+      "snwdIn": 0.0,
+      "wteqIn": null
+    },
+    {
+      "triplet": "2042:VT:SCAN",
+      "date": "2026-11-06",
+      "snwdIn": 0.0,
+      "wteqIn": null
+    },
+    {
+      "triplet": "2042:VT:SCAN",
+      "date": "2026-11-07",
+      "snwdIn": 0.0,
+      "wteqIn": null
+    },
+    {
+      "triplet": "2042:VT:SCAN",
+      "date": "2026-11-08",
+      "snwdIn": 0.0,
+      "wteqIn": null
+    },
+    {
+      "triplet": "2042:VT:SCAN",
+      "date": "2026-11-09",
+      "snwdIn": 0.0,
+      "wteqIn": null
+    },
+    {
+      "triplet": "2042:VT:SCAN",
+      "date": "2026-11-10",
+      "snwdIn": 0.0,
+      "wteqIn": null
+    },
+    {
+      "triplet": "2042:VT:SCAN",
+      "date": "2026-11-11",
+      "snwdIn": 0.0,
+      "wteqIn": null
+    },
+    {
+      "triplet": "2042:VT:SCAN",
+      "date": "2026-11-12",
+      "snwdIn": 0.0,
+      "wteqIn": null
+    },
+    {
+      "triplet": "2042:VT:SCAN",
+      "date": "2026-11-13",
+      "snwdIn": 0.0,
+      "wteqIn": null
+    },
+    {
+      "triplet": "2042:VT:SCAN",
+      "date": "2026-11-14",
+      "snwdIn": 1.0,
+      "wteqIn": null
+    },
+    {
+      "triplet": "2042:VT:SCAN",
+      "date": "2026-11-15",
+      "snwdIn": 1.0,
+      "wteqIn": null
+    },
+    {
+      "triplet": "2042:VT:SCAN",
+      "date": "2026-11-16",
+      "snwdIn": 1.0,
+      "wteqIn": null
+    },
+    {
+      "triplet": "2042:VT:SCAN",
+      "date": "2026-11-17",
+      "snwdIn": 0.0,
+      "wteqIn": null
+    },
+    {
+      "triplet": "2042:VT:SCAN",
+      "date": "2026-11-18",
+      "snwdIn": 0.0,
+      "wteqIn": null
+    },
+    {
+      "triplet": "2042:VT:SCAN",
+      "date": "2026-11-19",
+      "snwdIn": 0.0,
+      "wteqIn": null
+    },
+    {
+      "triplet": "2042:VT:SCAN",
+      "date": "2026-11-20",
+      "snwdIn": 0.0,
+      "wteqIn": null
+    },
+    {
+      "triplet": "2042:VT:SCAN",
+      "date": "2026-11-21",
+      "snwdIn": 0.0,
+      "wteqIn": null
+    },
+    {
+      "triplet": "2042:VT:SCAN",
+      "date": "2026-11-22",
+      "snwdIn": 0.0,
+      "wteqIn": null
+    },
+    {
+      "triplet": "2042:VT:SCAN",
+      "date": "2026-11-23",
+      "snwdIn": 0.0,
+      "wteqIn": null
+    },
+    {
+      "triplet": "2042:VT:SCAN",
+      "date": "2026-11-24",
+      "snwdIn": 0.0,
+      "wteqIn": null
+    },
+    {
+      "triplet": "2042:VT:SCAN",
+      "date": "2026-11-25",
+      "snwdIn": 0.0,
+      "wteqIn": null
+    },
+    {
+      "triplet": "2042:VT:SCAN",
+      "date": "2026-11-26",
+      "snwdIn": 0.0,
+      "wteqIn": null
+    },
+    {
+      "triplet": "2042:VT:SCAN",
+      "date": "2026-11-27",
+      "snwdIn": 0.0,
+      "wteqIn": null
+    },
+    {
+      "triplet": "366:UT:SNTL",
+      "date": "2026-11-04",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "366:UT:SNTL",
+      "date": "2026-11-05",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "366:UT:SNTL",
+      "date": "2026-11-06",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "366:UT:SNTL",
+      "date": "2026-11-07",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "366:UT:SNTL",
+      "date": "2026-11-08",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "366:UT:SNTL",
+      "date": "2026-11-09",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "366:UT:SNTL",
+      "date": "2026-11-10",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "366:UT:SNTL",
+      "date": "2026-11-11",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "366:UT:SNTL",
+      "date": "2026-11-12",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "366:UT:SNTL",
+      "date": "2026-11-13",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "366:UT:SNTL",
+      "date": "2026-11-14",
+      "snwdIn": 3.0,
+      "wteqIn": 0.4
+    },
+    {
+      "triplet": "366:UT:SNTL",
+      "date": "2026-11-15",
+      "snwdIn": 2.0,
+      "wteqIn": 0.5
+    },
+    {
+      "triplet": "366:UT:SNTL",
+      "date": "2026-11-16",
+      "snwdIn": 1.0,
+      "wteqIn": 0.5
+    },
+    {
+      "triplet": "366:UT:SNTL",
+      "date": "2026-11-17",
+      "snwdIn": 14.0,
+      "wteqIn": 1.6
+    },
+    {
+      "triplet": "366:UT:SNTL",
+      "date": "2026-11-18",
+      "snwdIn": 11.0,
+      "wteqIn": 1.6
+    },
+    {
+      "triplet": "366:UT:SNTL",
+      "date": "2026-11-19",
+      "snwdIn": 16.0,
+      "wteqIn": 2.7
+    },
+    {
+      "triplet": "366:UT:SNTL",
+      "date": "2026-11-20",
+      "snwdIn": 20.0,
+      "wteqIn": 3.2
+    },
+    {
+      "triplet": "366:UT:SNTL",
+      "date": "2026-11-21",
+      "snwdIn": 18.0,
+      "wteqIn": 3.2
+    },
+    {
+      "triplet": "366:UT:SNTL",
+      "date": "2026-11-22",
+      "snwdIn": 16.0,
+      "wteqIn": 3.2
+    },
+    {
+      "triplet": "366:UT:SNTL",
+      "date": "2026-11-23",
+      "snwdIn": 15.0,
+      "wteqIn": 3.2
+    },
+    {
+      "triplet": "366:UT:SNTL",
+      "date": "2026-11-24",
+      "snwdIn": 14.0,
+      "wteqIn": 3.2
+    },
+    {
+      "triplet": "366:UT:SNTL",
+      "date": "2026-11-25",
+      "snwdIn": 13.0,
+      "wteqIn": 3.2
+    },
+    {
+      "triplet": "366:UT:SNTL",
+      "date": "2026-11-26",
+      "snwdIn": 13.0,
+      "wteqIn": 3.2
+    },
+    {
+      "triplet": "366:UT:SNTL",
+      "date": "2026-11-27",
+      "snwdIn": 11.0,
+      "wteqIn": 3.3
+    },
+    {
+      "triplet": "457:CO:SNTL",
+      "date": "2026-11-04",
+      "snwdIn": 1.0,
+      "wteqIn": 0.3
+    },
+    {
+      "triplet": "457:CO:SNTL",
+      "date": "2026-11-05",
+      "snwdIn": 1.0,
+      "wteqIn": 0.2
+    },
+    {
+      "triplet": "457:CO:SNTL",
+      "date": "2026-11-06",
+      "snwdIn": 1.0,
+      "wteqIn": 0.1
+    },
+    {
+      "triplet": "457:CO:SNTL",
+      "date": "2026-11-07",
+      "snwdIn": 1.0,
+      "wteqIn": 0.1
+    },
+    {
+      "triplet": "457:CO:SNTL",
+      "date": "2026-11-08",
+      "snwdIn": 1.0,
+      "wteqIn": 0.1
+    },
+    {
+      "triplet": "457:CO:SNTL",
+      "date": "2026-11-09",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "457:CO:SNTL",
+      "date": "2026-11-10",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "457:CO:SNTL",
+      "date": "2026-11-11",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "457:CO:SNTL",
+      "date": "2026-11-12",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "457:CO:SNTL",
+      "date": "2026-11-13",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "457:CO:SNTL",
+      "date": "2026-11-14",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "457:CO:SNTL",
+      "date": "2026-11-15",
+      "snwdIn": 1.0,
+      "wteqIn": 0.1
+    },
+    {
+      "triplet": "457:CO:SNTL",
+      "date": "2026-11-16",
+      "snwdIn": 1.0,
+      "wteqIn": 0.1
+    },
+    {
+      "triplet": "457:CO:SNTL",
+      "date": "2026-11-17",
+      "snwdIn": 1.0,
+      "wteqIn": 0.3
+    },
+    {
+      "triplet": "457:CO:SNTL",
+      "date": "2026-11-18",
+      "snwdIn": 1.0,
+      "wteqIn": 0.3
+    },
+    {
+      "triplet": "457:CO:SNTL",
+      "date": "2026-11-19",
+      "snwdIn": 1.0,
+      "wteqIn": 0.3
+    },
+    {
+      "triplet": "457:CO:SNTL",
+      "date": "2026-11-20",
+      "snwdIn": 2.0,
+      "wteqIn": 0.3
+    },
+    {
+      "triplet": "457:CO:SNTL",
+      "date": "2026-11-21",
+      "snwdIn": 2.0,
+      "wteqIn": 0.3
+    },
+    {
+      "triplet": "457:CO:SNTL",
+      "date": "2026-11-22",
+      "snwdIn": 2.0,
+      "wteqIn": 0.3
+    },
+    {
+      "triplet": "457:CO:SNTL",
+      "date": "2026-11-23",
+      "snwdIn": 3.0,
+      "wteqIn": 0.5
+    },
+    {
+      "triplet": "457:CO:SNTL",
+      "date": "2026-11-24",
+      "snwdIn": 2.0,
+      "wteqIn": 0.4
+    },
+    {
+      "triplet": "457:CO:SNTL",
+      "date": "2026-11-25",
+      "snwdIn": 2.0,
+      "wteqIn": 0.4
+    },
+    {
+      "triplet": "457:CO:SNTL",
+      "date": "2026-11-26",
+      "snwdIn": 2.0,
+      "wteqIn": 0.5
+    },
+    {
+      "triplet": "457:CO:SNTL",
+      "date": "2026-11-27",
+      "snwdIn": 4.0,
+      "wteqIn": 0.8
+    },
+    {
+      "triplet": "518:CA:SNTL",
+      "date": "2026-11-04",
+      "snwdIn": 2.0,
+      "wteqIn": 0.8
+    },
+    {
+      "triplet": "518:CA:SNTL",
+      "date": "2026-11-05",
+      "snwdIn": 2.0,
+      "wteqIn": 0.8
+    },
+    {
+      "triplet": "518:CA:SNTL",
+      "date": "2026-11-06",
+      "snwdIn": 1.0,
+      "wteqIn": 0.4
+    },
+    {
+      "triplet": "518:CA:SNTL",
+      "date": "2026-11-07",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "518:CA:SNTL",
+      "date": "2026-11-08",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "518:CA:SNTL",
+      "date": "2026-11-09",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "518:CA:SNTL",
+      "date": "2026-11-10",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "518:CA:SNTL",
+      "date": "2026-11-11",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "518:CA:SNTL",
+      "date": "2026-11-12",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "518:CA:SNTL",
+      "date": "2026-11-13",
+      "snwdIn": 7.0,
+      "wteqIn": 1.3
+    },
+    {
+      "triplet": "518:CA:SNTL",
+      "date": "2026-11-14",
+      "snwdIn": 6.0,
+      "wteqIn": 1.3
+    },
+    {
+      "triplet": "518:CA:SNTL",
+      "date": "2026-11-15",
+      "snwdIn": 5.0,
+      "wteqIn": 1.3
+    },
+    {
+      "triplet": "518:CA:SNTL",
+      "date": "2026-11-16",
+      "snwdIn": 10.0,
+      "wteqIn": 1.6
+    },
+    {
+      "triplet": "518:CA:SNTL",
+      "date": "2026-11-17",
+      "snwdIn": 9.0,
+      "wteqIn": 1.6
+    },
+    {
+      "triplet": "518:CA:SNTL",
+      "date": "2026-11-18",
+      "snwdIn": 12.0,
+      "wteqIn": 2.4
+    },
+    {
+      "triplet": "518:CA:SNTL",
+      "date": "2026-11-19",
+      "snwdIn": 24.0,
+      "wteqIn": 3.6
+    },
+    {
+      "triplet": "518:CA:SNTL",
+      "date": "2026-11-20",
+      "snwdIn": 21.0,
+      "wteqIn": 3.6
+    },
+    {
+      "triplet": "518:CA:SNTL",
+      "date": "2026-11-21",
+      "snwdIn": 20.0,
+      "wteqIn": 3.6
+    },
+    {
+      "triplet": "518:CA:SNTL",
+      "date": "2026-11-22",
+      "snwdIn": 18.0,
+      "wteqIn": 3.6
+    },
+    {
+      "triplet": "518:CA:SNTL",
+      "date": "2026-11-23",
+      "snwdIn": 17.0,
+      "wteqIn": 3.6
+    },
+    {
+      "triplet": "518:CA:SNTL",
+      "date": "2026-11-24",
+      "snwdIn": 16.0,
+      "wteqIn": 3.6
+    },
+    {
+      "triplet": "518:CA:SNTL",
+      "date": "2026-11-25",
+      "snwdIn": 15.0,
+      "wteqIn": 3.6
+    },
+    {
+      "triplet": "518:CA:SNTL",
+      "date": "2026-11-26",
+      "snwdIn": 14.0,
+      "wteqIn": 3.6
+    },
+    {
+      "triplet": "518:CA:SNTL",
+      "date": "2026-11-27",
+      "snwdIn": 14.0,
+      "wteqIn": 3.6
+    },
+    {
+      "triplet": "531:CO:SNTL",
+      "date": "2026-11-04",
+      "snwdIn": 7.0,
+      "wteqIn": 1.3
+    },
+    {
+      "triplet": "531:CO:SNTL",
+      "date": "2026-11-05",
+      "snwdIn": 6.0,
+      "wteqIn": 1.3
+    },
+    {
+      "triplet": "531:CO:SNTL",
+      "date": "2026-11-06",
+      "snwdIn": 6.0,
+      "wteqIn": 1.3
+    },
+    {
+      "triplet": "531:CO:SNTL",
+      "date": "2026-11-07",
+      "snwdIn": 6.0,
+      "wteqIn": 1.3
+    },
+    {
+      "triplet": "531:CO:SNTL",
+      "date": "2026-11-08",
+      "snwdIn": 6.0,
+      "wteqIn": 1.3
+    },
+    {
+      "triplet": "531:CO:SNTL",
+      "date": "2026-11-09",
+      "snwdIn": 6.0,
+      "wteqIn": 1.3
+    },
+    {
+      "triplet": "531:CO:SNTL",
+      "date": "2026-11-10",
+      "snwdIn": 6.0,
+      "wteqIn": 1.3
+    },
+    {
+      "triplet": "531:CO:SNTL",
+      "date": "2026-11-11",
+      "snwdIn": 6.0,
+      "wteqIn": 1.3
+    },
+    {
+      "triplet": "531:CO:SNTL",
+      "date": "2026-11-12",
+      "snwdIn": 6.0,
+      "wteqIn": 1.4
+    },
+    {
+      "triplet": "531:CO:SNTL",
+      "date": "2026-11-13",
+      "snwdIn": 6.0,
+      "wteqIn": 1.4
+    },
+    {
+      "triplet": "531:CO:SNTL",
+      "date": "2026-11-14",
+      "snwdIn": 6.0,
+      "wteqIn": 1.4
+    },
+    {
+      "triplet": "531:CO:SNTL",
+      "date": "2026-11-15",
+      "snwdIn": 6.0,
+      "wteqIn": 1.4
+    },
+    {
+      "triplet": "531:CO:SNTL",
+      "date": "2026-11-16",
+      "snwdIn": 6.0,
+      "wteqIn": 1.4
+    },
+    {
+      "triplet": "531:CO:SNTL",
+      "date": "2026-11-17",
+      "snwdIn": 6.0,
+      "wteqIn": 1.4
+    },
+    {
+      "triplet": "531:CO:SNTL",
+      "date": "2026-11-18",
+      "snwdIn": 6.0,
+      "wteqIn": 1.4
+    },
+    {
+      "triplet": "531:CO:SNTL",
+      "date": "2026-11-19",
+      "snwdIn": 7.0,
+      "wteqIn": 1.5
+    },
+    {
+      "triplet": "531:CO:SNTL",
+      "date": "2026-11-20",
+      "snwdIn": 7.0,
+      "wteqIn": 1.4
+    },
+    {
+      "triplet": "531:CO:SNTL",
+      "date": "2026-11-21",
+      "snwdIn": 8.0,
+      "wteqIn": 1.5
+    },
+    {
+      "triplet": "531:CO:SNTL",
+      "date": "2026-11-22",
+      "snwdIn": 7.0,
+      "wteqIn": 1.5
+    },
+    {
+      "triplet": "531:CO:SNTL",
+      "date": "2026-11-23",
+      "snwdIn": 8.0,
+      "wteqIn": 1.6
+    },
+    {
+      "triplet": "531:CO:SNTL",
+      "date": "2026-11-24",
+      "snwdIn": 8.0,
+      "wteqIn": 1.6
+    },
+    {
+      "triplet": "531:CO:SNTL",
+      "date": "2026-11-25",
+      "snwdIn": 8.0,
+      "wteqIn": 1.6
+    },
+    {
+      "triplet": "531:CO:SNTL",
+      "date": "2026-11-26",
+      "snwdIn": 8.0,
+      "wteqIn": 1.6
+    },
+    {
+      "triplet": "531:CO:SNTL",
+      "date": "2026-11-27",
+      "snwdIn": 8.0,
+      "wteqIn": 1.7
+    },
+    {
+      "triplet": "590:MT:SNTL",
+      "date": "2026-11-04",
+      "snwdIn": 3.0,
+      "wteqIn": 1.0
+    },
+    {
+      "triplet": "590:MT:SNTL",
+      "date": "2026-11-05",
+      "snwdIn": 2.0,
+      "wteqIn": 1.0
+    },
+    {
+      "triplet": "590:MT:SNTL",
+      "date": "2026-11-06",
+      "snwdIn": 2.0,
+      "wteqIn": 1.0
+    },
+    {
+      "triplet": "590:MT:SNTL",
+      "date": "2026-11-07",
+      "snwdIn": 2.0,
+      "wteqIn": 1.0
+    },
+    {
+      "triplet": "590:MT:SNTL",
+      "date": "2026-11-08",
+      "snwdIn": 2.0,
+      "wteqIn": 1.0
+    },
+    {
+      "triplet": "590:MT:SNTL",
+      "date": "2026-11-09",
+      "snwdIn": 2.0,
+      "wteqIn": 1.0
+    },
+    {
+      "triplet": "590:MT:SNTL",
+      "date": "2026-11-10",
+      "snwdIn": 2.0,
+      "wteqIn": 1.0
+    },
+    {
+      "triplet": "590:MT:SNTL",
+      "date": "2026-11-11",
+      "snwdIn": 2.0,
+      "wteqIn": 1.0
+    },
+    {
+      "triplet": "590:MT:SNTL",
+      "date": "2026-11-12",
+      "snwdIn": 2.0,
+      "wteqIn": 1.0
+    },
+    {
+      "triplet": "590:MT:SNTL",
+      "date": "2026-11-13",
+      "snwdIn": 2.0,
+      "wteqIn": 1.0
+    },
+    {
+      "triplet": "590:MT:SNTL",
+      "date": "2026-11-14",
+      "snwdIn": 2.0,
+      "wteqIn": 1.0
+    },
+    {
+      "triplet": "590:MT:SNTL",
+      "date": "2026-11-15",
+      "snwdIn": 2.0,
+      "wteqIn": 1.0
+    },
+    {
+      "triplet": "590:MT:SNTL",
+      "date": "2026-11-16",
+      "snwdIn": 2.0,
+      "wteqIn": 1.0
+    },
+    {
+      "triplet": "590:MT:SNTL",
+      "date": "2026-11-17",
+      "snwdIn": 6.0,
+      "wteqIn": 1.4
+    },
+    {
+      "triplet": "590:MT:SNTL",
+      "date": "2026-11-18",
+      "snwdIn": 6.0,
+      "wteqIn": 1.5
+    },
+    {
+      "triplet": "590:MT:SNTL",
+      "date": "2026-11-19",
+      "snwdIn": 8.0,
+      "wteqIn": 1.6
+    },
+    {
+      "triplet": "590:MT:SNTL",
+      "date": "2026-11-20",
+      "snwdIn": 10.0,
+      "wteqIn": 1.8
+    },
+    {
+      "triplet": "590:MT:SNTL",
+      "date": "2026-11-21",
+      "snwdIn": 10.0,
+      "wteqIn": 2.0
+    },
+    {
+      "triplet": "590:MT:SNTL",
+      "date": "2026-11-22",
+      "snwdIn": 11.0,
+      "wteqIn": 2.1
+    },
+    {
+      "triplet": "590:MT:SNTL",
+      "date": "2026-11-23",
+      "snwdIn": 11.0,
+      "wteqIn": 2.2
+    },
+    {
+      "triplet": "590:MT:SNTL",
+      "date": "2026-11-24",
+      "snwdIn": 10.0,
+      "wteqIn": 2.2
+    },
+    {
+      "triplet": "590:MT:SNTL",
+      "date": "2026-11-25",
+      "snwdIn": 9.0,
+      "wteqIn": 2.2
+    },
+    {
+      "triplet": "590:MT:SNTL",
+      "date": "2026-11-26",
+      "snwdIn": 9.0,
+      "wteqIn": 2.3
+    },
+    {
+      "triplet": "590:MT:SNTL",
+      "date": "2026-11-27",
+      "snwdIn": 12.0,
+      "wteqIn": 2.7
+    },
+    {
+      "triplet": "642:WA:SNTL",
+      "date": "2026-11-04",
+      "snwdIn": 10.0,
+      "wteqIn": 2.6
+    },
+    {
+      "triplet": "642:WA:SNTL",
+      "date": "2026-11-05",
+      "snwdIn": 9.0,
+      "wteqIn": 2.6
+    },
+    {
+      "triplet": "642:WA:SNTL",
+      "date": "2026-11-06",
+      "snwdIn": 8.0,
+      "wteqIn": 2.5
+    },
+    {
+      "triplet": "642:WA:SNTL",
+      "date": "2026-11-07",
+      "snwdIn": 6.0,
+      "wteqIn": 2.4
+    },
+    {
+      "triplet": "642:WA:SNTL",
+      "date": "2026-11-08",
+      "snwdIn": 9.0,
+      "wteqIn": 2.9
+    },
+    {
+      "triplet": "642:WA:SNTL",
+      "date": "2026-11-09",
+      "snwdIn": 10.0,
+      "wteqIn": 3.3
+    },
+    {
+      "triplet": "642:WA:SNTL",
+      "date": "2026-11-10",
+      "snwdIn": 8.0,
+      "wteqIn": 3.0
+    },
+    {
+      "triplet": "642:WA:SNTL",
+      "date": "2026-11-11",
+      "snwdIn": 8.0,
+      "wteqIn": 2.9
+    },
+    {
+      "triplet": "642:WA:SNTL",
+      "date": "2026-11-12",
+      "snwdIn": 7.0,
+      "wteqIn": 2.8
+    },
+    {
+      "triplet": "642:WA:SNTL",
+      "date": "2026-11-13",
+      "snwdIn": 7.0,
+      "wteqIn": 2.7
+    },
+    {
+      "triplet": "642:WA:SNTL",
+      "date": "2026-11-14",
+      "snwdIn": 6.0,
+      "wteqIn": 2.7
+    },
+    {
+      "triplet": "642:WA:SNTL",
+      "date": "2026-11-15",
+      "snwdIn": 8.0,
+      "wteqIn": 2.8
+    },
+    {
+      "triplet": "642:WA:SNTL",
+      "date": "2026-11-16",
+      "snwdIn": 8.0,
+      "wteqIn": 2.9
+    },
+    {
+      "triplet": "642:WA:SNTL",
+      "date": "2026-11-17",
+      "snwdIn": 5.0,
+      "wteqIn": 2.9
+    },
+    {
+      "triplet": "642:WA:SNTL",
+      "date": "2026-11-18",
+      "snwdIn": 8.0,
+      "wteqIn": 3.0
+    },
+    {
+      "triplet": "642:WA:SNTL",
+      "date": "2026-11-19",
+      "snwdIn": 10.0,
+      "wteqIn": 3.2
+    },
+    {
+      "triplet": "642:WA:SNTL",
+      "date": "2026-11-20",
+      "snwdIn": 10.0,
+      "wteqIn": 3.1
+    },
+    {
+      "triplet": "642:WA:SNTL",
+      "date": "2026-11-21",
+      "snwdIn": 12.0,
+      "wteqIn": 3.2
+    },
+    {
+      "triplet": "642:WA:SNTL",
+      "date": "2026-11-22",
+      "snwdIn": 13.0,
+      "wteqIn": 3.5
+    },
+    {
+      "triplet": "642:WA:SNTL",
+      "date": "2026-11-23",
+      "snwdIn": 13.0,
+      "wteqIn": 3.7
+    },
+    {
+      "triplet": "642:WA:SNTL",
+      "date": "2026-11-24",
+      "snwdIn": 15.0,
+      "wteqIn": 4.0
+    },
+    {
+      "triplet": "642:WA:SNTL",
+      "date": "2026-11-25",
+      "snwdIn": 16.0,
+      "wteqIn": 4.6
+    },
+    {
+      "triplet": "642:WA:SNTL",
+      "date": "2026-11-26",
+      "snwdIn": 19.0,
+      "wteqIn": 6.2
+    },
+    {
+      "triplet": "642:WA:SNTL",
+      "date": "2026-11-27",
+      "snwdIn": 22.0,
+      "wteqIn": 6.4
+    },
+    {
+      "triplet": "689:WY:SNTL",
+      "date": "2026-11-04",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "689:WY:SNTL",
+      "date": "2026-11-05",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "689:WY:SNTL",
+      "date": "2026-11-06",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "689:WY:SNTL",
+      "date": "2026-11-07",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "689:WY:SNTL",
+      "date": "2026-11-08",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "689:WY:SNTL",
+      "date": "2026-11-09",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "689:WY:SNTL",
+      "date": "2026-11-10",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "689:WY:SNTL",
+      "date": "2026-11-11",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "689:WY:SNTL",
+      "date": "2026-11-12",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "689:WY:SNTL",
+      "date": "2026-11-13",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "689:WY:SNTL",
+      "date": "2026-11-14",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "689:WY:SNTL",
+      "date": "2026-11-15",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "689:WY:SNTL",
+      "date": "2026-11-16",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "689:WY:SNTL",
+      "date": "2026-11-17",
+      "snwdIn": 4.0,
+      "wteqIn": 0.2
+    },
+    {
+      "triplet": "689:WY:SNTL",
+      "date": "2026-11-18",
+      "snwdIn": 4.0,
+      "wteqIn": 0.2
+    },
+    {
+      "triplet": "689:WY:SNTL",
+      "date": "2026-11-19",
+      "snwdIn": 11.0,
+      "wteqIn": 1.2
+    },
+    {
+      "triplet": "689:WY:SNTL",
+      "date": "2026-11-20",
+      "snwdIn": 12.0,
+      "wteqIn": 1.4
+    },
+    {
+      "triplet": "689:WY:SNTL",
+      "date": "2026-11-21",
+      "snwdIn": 14.0,
+      "wteqIn": 1.6
+    },
+    {
+      "triplet": "689:WY:SNTL",
+      "date": "2026-11-22",
+      "snwdIn": 13.0,
+      "wteqIn": 1.7
+    },
+    {
+      "triplet": "689:WY:SNTL",
+      "date": "2026-11-23",
+      "snwdIn": 12.0,
+      "wteqIn": 1.8
+    },
+    {
+      "triplet": "689:WY:SNTL",
+      "date": "2026-11-24",
+      "snwdIn": 12.0,
+      "wteqIn": 1.7
+    },
+    {
+      "triplet": "689:WY:SNTL",
+      "date": "2026-11-25",
+      "snwdIn": 11.0,
+      "wteqIn": 1.7
+    },
+    {
+      "triplet": "689:WY:SNTL",
+      "date": "2026-11-26",
+      "snwdIn": 10.0,
+      "wteqIn": 1.8
+    },
+    {
+      "triplet": "689:WY:SNTL",
+      "date": "2026-11-27",
+      "snwdIn": 12.0,
+      "wteqIn": 2.5
+    },
+    {
+      "triplet": "766:UT:SNTL",
+      "date": "2026-11-04",
+      "snwdIn": 9.0,
+      "wteqIn": 1.9
+    },
+    {
+      "triplet": "766:UT:SNTL",
+      "date": "2026-11-05",
+      "snwdIn": 6.0,
+      "wteqIn": 1.9
+    },
+    {
+      "triplet": "766:UT:SNTL",
+      "date": "2026-11-06",
+      "snwdIn": 6.0,
+      "wteqIn": 1.9
+    },
+    {
+      "triplet": "766:UT:SNTL",
+      "date": "2026-11-07",
+      "snwdIn": 6.0,
+      "wteqIn": 1.9
+    },
+    {
+      "triplet": "766:UT:SNTL",
+      "date": "2026-11-08",
+      "snwdIn": 6.0,
+      "wteqIn": 1.9
+    },
+    {
+      "triplet": "766:UT:SNTL",
+      "date": "2026-11-09",
+      "snwdIn": 6.0,
+      "wteqIn": 1.8
+    },
+    {
+      "triplet": "766:UT:SNTL",
+      "date": "2026-11-10",
+      "snwdIn": 6.0,
+      "wteqIn": 1.8
+    },
+    {
+      "triplet": "766:UT:SNTL",
+      "date": "2026-11-11",
+      "snwdIn": 6.0,
+      "wteqIn": 1.8
+    },
+    {
+      "triplet": "766:UT:SNTL",
+      "date": "2026-11-12",
+      "snwdIn": 6.0,
+      "wteqIn": 1.8
+    },
+    {
+      "triplet": "766:UT:SNTL",
+      "date": "2026-11-13",
+      "snwdIn": 6.0,
+      "wteqIn": 1.8
+    },
+    {
+      "triplet": "766:UT:SNTL",
+      "date": "2026-11-14",
+      "snwdIn": 12.0,
+      "wteqIn": 2.4
+    },
+    {
+      "triplet": "766:UT:SNTL",
+      "date": "2026-11-15",
+      "snwdIn": 10.0,
+      "wteqIn": 2.4
+    },
+    {
+      "triplet": "766:UT:SNTL",
+      "date": "2026-11-16",
+      "snwdIn": 8.0,
+      "wteqIn": 2.4
+    },
+    {
+      "triplet": "766:UT:SNTL",
+      "date": "2026-11-17",
+      "snwdIn": 25.0,
+      "wteqIn": 4.2
+    },
+    {
+      "triplet": "766:UT:SNTL",
+      "date": "2026-11-18",
+      "snwdIn": 18.0,
+      "wteqIn": 4.0
+    },
+    {
+      "triplet": "766:UT:SNTL",
+      "date": "2026-11-19",
+      "snwdIn": 23.0,
+      "wteqIn": 4.6
+    },
+    {
+      "triplet": "766:UT:SNTL",
+      "date": "2026-11-20",
+      "snwdIn": 27.0,
+      "wteqIn": 5.5
+    },
+    {
+      "triplet": "766:UT:SNTL",
+      "date": "2026-11-21",
+      "snwdIn": 29.0,
+      "wteqIn": 5.6
+    },
+    {
+      "triplet": "766:UT:SNTL",
+      "date": "2026-11-22",
+      "snwdIn": 25.0,
+      "wteqIn": 5.6
+    },
+    {
+      "triplet": "766:UT:SNTL",
+      "date": "2026-11-23",
+      "snwdIn": 25.0,
+      "wteqIn": 5.6
+    },
+    {
+      "triplet": "766:UT:SNTL",
+      "date": "2026-11-24",
+      "snwdIn": 25.0,
+      "wteqIn": 5.6
+    },
+    {
+      "triplet": "766:UT:SNTL",
+      "date": "2026-11-25",
+      "snwdIn": 24.0,
+      "wteqIn": 5.6
+    },
+    {
+      "triplet": "766:UT:SNTL",
+      "date": "2026-11-26",
+      "snwdIn": 22.0,
+      "wteqIn": 5.7
+    },
+    {
+      "triplet": "766:UT:SNTL",
+      "date": "2026-11-27",
+      "snwdIn": 22.0,
+      "wteqIn": 5.6
+    },
+    {
+      "triplet": "784:CA:SNTL",
+      "date": "2026-11-04",
+      "snwdIn": 5.0,
+      "wteqIn": 1.5
+    },
+    {
+      "triplet": "784:CA:SNTL",
+      "date": "2026-11-05",
+      "snwdIn": 4.0,
+      "wteqIn": 1.4
+    },
+    {
+      "triplet": "784:CA:SNTL",
+      "date": "2026-11-06",
+      "snwdIn": 4.0,
+      "wteqIn": 1.4
+    },
+    {
+      "triplet": "784:CA:SNTL",
+      "date": "2026-11-07",
+      "snwdIn": 3.0,
+      "wteqIn": 1.1
+    },
+    {
+      "triplet": "784:CA:SNTL",
+      "date": "2026-11-08",
+      "snwdIn": 3.0,
+      "wteqIn": 1.0
+    },
+    {
+      "triplet": "784:CA:SNTL",
+      "date": "2026-11-09",
+      "snwdIn": 2.0,
+      "wteqIn": 0.7
+    },
+    {
+      "triplet": "784:CA:SNTL",
+      "date": "2026-11-10",
+      "snwdIn": 1.0,
+      "wteqIn": 0.4
+    },
+    {
+      "triplet": "784:CA:SNTL",
+      "date": "2026-11-11",
+      "snwdIn": 1.0,
+      "wteqIn": 0.4
+    },
+    {
+      "triplet": "784:CA:SNTL",
+      "date": "2026-11-12",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "784:CA:SNTL",
+      "date": "2026-11-13",
+      "snwdIn": 11.0,
+      "wteqIn": 1.6
+    },
+    {
+      "triplet": "784:CA:SNTL",
+      "date": "2026-11-14",
+      "snwdIn": 9.0,
+      "wteqIn": 1.6
+    },
+    {
+      "triplet": "784:CA:SNTL",
+      "date": "2026-11-15",
+      "snwdIn": 10.0,
+      "wteqIn": 1.9
+    },
+    {
+      "triplet": "784:CA:SNTL",
+      "date": "2026-11-16",
+      "snwdIn": 22.0,
+      "wteqIn": 3.3
+    },
+    {
+      "triplet": "784:CA:SNTL",
+      "date": "2026-11-17",
+      "snwdIn": 23.0,
+      "wteqIn": 3.7
+    },
+    {
+      "triplet": "784:CA:SNTL",
+      "date": "2026-11-18",
+      "snwdIn": 29.0,
+      "wteqIn": 5.3
+    },
+    {
+      "triplet": "784:CA:SNTL",
+      "date": "2026-11-19",
+      "snwdIn": 36.0,
+      "wteqIn": 6.9
+    },
+    {
+      "triplet": "784:CA:SNTL",
+      "date": "2026-11-20",
+      "snwdIn": 36.0,
+      "wteqIn": 7.3
+    },
+    {
+      "triplet": "784:CA:SNTL",
+      "date": "2026-11-21",
+      "snwdIn": 34.0,
+      "wteqIn": 7.2
+    },
+    {
+      "triplet": "784:CA:SNTL",
+      "date": "2026-11-22",
+      "snwdIn": 32.0,
+      "wteqIn": 7.1
+    },
+    {
+      "triplet": "784:CA:SNTL",
+      "date": "2026-11-23",
+      "snwdIn": 31.0,
+      "wteqIn": 7.1
+    },
+    {
+      "triplet": "784:CA:SNTL",
+      "date": "2026-11-24",
+      "snwdIn": 28.0,
+      "wteqIn": 6.9
+    },
+    {
+      "triplet": "784:CA:SNTL",
+      "date": "2026-11-25",
+      "snwdIn": 26.0,
+      "wteqIn": 6.9
+    },
+    {
+      "triplet": "784:CA:SNTL",
+      "date": "2026-11-26",
+      "snwdIn": 26.0,
+      "wteqIn": 6.9
+    },
+    {
+      "triplet": "784:CA:SNTL",
+      "date": "2026-11-27",
+      "snwdIn": 25.0,
+      "wteqIn": 6.8
+    },
+    {
+      "triplet": "791:WA:SNTL",
+      "date": "2026-11-04",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "791:WA:SNTL",
+      "date": "2026-11-05",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "791:WA:SNTL",
+      "date": "2026-11-06",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "791:WA:SNTL",
+      "date": "2026-11-07",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "791:WA:SNTL",
+      "date": "2026-11-08",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "791:WA:SNTL",
+      "date": "2026-11-09",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "791:WA:SNTL",
+      "date": "2026-11-10",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "791:WA:SNTL",
+      "date": "2026-11-11",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "791:WA:SNTL",
+      "date": "2026-11-12",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "791:WA:SNTL",
+      "date": "2026-11-13",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "791:WA:SNTL",
+      "date": "2026-11-14",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "791:WA:SNTL",
+      "date": "2026-11-15",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "791:WA:SNTL",
+      "date": "2026-11-16",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "791:WA:SNTL",
+      "date": "2026-11-17",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "791:WA:SNTL",
+      "date": "2026-11-18",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "791:WA:SNTL",
+      "date": "2026-11-19",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "791:WA:SNTL",
+      "date": "2026-11-20",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "791:WA:SNTL",
+      "date": "2026-11-21",
+      "snwdIn": 1.0,
+      "wteqIn": 0.1
+    },
+    {
+      "triplet": "791:WA:SNTL",
+      "date": "2026-11-22",
+      "snwdIn": 0.0,
+      "wteqIn": 0.1
+    },
+    {
+      "triplet": "791:WA:SNTL",
+      "date": "2026-11-23",
+      "snwdIn": 0.0,
+      "wteqIn": 0.1
+    },
+    {
+      "triplet": "791:WA:SNTL",
+      "date": "2026-11-24",
+      "snwdIn": 1.0,
+      "wteqIn": 0.2
+    },
+    {
+      "triplet": "791:WA:SNTL",
+      "date": "2026-11-25",
+      "snwdIn": 1.0,
+      "wteqIn": 0.5
+    },
+    {
+      "triplet": "791:WA:SNTL",
+      "date": "2026-11-26",
+      "snwdIn": 3.0,
+      "wteqIn": 1.3
+    },
+    {
+      "triplet": "791:WA:SNTL",
+      "date": "2026-11-27",
+      "snwdIn": 3.0,
+      "wteqIn": 1.3
+    },
+    {
+      "triplet": "814:UT:SNTL",
+      "date": "2026-11-04",
+      "snwdIn": 4.0,
+      "wteqIn": 0.8
+    },
+    {
+      "triplet": "814:UT:SNTL",
+      "date": "2026-11-05",
+      "snwdIn": 4.0,
+      "wteqIn": 0.8
+    },
+    {
+      "triplet": "814:UT:SNTL",
+      "date": "2026-11-06",
+      "snwdIn": 4.0,
+      "wteqIn": 0.8
+    },
+    {
+      "triplet": "814:UT:SNTL",
+      "date": "2026-11-07",
+      "snwdIn": 4.0,
+      "wteqIn": 0.8
+    },
+    {
+      "triplet": "814:UT:SNTL",
+      "date": "2026-11-08",
+      "snwdIn": 4.0,
+      "wteqIn": 0.8
+    },
+    {
+      "triplet": "814:UT:SNTL",
+      "date": "2026-11-09",
+      "snwdIn": 4.0,
+      "wteqIn": 0.7
+    },
+    {
+      "triplet": "814:UT:SNTL",
+      "date": "2026-11-10",
+      "snwdIn": 4.0,
+      "wteqIn": 0.7
+    },
+    {
+      "triplet": "814:UT:SNTL",
+      "date": "2026-11-11",
+      "snwdIn": 4.0,
+      "wteqIn": 0.7
+    },
+    {
+      "triplet": "814:UT:SNTL",
+      "date": "2026-11-12",
+      "snwdIn": 4.0,
+      "wteqIn": 0.7
+    },
+    {
+      "triplet": "814:UT:SNTL",
+      "date": "2026-11-13",
+      "snwdIn": 3.0,
+      "wteqIn": 0.7
+    },
+    {
+      "triplet": "814:UT:SNTL",
+      "date": "2026-11-14",
+      "snwdIn": 9.0,
+      "wteqIn": 1.3
+    },
+    {
+      "triplet": "814:UT:SNTL",
+      "date": "2026-11-15",
+      "snwdIn": 8.0,
+      "wteqIn": 1.4
+    },
+    {
+      "triplet": "814:UT:SNTL",
+      "date": "2026-11-16",
+      "snwdIn": 8.0,
+      "wteqIn": 1.4
+    },
+    {
+      "triplet": "814:UT:SNTL",
+      "date": "2026-11-17",
+      "snwdIn": 14.0,
+      "wteqIn": 2.1
+    },
+    {
+      "triplet": "814:UT:SNTL",
+      "date": "2026-11-18",
+      "snwdIn": 13.0,
+      "wteqIn": 2.1
+    },
+    {
+      "triplet": "814:UT:SNTL",
+      "date": "2026-11-19",
+      "snwdIn": 22.0,
+      "wteqIn": 3.5
+    },
+    {
+      "triplet": "814:UT:SNTL",
+      "date": "2026-11-20",
+      "snwdIn": 27.0,
+      "wteqIn": 4.1
+    },
+    {
+      "triplet": "814:UT:SNTL",
+      "date": "2026-11-21",
+      "snwdIn": 25.0,
+      "wteqIn": 4.1
+    },
+    {
+      "triplet": "814:UT:SNTL",
+      "date": "2026-11-22",
+      "snwdIn": 23.0,
+      "wteqIn": 4.2
+    },
+    {
+      "triplet": "814:UT:SNTL",
+      "date": "2026-11-23",
+      "snwdIn": 21.0,
+      "wteqIn": 4.1
+    },
+    {
+      "triplet": "814:UT:SNTL",
+      "date": "2026-11-24",
+      "snwdIn": 20.0,
+      "wteqIn": 4.1
+    },
+    {
+      "triplet": "814:UT:SNTL",
+      "date": "2026-11-25",
+      "snwdIn": 19.0,
+      "wteqIn": 4.1
+    },
+    {
+      "triplet": "814:UT:SNTL",
+      "date": "2026-11-26",
+      "snwdIn": 19.0,
+      "wteqIn": 4.1
+    },
+    {
+      "triplet": "814:UT:SNTL",
+      "date": "2026-11-27",
+      "snwdIn": 18.0,
+      "wteqIn": 4.2
+    },
+    {
+      "triplet": "815:OR:SNTL",
+      "date": "2026-11-04",
+      "snwdIn": 0.0,
+      "wteqIn": 0.1
+    },
+    {
+      "triplet": "815:OR:SNTL",
+      "date": "2026-11-05",
+      "snwdIn": 0.0,
+      "wteqIn": 0.1
+    },
+    {
+      "triplet": "815:OR:SNTL",
+      "date": "2026-11-06",
+      "snwdIn": 0.0,
+      "wteqIn": 0.1
+    },
+    {
+      "triplet": "815:OR:SNTL",
+      "date": "2026-11-07",
+      "snwdIn": 0.0,
+      "wteqIn": 0.1
+    },
+    {
+      "triplet": "815:OR:SNTL",
+      "date": "2026-11-08",
+      "snwdIn": 0.0,
+      "wteqIn": 0.1
+    },
+    {
+      "triplet": "815:OR:SNTL",
+      "date": "2026-11-09",
+      "snwdIn": 0.0,
+      "wteqIn": 0.1
+    },
+    {
+      "triplet": "815:OR:SNTL",
+      "date": "2026-11-10",
+      "snwdIn": 0.0,
+      "wteqIn": 0.1
+    },
+    {
+      "triplet": "815:OR:SNTL",
+      "date": "2026-11-11",
+      "snwdIn": 0.0,
+      "wteqIn": 0.1
+    },
+    {
+      "triplet": "815:OR:SNTL",
+      "date": "2026-11-12",
+      "snwdIn": 0.0,
+      "wteqIn": 0.0
+    },
+    {
+      "triplet": "815:OR:SNTL",
+      "date": "2026-11-13",
+      "snwdIn": 0.0,
+      "wteqIn": 0.1
+    },
+    {
+      "triplet": "815:OR:SNTL",
+      "date": "2026-11-14",
+      "snwdIn": 0.0,
+      "wteqIn": 0.2
+    },
+    {
+      "triplet": "815:OR:SNTL",
+      "date": "2026-11-15",
+      "snwdIn": 0.0,
+      "wteqIn": 0.1
+    },
+    {
+      "triplet": "815:OR:SNTL",
+      "date": "2026-11-16",
+      "snwdIn": 0.0,
+      "wteqIn": 0.1
+    },
+    {
+      "triplet": "815:OR:SNTL",
+      "date": "2026-11-17",
+      "snwdIn": 0.0,
+      "wteqIn": 0.1
+    },
+    {
+      "triplet": "815:OR:SNTL",
+      "date": "2026-11-18",
+      "snwdIn": 0.0,
+      "wteqIn": 0.3
+    },
+    {
+      "triplet": "815:OR:SNTL",
+      "date": "2026-11-19",
+      "snwdIn": 0.0,
+      "wteqIn": 0.3
+    },
+    {
+      "triplet": "815:OR:SNTL",
+      "date": "2026-11-20",
+      "snwdIn": 0.0,
+      "wteqIn": 0.2
+    },
+    {
+      "triplet": "815:OR:SNTL",
+      "date": "2026-11-21",
+      "snwdIn": 1.0,
+      "wteqIn": 0.4
+    },
+    {
+      "triplet": "815:OR:SNTL",
+      "date": "2026-11-22",
+      "snwdIn": 1.0,
+      "wteqIn": 0.4
+    },
+    {
+      "triplet": "815:OR:SNTL",
+      "date": "2026-11-23",
+      "snwdIn": 1.0,
+      "wteqIn": 0.5
+    },
+    {
+      "triplet": "815:OR:SNTL",
+      "date": "2026-11-24",
+      "snwdIn": 1.0,
+      "wteqIn": 0.6
+    },
+    {
+      "triplet": "815:OR:SNTL",
+      "date": "2026-11-25",
+      "snwdIn": 0.0,
+      "wteqIn": 0.6
+    },
+    {
+      "triplet": "815:OR:SNTL",
+      "date": "2026-11-26",
+      "snwdIn": 0.0,
+      "wteqIn": 0.4
+    },
+    {
+      "triplet": "815:OR:SNTL",
+      "date": "2026-11-27",
+      "snwdIn": 0.0,
+      "wteqIn": 0.3
+    },
+    {
+      "triplet": "842:CO:SNTL",
+      "date": "2026-11-04",
+      "snwdIn": 2.0,
+      "wteqIn": 0.6
+    },
+    {
+      "triplet": "842:CO:SNTL",
+      "date": "2026-11-05",
+      "snwdIn": 1.0,
+      "wteqIn": 0.7
+    },
+    {
+      "triplet": "842:CO:SNTL",
+      "date": "2026-11-06",
+      "snwdIn": 1.0,
+      "wteqIn": 0.7
+    },
+    {
+      "triplet": "842:CO:SNTL",
+      "date": "2026-11-07",
+      "snwdIn": 1.0,
+      "wteqIn": 0.7
+    },
+    {
+      "triplet": "842:CO:SNTL",
+      "date": "2026-11-08",
+      "snwdIn": 0.0,
+      "wteqIn": 0.6
+    },
+    {
+      "triplet": "842:CO:SNTL",
+      "date": "2026-11-09",
+      "snwdIn": 0.0,
+      "wteqIn": 0.6
+    },
+    {
+      "triplet": "842:CO:SNTL",
+      "date": "2026-11-10",
+      "snwdIn": 0.0,
+      "wteqIn": 0.5
+    },
+    {
+      "triplet": "842:CO:SNTL",
+      "date": "2026-11-11",
+      "snwdIn": 0.0,
+      "wteqIn": 0.5
+    },
+    {
+      "triplet": "842:CO:SNTL",
+      "date": "2026-11-12",
+      "snwdIn": 0.0,
+      "wteqIn": 0.5
+    },
+    {
+      "triplet": "842:CO:SNTL",
+      "date": "2026-11-13",
+      "snwdIn": 0.0,
+      "wteqIn": 0.4
+    },
+    {
+      "triplet": "842:CO:SNTL",
+      "date": "2026-11-14",
+      "snwdIn": 0.0,
+      "wteqIn": 0.5
+    },
+    {
+      "triplet": "842:CO:SNTL",
+      "date": "2026-11-15",
+      "snwdIn": 0.0,
+      "wteqIn": 0.4
+    },
+    {
+      "triplet": "842:CO:SNTL",
+      "date": "2026-11-16",
+      "snwdIn": 0.0,
+      "wteqIn": 0.5
+    },
+    {
+      "triplet": "842:CO:SNTL",
+      "date": "2026-11-17",
+      "snwdIn": 1.0,
+      "wteqIn": 0.6
+    },
+    {
+      "triplet": "842:CO:SNTL",
+      "date": "2026-11-18",
+      "snwdIn": 0.0,
+      "wteqIn": 0.6
+    },
+    {
+      "triplet": "842:CO:SNTL",
+      "date": "2026-11-19",
+      "snwdIn": 0.0,
+      "wteqIn": 0.6
+    },
+    {
+      "triplet": "842:CO:SNTL",
+      "date": "2026-11-20",
+      "snwdIn": 3.0,
+      "wteqIn": 0.8
+    },
+    {
+      "triplet": "842:CO:SNTL",
+      "date": "2026-11-21",
+      "snwdIn": 4.0,
+      "wteqIn": 0.9
+    },
+    {
+      "triplet": "842:CO:SNTL",
+      "date": "2026-11-22",
+      "snwdIn": 3.0,
+      "wteqIn": 0.9
+    },
+    {
+      "triplet": "842:CO:SNTL",
+      "date": "2026-11-23",
+      "snwdIn": 4.0,
+      "wteqIn": 1.0
+    },
+    {
+      "triplet": "842:CO:SNTL",
+      "date": "2026-11-24",
+      "snwdIn": 4.0,
+      "wteqIn": 1.0
+    },
+    {
+      "triplet": "842:CO:SNTL",
+      "date": "2026-11-25",
+      "snwdIn": 3.0,
+      "wteqIn": 1.0
+    },
+    {
+      "triplet": "842:CO:SNTL",
+      "date": "2026-11-26",
+      "snwdIn": 3.0,
+      "wteqIn": 1.0
+    },
+    {
+      "triplet": "842:CO:SNTL",
+      "date": "2026-11-27",
+      "snwdIn": 4.0,
+      "wteqIn": 1.2
+    },
+    {
+      "triplet": "MHP:CA:MSNT",
+      "date": "2026-11-04",
+      "snwdIn": null,
+      "wteqIn": 0.5
+    },
+    {
+      "triplet": "MHP:CA:MSNT",
+      "date": "2026-11-05",
+      "snwdIn": null,
+      "wteqIn": 0.5
+    },
+    {
+      "triplet": "MHP:CA:MSNT",
+      "date": "2026-11-06",
+      "snwdIn": null,
+      "wteqIn": 0.5
+    },
+    {
+      "triplet": "MHP:CA:MSNT",
+      "date": "2026-11-07",
+      "snwdIn": null,
+      "wteqIn": 0.5
+    },
+    {
+      "triplet": "MHP:CA:MSNT",
+      "date": "2026-11-08",
+      "snwdIn": null,
+      "wteqIn": 0.5
+    },
+    {
+      "triplet": "MHP:CA:MSNT",
+      "date": "2026-11-09",
+      "snwdIn": null,
+      "wteqIn": 0.5
+    },
+    {
+      "triplet": "MHP:CA:MSNT",
+      "date": "2026-11-10",
+      "snwdIn": null,
+      "wteqIn": 0.5
+    },
+    {
+      "triplet": "MHP:CA:MSNT",
+      "date": "2026-11-11",
+      "snwdIn": null,
+      "wteqIn": 0.5
+    },
+    {
+      "triplet": "MHP:CA:MSNT",
+      "date": "2026-11-12",
+      "snwdIn": null,
+      "wteqIn": 0.5
+    },
+    {
+      "triplet": "MHP:CA:MSNT",
+      "date": "2026-11-13",
+      "snwdIn": null,
+      "wteqIn": 1.3
+    },
+    {
+      "triplet": "MHP:CA:MSNT",
+      "date": "2026-11-14",
+      "snwdIn": null,
+      "wteqIn": 1.4
+    },
+    {
+      "triplet": "MHP:CA:MSNT",
+      "date": "2026-11-15",
+      "snwdIn": null,
+      "wteqIn": 1.4
+    },
+    {
+      "triplet": "MHP:CA:MSNT",
+      "date": "2026-11-16",
+      "snwdIn": null,
+      "wteqIn": 1.9
+    },
+    {
+      "triplet": "MHP:CA:MSNT",
+      "date": "2026-11-17",
+      "snwdIn": null,
+      "wteqIn": 1.9
+    },
+    {
+      "triplet": "MHP:CA:MSNT",
+      "date": "2026-11-18",
+      "snwdIn": null,
+      "wteqIn": 3.7
+    },
+    {
+      "triplet": "MHP:CA:MSNT",
+      "date": "2026-11-19",
+      "snwdIn": null,
+      "wteqIn": 4.8
+    },
+    {
+      "triplet": "MHP:CA:MSNT",
+      "date": "2026-11-20",
+      "snwdIn": null,
+      "wteqIn": 4.8
+    },
+    {
+      "triplet": "MHP:CA:MSNT",
+      "date": "2026-11-21",
+      "snwdIn": null,
+      "wteqIn": 4.9
+    },
+    {
+      "triplet": "MHP:CA:MSNT",
+      "date": "2026-11-22",
+      "snwdIn": null,
+      "wteqIn": 4.9
+    },
+    {
+      "triplet": "MHP:CA:MSNT",
+      "date": "2026-11-23",
+      "snwdIn": null,
+      "wteqIn": 4.9
+    },
+    {
+      "triplet": "MHP:CA:MSNT",
+      "date": "2026-11-24",
+      "snwdIn": null,
+      "wteqIn": 5.0
+    },
+    {
+      "triplet": "MHP:CA:MSNT",
+      "date": "2026-11-25",
+      "snwdIn": null,
+      "wteqIn": 5.0
+    },
+    {
+      "triplet": "MHP:CA:MSNT",
+      "date": "2026-11-26",
+      "snwdIn": null,
+      "wteqIn": 5.0
+    }
+  ],
+  "actuals": [
+    {
+      "resort": "alta",
+      "resortId": "66eb1b97cbd1c8aacee63a6f",
+      "source": "snotel",
+      "date": "2026-11-05",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1308:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "alta",
+      "resortId": "66eb1b97cbd1c8aacee63a6f",
+      "source": "snotel",
+      "date": "2026-11-06",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1308:UT:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "alta",
+      "resortId": "66eb1b97cbd1c8aacee63a6f",
+      "source": "snotel",
+      "date": "2026-11-07",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1308:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "alta",
+      "resortId": "66eb1b97cbd1c8aacee63a6f",
+      "source": "snotel",
+      "date": "2026-11-08",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1308:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "alta",
+      "resortId": "66eb1b97cbd1c8aacee63a6f",
+      "source": "snotel",
+      "date": "2026-11-09",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1308:UT:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "alta",
+      "resortId": "66eb1b97cbd1c8aacee63a6f",
+      "source": "snotel",
+      "date": "2026-11-10",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1308:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "alta",
+      "resortId": "66eb1b97cbd1c8aacee63a6f",
+      "source": "snotel",
+      "date": "2026-11-11",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1308:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "alta",
+      "resortId": "66eb1b97cbd1c8aacee63a6f",
+      "source": "snotel",
+      "date": "2026-11-12",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1308:UT:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "alta",
+      "resortId": "66eb1b97cbd1c8aacee63a6f",
+      "source": "snotel",
+      "date": "2026-11-13",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1308:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "alta",
+      "resortId": "66eb1b97cbd1c8aacee63a6f",
+      "source": "snotel",
+      "date": "2026-11-14",
+      "newSnowIn": 5.0,
+      "method": "snwd_delta",
+      "triplet": "1308:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "alta",
+      "resortId": "66eb1b97cbd1c8aacee63a6f",
+      "source": "snotel",
+      "date": "2026-11-15",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1308:UT:SNTL",
+      "match": "good",
+      "flag": "depth fell -2in (settling/melt) -> 0"
+    },
+    {
+      "resort": "alta",
+      "resortId": "66eb1b97cbd1c8aacee63a6f",
+      "source": "snotel",
+      "date": "2026-11-16",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1308:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "alta",
+      "resortId": "66eb1b97cbd1c8aacee63a6f",
+      "source": "snotel",
+      "date": "2026-11-17",
+      "newSnowIn": 13.0,
+      "method": "snwd_delta",
+      "triplet": "1308:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "alta",
+      "resortId": "66eb1b97cbd1c8aacee63a6f",
+      "source": "snotel",
+      "date": "2026-11-18",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1308:UT:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "alta",
+      "resortId": "66eb1b97cbd1c8aacee63a6f",
+      "source": "snotel",
+      "date": "2026-11-19",
+      "newSnowIn": 4.0,
+      "method": "snwd_delta",
+      "triplet": "1308:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "alta",
+      "resortId": "66eb1b97cbd1c8aacee63a6f",
+      "source": "snotel",
+      "date": "2026-11-20",
+      "newSnowIn": 4.0,
+      "method": "snwd_delta",
+      "triplet": "1308:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "alta",
+      "resortId": "66eb1b97cbd1c8aacee63a6f",
+      "source": "snotel",
+      "date": "2026-11-21",
+      "newSnowIn": 1.0,
+      "method": "snwd_delta",
+      "triplet": "1308:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "alta",
+      "resortId": "66eb1b97cbd1c8aacee63a6f",
+      "source": "snotel",
+      "date": "2026-11-22",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1308:UT:SNTL",
+      "match": "good",
+      "flag": "depth fell -2in (settling/melt) -> 0"
+    },
+    {
+      "resort": "alta",
+      "resortId": "66eb1b97cbd1c8aacee63a6f",
+      "source": "snotel",
+      "date": "2026-11-23",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1308:UT:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "alta",
+      "resortId": "66eb1b97cbd1c8aacee63a6f",
+      "source": "snotel",
+      "date": "2026-11-24",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1308:UT:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "alta",
+      "resortId": "66eb1b97cbd1c8aacee63a6f",
+      "source": "snotel",
+      "date": "2026-11-25",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1308:UT:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "alta",
+      "resortId": "66eb1b97cbd1c8aacee63a6f",
+      "source": "snotel",
+      "date": "2026-11-26",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1308:UT:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "alta",
+      "resortId": "66eb1b97cbd1c8aacee63a6f",
+      "source": "snotel",
+      "date": "2026-11-27",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1308:UT:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "aspen-snowmass",
+      "resortId": "66eb1b97cbd1c8aacee63a7b",
+      "source": "snotel",
+      "date": "2026-11-05",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1101:CO:SNTL",
+      "match": "weak",
+      "flag": "depth fell -2in (settling/melt) -> 0"
+    },
+    {
+      "resort": "aspen-snowmass",
+      "resortId": "66eb1b97cbd1c8aacee63a7b",
+      "source": "snotel",
+      "date": "2026-11-06",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1101:CO:SNTL",
+      "match": "weak",
+      "flag": "depth fell -2in (settling/melt) -> 0"
+    },
+    {
+      "resort": "aspen-snowmass",
+      "resortId": "66eb1b97cbd1c8aacee63a7b",
+      "source": "snotel",
+      "date": "2026-11-07",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1101:CO:SNTL",
+      "match": "weak",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "aspen-snowmass",
+      "resortId": "66eb1b97cbd1c8aacee63a7b",
+      "source": "snotel",
+      "date": "2026-11-08",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1101:CO:SNTL",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "aspen-snowmass",
+      "resortId": "66eb1b97cbd1c8aacee63a7b",
+      "source": "snotel",
+      "date": "2026-11-09",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1101:CO:SNTL",
+      "match": "weak",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "aspen-snowmass",
+      "resortId": "66eb1b97cbd1c8aacee63a7b",
+      "source": "snotel",
+      "date": "2026-11-10",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1101:CO:SNTL",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "aspen-snowmass",
+      "resortId": "66eb1b97cbd1c8aacee63a7b",
+      "source": "snotel",
+      "date": "2026-11-11",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1101:CO:SNTL",
+      "match": "weak",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "aspen-snowmass",
+      "resortId": "66eb1b97cbd1c8aacee63a7b",
+      "source": "snotel",
+      "date": "2026-11-12",
+      "newSnowIn": 1.0,
+      "method": "snwd_delta",
+      "triplet": "1101:CO:SNTL",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "aspen-snowmass",
+      "resortId": "66eb1b97cbd1c8aacee63a7b",
+      "source": "snotel",
+      "date": "2026-11-13",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1101:CO:SNTL",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "aspen-snowmass",
+      "resortId": "66eb1b97cbd1c8aacee63a7b",
+      "source": "snotel",
+      "date": "2026-11-14",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1101:CO:SNTL",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "aspen-snowmass",
+      "resortId": "66eb1b97cbd1c8aacee63a7b",
+      "source": "snotel",
+      "date": "2026-11-15",
+      "newSnowIn": 1.0,
+      "method": "snwd_delta",
+      "triplet": "1101:CO:SNTL",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "aspen-snowmass",
+      "resortId": "66eb1b97cbd1c8aacee63a7b",
+      "source": "snotel",
+      "date": "2026-11-16",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1101:CO:SNTL",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "aspen-snowmass",
+      "resortId": "66eb1b97cbd1c8aacee63a7b",
+      "source": "snotel",
+      "date": "2026-11-17",
+      "newSnowIn": 2.0,
+      "method": "snwd_delta",
+      "triplet": "1101:CO:SNTL",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "aspen-snowmass",
+      "resortId": "66eb1b97cbd1c8aacee63a7b",
+      "source": "snotel",
+      "date": "2026-11-18",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1101:CO:SNTL",
+      "match": "weak",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "aspen-snowmass",
+      "resortId": "66eb1b97cbd1c8aacee63a7b",
+      "source": "snotel",
+      "date": "2026-11-19",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1101:CO:SNTL",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "aspen-snowmass",
+      "resortId": "66eb1b97cbd1c8aacee63a7b",
+      "source": "snotel",
+      "date": "2026-11-20",
+      "newSnowIn": 1.0,
+      "method": "snwd_delta",
+      "triplet": "1101:CO:SNTL",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "aspen-snowmass",
+      "resortId": "66eb1b97cbd1c8aacee63a7b",
+      "source": "snotel",
+      "date": "2026-11-21",
+      "newSnowIn": 3.0,
+      "method": "snwd_delta",
+      "triplet": "1101:CO:SNTL",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "aspen-snowmass",
+      "resortId": "66eb1b97cbd1c8aacee63a7b",
+      "source": "snotel",
+      "date": "2026-11-22",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1101:CO:SNTL",
+      "match": "weak",
+      "flag": "depth fell -2in (settling/melt) -> 0"
+    },
+    {
+      "resort": "aspen-snowmass",
+      "resortId": "66eb1b97cbd1c8aacee63a7b",
+      "source": "snotel",
+      "date": "2026-11-23",
+      "newSnowIn": 2.0,
+      "method": "snwd_delta",
+      "triplet": "1101:CO:SNTL",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "aspen-snowmass",
+      "resortId": "66eb1b97cbd1c8aacee63a7b",
+      "source": "snotel",
+      "date": "2026-11-24",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1101:CO:SNTL",
+      "match": "weak",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "aspen-snowmass",
+      "resortId": "66eb1b97cbd1c8aacee63a7b",
+      "source": "snotel",
+      "date": "2026-11-25",
+      "newSnowIn": null,
+      "method": "snwd_delta",
+      "triplet": "1101:CO:SNTL",
+      "match": "weak",
+      "flag": "missing SNWD"
+    },
+    {
+      "resort": "aspen-snowmass",
+      "resortId": "66eb1b97cbd1c8aacee63a7b",
+      "source": "snotel",
+      "date": "2026-11-26",
+      "newSnowIn": null,
+      "method": "snwd_delta",
+      "triplet": "1101:CO:SNTL",
+      "match": "weak",
+      "flag": "missing SNWD"
+    },
+    {
+      "resort": "aspen-snowmass",
+      "resortId": "66eb1b97cbd1c8aacee63a7b",
+      "source": "snotel",
+      "date": "2026-11-27",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1101:CO:SNTL",
+      "match": "weak",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "big-sky",
+      "resortId": "66eb1b97cbd1c8aacee63ac1",
+      "source": "snotel",
+      "date": "2026-11-05",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "590:MT:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "big-sky",
+      "resortId": "66eb1b97cbd1c8aacee63ac1",
+      "source": "snotel",
+      "date": "2026-11-06",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "590:MT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "big-sky",
+      "resortId": "66eb1b97cbd1c8aacee63ac1",
+      "source": "snotel",
+      "date": "2026-11-07",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "590:MT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "big-sky",
+      "resortId": "66eb1b97cbd1c8aacee63ac1",
+      "source": "snotel",
+      "date": "2026-11-08",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "590:MT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "big-sky",
+      "resortId": "66eb1b97cbd1c8aacee63ac1",
+      "source": "snotel",
+      "date": "2026-11-09",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "590:MT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "big-sky",
+      "resortId": "66eb1b97cbd1c8aacee63ac1",
+      "source": "snotel",
+      "date": "2026-11-10",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "590:MT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "big-sky",
+      "resortId": "66eb1b97cbd1c8aacee63ac1",
+      "source": "snotel",
+      "date": "2026-11-11",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "590:MT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "big-sky",
+      "resortId": "66eb1b97cbd1c8aacee63ac1",
+      "source": "snotel",
+      "date": "2026-11-12",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "590:MT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "big-sky",
+      "resortId": "66eb1b97cbd1c8aacee63ac1",
+      "source": "snotel",
+      "date": "2026-11-13",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "590:MT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "big-sky",
+      "resortId": "66eb1b97cbd1c8aacee63ac1",
+      "source": "snotel",
+      "date": "2026-11-14",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "590:MT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "big-sky",
+      "resortId": "66eb1b97cbd1c8aacee63ac1",
+      "source": "snotel",
+      "date": "2026-11-15",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "590:MT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "big-sky",
+      "resortId": "66eb1b97cbd1c8aacee63ac1",
+      "source": "snotel",
+      "date": "2026-11-16",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "590:MT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "big-sky",
+      "resortId": "66eb1b97cbd1c8aacee63ac1",
+      "source": "snotel",
+      "date": "2026-11-17",
+      "newSnowIn": 4.0,
+      "method": "snwd_delta",
+      "triplet": "590:MT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "big-sky",
+      "resortId": "66eb1b97cbd1c8aacee63ac1",
+      "source": "snotel",
+      "date": "2026-11-18",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "590:MT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "big-sky",
+      "resortId": "66eb1b97cbd1c8aacee63ac1",
+      "source": "snotel",
+      "date": "2026-11-19",
+      "newSnowIn": 2.0,
+      "method": "snwd_delta",
+      "triplet": "590:MT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "big-sky",
+      "resortId": "66eb1b97cbd1c8aacee63ac1",
+      "source": "snotel",
+      "date": "2026-11-20",
+      "newSnowIn": 2.0,
+      "method": "snwd_delta",
+      "triplet": "590:MT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "big-sky",
+      "resortId": "66eb1b97cbd1c8aacee63ac1",
+      "source": "snotel",
+      "date": "2026-11-21",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "590:MT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "big-sky",
+      "resortId": "66eb1b97cbd1c8aacee63ac1",
+      "source": "snotel",
+      "date": "2026-11-22",
+      "newSnowIn": 1.0,
+      "method": "snwd_delta",
+      "triplet": "590:MT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "big-sky",
+      "resortId": "66eb1b97cbd1c8aacee63ac1",
+      "source": "snotel",
+      "date": "2026-11-23",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "590:MT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "big-sky",
+      "resortId": "66eb1b97cbd1c8aacee63ac1",
+      "source": "snotel",
+      "date": "2026-11-24",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "590:MT:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "big-sky",
+      "resortId": "66eb1b97cbd1c8aacee63ac1",
+      "source": "snotel",
+      "date": "2026-11-25",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "590:MT:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "big-sky",
+      "resortId": "66eb1b97cbd1c8aacee63ac1",
+      "source": "snotel",
+      "date": "2026-11-26",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "590:MT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "big-sky",
+      "resortId": "66eb1b97cbd1c8aacee63ac1",
+      "source": "snotel",
+      "date": "2026-11-27",
+      "newSnowIn": 3.0,
+      "method": "snwd_delta",
+      "triplet": "590:MT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "breckenridge",
+      "resortId": "66eb1b97cbd1c8aacee63a7c",
+      "source": "snotel",
+      "date": "2026-11-05",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "531:CO:SNTL",
+      "match": "moderate",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "breckenridge",
+      "resortId": "66eb1b97cbd1c8aacee63a7c",
+      "source": "snotel",
+      "date": "2026-11-06",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "531:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "breckenridge",
+      "resortId": "66eb1b97cbd1c8aacee63a7c",
+      "source": "snotel",
+      "date": "2026-11-07",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "531:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "breckenridge",
+      "resortId": "66eb1b97cbd1c8aacee63a7c",
+      "source": "snotel",
+      "date": "2026-11-08",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "531:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "breckenridge",
+      "resortId": "66eb1b97cbd1c8aacee63a7c",
+      "source": "snotel",
+      "date": "2026-11-09",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "531:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "breckenridge",
+      "resortId": "66eb1b97cbd1c8aacee63a7c",
+      "source": "snotel",
+      "date": "2026-11-10",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "531:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "breckenridge",
+      "resortId": "66eb1b97cbd1c8aacee63a7c",
+      "source": "snotel",
+      "date": "2026-11-11",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "531:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "breckenridge",
+      "resortId": "66eb1b97cbd1c8aacee63a7c",
+      "source": "snotel",
+      "date": "2026-11-12",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "531:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "breckenridge",
+      "resortId": "66eb1b97cbd1c8aacee63a7c",
+      "source": "snotel",
+      "date": "2026-11-13",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "531:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "breckenridge",
+      "resortId": "66eb1b97cbd1c8aacee63a7c",
+      "source": "snotel",
+      "date": "2026-11-14",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "531:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "breckenridge",
+      "resortId": "66eb1b97cbd1c8aacee63a7c",
+      "source": "snotel",
+      "date": "2026-11-15",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "531:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "breckenridge",
+      "resortId": "66eb1b97cbd1c8aacee63a7c",
+      "source": "snotel",
+      "date": "2026-11-16",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "531:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "breckenridge",
+      "resortId": "66eb1b97cbd1c8aacee63a7c",
+      "source": "snotel",
+      "date": "2026-11-17",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "531:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "breckenridge",
+      "resortId": "66eb1b97cbd1c8aacee63a7c",
+      "source": "snotel",
+      "date": "2026-11-18",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "531:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "breckenridge",
+      "resortId": "66eb1b97cbd1c8aacee63a7c",
+      "source": "snotel",
+      "date": "2026-11-19",
+      "newSnowIn": 1.0,
+      "method": "snwd_delta",
+      "triplet": "531:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "breckenridge",
+      "resortId": "66eb1b97cbd1c8aacee63a7c",
+      "source": "snotel",
+      "date": "2026-11-20",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "531:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "breckenridge",
+      "resortId": "66eb1b97cbd1c8aacee63a7c",
+      "source": "snotel",
+      "date": "2026-11-21",
+      "newSnowIn": 1.0,
+      "method": "snwd_delta",
+      "triplet": "531:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "breckenridge",
+      "resortId": "66eb1b97cbd1c8aacee63a7c",
+      "source": "snotel",
+      "date": "2026-11-22",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "531:CO:SNTL",
+      "match": "moderate",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "breckenridge",
+      "resortId": "66eb1b97cbd1c8aacee63a7c",
+      "source": "snotel",
+      "date": "2026-11-23",
+      "newSnowIn": 1.0,
+      "method": "snwd_delta",
+      "triplet": "531:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "breckenridge",
+      "resortId": "66eb1b97cbd1c8aacee63a7c",
+      "source": "snotel",
+      "date": "2026-11-24",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "531:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "breckenridge",
+      "resortId": "66eb1b97cbd1c8aacee63a7c",
+      "source": "snotel",
+      "date": "2026-11-25",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "531:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "breckenridge",
+      "resortId": "66eb1b97cbd1c8aacee63a7c",
+      "source": "snotel",
+      "date": "2026-11-26",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "531:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "breckenridge",
+      "resortId": "66eb1b97cbd1c8aacee63a7c",
+      "source": "snotel",
+      "date": "2026-11-27",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "531:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "brighton",
+      "resortId": "66eb1b97cbd1c8aacee63a73",
+      "source": "snotel",
+      "date": "2026-11-05",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "366:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "brighton",
+      "resortId": "66eb1b97cbd1c8aacee63a73",
+      "source": "snotel",
+      "date": "2026-11-06",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "366:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "brighton",
+      "resortId": "66eb1b97cbd1c8aacee63a73",
+      "source": "snotel",
+      "date": "2026-11-07",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "366:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "brighton",
+      "resortId": "66eb1b97cbd1c8aacee63a73",
+      "source": "snotel",
+      "date": "2026-11-08",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "366:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "brighton",
+      "resortId": "66eb1b97cbd1c8aacee63a73",
+      "source": "snotel",
+      "date": "2026-11-09",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "366:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "brighton",
+      "resortId": "66eb1b97cbd1c8aacee63a73",
+      "source": "snotel",
+      "date": "2026-11-10",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "366:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "brighton",
+      "resortId": "66eb1b97cbd1c8aacee63a73",
+      "source": "snotel",
+      "date": "2026-11-11",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "366:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "brighton",
+      "resortId": "66eb1b97cbd1c8aacee63a73",
+      "source": "snotel",
+      "date": "2026-11-12",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "366:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "brighton",
+      "resortId": "66eb1b97cbd1c8aacee63a73",
+      "source": "snotel",
+      "date": "2026-11-13",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "366:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "brighton",
+      "resortId": "66eb1b97cbd1c8aacee63a73",
+      "source": "snotel",
+      "date": "2026-11-14",
+      "newSnowIn": 3.0,
+      "method": "snwd_delta",
+      "triplet": "366:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "brighton",
+      "resortId": "66eb1b97cbd1c8aacee63a73",
+      "source": "snotel",
+      "date": "2026-11-15",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "366:UT:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "brighton",
+      "resortId": "66eb1b97cbd1c8aacee63a73",
+      "source": "snotel",
+      "date": "2026-11-16",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "366:UT:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "brighton",
+      "resortId": "66eb1b97cbd1c8aacee63a73",
+      "source": "snotel",
+      "date": "2026-11-17",
+      "newSnowIn": 13.0,
+      "method": "snwd_delta",
+      "triplet": "366:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "brighton",
+      "resortId": "66eb1b97cbd1c8aacee63a73",
+      "source": "snotel",
+      "date": "2026-11-18",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "366:UT:SNTL",
+      "match": "good",
+      "flag": "depth fell -3in (settling/melt) -> 0"
+    },
+    {
+      "resort": "brighton",
+      "resortId": "66eb1b97cbd1c8aacee63a73",
+      "source": "snotel",
+      "date": "2026-11-19",
+      "newSnowIn": 5.0,
+      "method": "snwd_delta",
+      "triplet": "366:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "brighton",
+      "resortId": "66eb1b97cbd1c8aacee63a73",
+      "source": "snotel",
+      "date": "2026-11-20",
+      "newSnowIn": 4.0,
+      "method": "snwd_delta",
+      "triplet": "366:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "brighton",
+      "resortId": "66eb1b97cbd1c8aacee63a73",
+      "source": "snotel",
+      "date": "2026-11-21",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "366:UT:SNTL",
+      "match": "good",
+      "flag": "depth fell -2in (settling/melt) -> 0"
+    },
+    {
+      "resort": "brighton",
+      "resortId": "66eb1b97cbd1c8aacee63a73",
+      "source": "snotel",
+      "date": "2026-11-22",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "366:UT:SNTL",
+      "match": "good",
+      "flag": "depth fell -2in (settling/melt) -> 0"
+    },
+    {
+      "resort": "brighton",
+      "resortId": "66eb1b97cbd1c8aacee63a73",
+      "source": "snotel",
+      "date": "2026-11-23",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "366:UT:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "brighton",
+      "resortId": "66eb1b97cbd1c8aacee63a73",
+      "source": "snotel",
+      "date": "2026-11-24",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "366:UT:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "brighton",
+      "resortId": "66eb1b97cbd1c8aacee63a73",
+      "source": "snotel",
+      "date": "2026-11-25",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "366:UT:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "brighton",
+      "resortId": "66eb1b97cbd1c8aacee63a73",
+      "source": "snotel",
+      "date": "2026-11-26",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "366:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "brighton",
+      "resortId": "66eb1b97cbd1c8aacee63a73",
+      "source": "snotel",
+      "date": "2026-11-27",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "366:UT:SNTL",
+      "match": "good",
+      "flag": "depth fell -2in (settling/melt) -> 0"
+    },
+    {
+      "resort": "crystal",
+      "resortId": "66eb1b97cbd1c8aacee63a9d",
+      "source": "snotel",
+      "date": "2026-11-05",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "642:WA:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "crystal",
+      "resortId": "66eb1b97cbd1c8aacee63a9d",
+      "source": "snotel",
+      "date": "2026-11-06",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "642:WA:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "crystal",
+      "resortId": "66eb1b97cbd1c8aacee63a9d",
+      "source": "snotel",
+      "date": "2026-11-07",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "642:WA:SNTL",
+      "match": "good",
+      "flag": "depth fell -2in (settling/melt) -> 0"
+    },
+    {
+      "resort": "crystal",
+      "resortId": "66eb1b97cbd1c8aacee63a9d",
+      "source": "snotel",
+      "date": "2026-11-08",
+      "newSnowIn": 3.0,
+      "method": "snwd_delta",
+      "triplet": "642:WA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "crystal",
+      "resortId": "66eb1b97cbd1c8aacee63a9d",
+      "source": "snotel",
+      "date": "2026-11-09",
+      "newSnowIn": 1.0,
+      "method": "snwd_delta",
+      "triplet": "642:WA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "crystal",
+      "resortId": "66eb1b97cbd1c8aacee63a9d",
+      "source": "snotel",
+      "date": "2026-11-10",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "642:WA:SNTL",
+      "match": "good",
+      "flag": "depth fell -2in (settling/melt) -> 0"
+    },
+    {
+      "resort": "crystal",
+      "resortId": "66eb1b97cbd1c8aacee63a9d",
+      "source": "snotel",
+      "date": "2026-11-11",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "642:WA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "crystal",
+      "resortId": "66eb1b97cbd1c8aacee63a9d",
+      "source": "snotel",
+      "date": "2026-11-12",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "642:WA:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "crystal",
+      "resortId": "66eb1b97cbd1c8aacee63a9d",
+      "source": "snotel",
+      "date": "2026-11-13",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "642:WA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "crystal",
+      "resortId": "66eb1b97cbd1c8aacee63a9d",
+      "source": "snotel",
+      "date": "2026-11-14",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "642:WA:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "crystal",
+      "resortId": "66eb1b97cbd1c8aacee63a9d",
+      "source": "snotel",
+      "date": "2026-11-15",
+      "newSnowIn": 2.0,
+      "method": "snwd_delta",
+      "triplet": "642:WA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "crystal",
+      "resortId": "66eb1b97cbd1c8aacee63a9d",
+      "source": "snotel",
+      "date": "2026-11-16",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "642:WA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "crystal",
+      "resortId": "66eb1b97cbd1c8aacee63a9d",
+      "source": "snotel",
+      "date": "2026-11-17",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "642:WA:SNTL",
+      "match": "good",
+      "flag": "depth fell -3in (settling/melt) -> 0"
+    },
+    {
+      "resort": "crystal",
+      "resortId": "66eb1b97cbd1c8aacee63a9d",
+      "source": "snotel",
+      "date": "2026-11-18",
+      "newSnowIn": 3.0,
+      "method": "snwd_delta",
+      "triplet": "642:WA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "crystal",
+      "resortId": "66eb1b97cbd1c8aacee63a9d",
+      "source": "snotel",
+      "date": "2026-11-19",
+      "newSnowIn": 2.0,
+      "method": "snwd_delta",
+      "triplet": "642:WA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "crystal",
+      "resortId": "66eb1b97cbd1c8aacee63a9d",
+      "source": "snotel",
+      "date": "2026-11-20",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "642:WA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "crystal",
+      "resortId": "66eb1b97cbd1c8aacee63a9d",
+      "source": "snotel",
+      "date": "2026-11-21",
+      "newSnowIn": 2.0,
+      "method": "snwd_delta",
+      "triplet": "642:WA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "crystal",
+      "resortId": "66eb1b97cbd1c8aacee63a9d",
+      "source": "snotel",
+      "date": "2026-11-22",
+      "newSnowIn": 1.0,
+      "method": "snwd_delta",
+      "triplet": "642:WA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "crystal",
+      "resortId": "66eb1b97cbd1c8aacee63a9d",
+      "source": "snotel",
+      "date": "2026-11-23",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "642:WA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "crystal",
+      "resortId": "66eb1b97cbd1c8aacee63a9d",
+      "source": "snotel",
+      "date": "2026-11-24",
+      "newSnowIn": 2.0,
+      "method": "snwd_delta",
+      "triplet": "642:WA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "crystal",
+      "resortId": "66eb1b97cbd1c8aacee63a9d",
+      "source": "snotel",
+      "date": "2026-11-25",
+      "newSnowIn": 1.0,
+      "method": "snwd_delta",
+      "triplet": "642:WA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "crystal",
+      "resortId": "66eb1b97cbd1c8aacee63a9d",
+      "source": "snotel",
+      "date": "2026-11-26",
+      "newSnowIn": 3.0,
+      "method": "snwd_delta",
+      "triplet": "642:WA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "crystal",
+      "resortId": "66eb1b97cbd1c8aacee63a9d",
+      "source": "snotel",
+      "date": "2026-11-27",
+      "newSnowIn": 3.0,
+      "method": "snwd_delta",
+      "triplet": "642:WA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "deer-valley",
+      "resortId": "66eb1b97cbd1c8aacee63a71",
+      "source": "snotel",
+      "date": "2026-11-05",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "814:UT:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "deer-valley",
+      "resortId": "66eb1b97cbd1c8aacee63a71",
+      "source": "snotel",
+      "date": "2026-11-06",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "814:UT:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "deer-valley",
+      "resortId": "66eb1b97cbd1c8aacee63a71",
+      "source": "snotel",
+      "date": "2026-11-07",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "814:UT:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "deer-valley",
+      "resortId": "66eb1b97cbd1c8aacee63a71",
+      "source": "snotel",
+      "date": "2026-11-08",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "814:UT:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "deer-valley",
+      "resortId": "66eb1b97cbd1c8aacee63a71",
+      "source": "snotel",
+      "date": "2026-11-09",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "814:UT:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "deer-valley",
+      "resortId": "66eb1b97cbd1c8aacee63a71",
+      "source": "snotel",
+      "date": "2026-11-10",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "814:UT:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "deer-valley",
+      "resortId": "66eb1b97cbd1c8aacee63a71",
+      "source": "snotel",
+      "date": "2026-11-11",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "814:UT:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "deer-valley",
+      "resortId": "66eb1b97cbd1c8aacee63a71",
+      "source": "snotel",
+      "date": "2026-11-12",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "814:UT:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "deer-valley",
+      "resortId": "66eb1b97cbd1c8aacee63a71",
+      "source": "snotel",
+      "date": "2026-11-13",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "814:UT:SNTL",
+      "match": "moderate",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "deer-valley",
+      "resortId": "66eb1b97cbd1c8aacee63a71",
+      "source": "snotel",
+      "date": "2026-11-14",
+      "newSnowIn": 6.0,
+      "method": "snwd_delta",
+      "triplet": "814:UT:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "deer-valley",
+      "resortId": "66eb1b97cbd1c8aacee63a71",
+      "source": "snotel",
+      "date": "2026-11-15",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "814:UT:SNTL",
+      "match": "moderate",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "deer-valley",
+      "resortId": "66eb1b97cbd1c8aacee63a71",
+      "source": "snotel",
+      "date": "2026-11-16",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "814:UT:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "deer-valley",
+      "resortId": "66eb1b97cbd1c8aacee63a71",
+      "source": "snotel",
+      "date": "2026-11-17",
+      "newSnowIn": 6.0,
+      "method": "snwd_delta",
+      "triplet": "814:UT:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "deer-valley",
+      "resortId": "66eb1b97cbd1c8aacee63a71",
+      "source": "snotel",
+      "date": "2026-11-18",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "814:UT:SNTL",
+      "match": "moderate",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "deer-valley",
+      "resortId": "66eb1b97cbd1c8aacee63a71",
+      "source": "snotel",
+      "date": "2026-11-19",
+      "newSnowIn": 9.0,
+      "method": "snwd_delta",
+      "triplet": "814:UT:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "deer-valley",
+      "resortId": "66eb1b97cbd1c8aacee63a71",
+      "source": "snotel",
+      "date": "2026-11-20",
+      "newSnowIn": 5.0,
+      "method": "snwd_delta",
+      "triplet": "814:UT:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "deer-valley",
+      "resortId": "66eb1b97cbd1c8aacee63a71",
+      "source": "snotel",
+      "date": "2026-11-21",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "814:UT:SNTL",
+      "match": "moderate",
+      "flag": "depth fell -2in (settling/melt) -> 0"
+    },
+    {
+      "resort": "deer-valley",
+      "resortId": "66eb1b97cbd1c8aacee63a71",
+      "source": "snotel",
+      "date": "2026-11-22",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "814:UT:SNTL",
+      "match": "moderate",
+      "flag": "depth fell -2in (settling/melt) -> 0"
+    },
+    {
+      "resort": "deer-valley",
+      "resortId": "66eb1b97cbd1c8aacee63a71",
+      "source": "snotel",
+      "date": "2026-11-23",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "814:UT:SNTL",
+      "match": "moderate",
+      "flag": "depth fell -2in (settling/melt) -> 0"
+    },
+    {
+      "resort": "deer-valley",
+      "resortId": "66eb1b97cbd1c8aacee63a71",
+      "source": "snotel",
+      "date": "2026-11-24",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "814:UT:SNTL",
+      "match": "moderate",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "deer-valley",
+      "resortId": "66eb1b97cbd1c8aacee63a71",
+      "source": "snotel",
+      "date": "2026-11-25",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "814:UT:SNTL",
+      "match": "moderate",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "deer-valley",
+      "resortId": "66eb1b97cbd1c8aacee63a71",
+      "source": "snotel",
+      "date": "2026-11-26",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "814:UT:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "deer-valley",
+      "resortId": "66eb1b97cbd1c8aacee63a71",
+      "source": "snotel",
+      "date": "2026-11-27",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "814:UT:SNTL",
+      "match": "moderate",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "heavenly",
+      "resortId": "66eb1b97cbd1c8aacee63a8f",
+      "source": "snotel",
+      "date": "2026-11-05",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "518:CA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "heavenly",
+      "resortId": "66eb1b97cbd1c8aacee63a8f",
+      "source": "snotel",
+      "date": "2026-11-06",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "518:CA:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "heavenly",
+      "resortId": "66eb1b97cbd1c8aacee63a8f",
+      "source": "snotel",
+      "date": "2026-11-07",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "518:CA:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "heavenly",
+      "resortId": "66eb1b97cbd1c8aacee63a8f",
+      "source": "snotel",
+      "date": "2026-11-08",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "518:CA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "heavenly",
+      "resortId": "66eb1b97cbd1c8aacee63a8f",
+      "source": "snotel",
+      "date": "2026-11-09",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "518:CA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "heavenly",
+      "resortId": "66eb1b97cbd1c8aacee63a8f",
+      "source": "snotel",
+      "date": "2026-11-10",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "518:CA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "heavenly",
+      "resortId": "66eb1b97cbd1c8aacee63a8f",
+      "source": "snotel",
+      "date": "2026-11-11",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "518:CA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "heavenly",
+      "resortId": "66eb1b97cbd1c8aacee63a8f",
+      "source": "snotel",
+      "date": "2026-11-12",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "518:CA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "heavenly",
+      "resortId": "66eb1b97cbd1c8aacee63a8f",
+      "source": "snotel",
+      "date": "2026-11-13",
+      "newSnowIn": 7.0,
+      "method": "snwd_delta",
+      "triplet": "518:CA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "heavenly",
+      "resortId": "66eb1b97cbd1c8aacee63a8f",
+      "source": "snotel",
+      "date": "2026-11-14",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "518:CA:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "heavenly",
+      "resortId": "66eb1b97cbd1c8aacee63a8f",
+      "source": "snotel",
+      "date": "2026-11-15",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "518:CA:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "heavenly",
+      "resortId": "66eb1b97cbd1c8aacee63a8f",
+      "source": "snotel",
+      "date": "2026-11-16",
+      "newSnowIn": 5.0,
+      "method": "snwd_delta",
+      "triplet": "518:CA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "heavenly",
+      "resortId": "66eb1b97cbd1c8aacee63a8f",
+      "source": "snotel",
+      "date": "2026-11-17",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "518:CA:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "heavenly",
+      "resortId": "66eb1b97cbd1c8aacee63a8f",
+      "source": "snotel",
+      "date": "2026-11-18",
+      "newSnowIn": 3.0,
+      "method": "snwd_delta",
+      "triplet": "518:CA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "heavenly",
+      "resortId": "66eb1b97cbd1c8aacee63a8f",
+      "source": "snotel",
+      "date": "2026-11-19",
+      "newSnowIn": 12.0,
+      "method": "snwd_delta",
+      "triplet": "518:CA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "heavenly",
+      "resortId": "66eb1b97cbd1c8aacee63a8f",
+      "source": "snotel",
+      "date": "2026-11-20",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "518:CA:SNTL",
+      "match": "good",
+      "flag": "depth fell -3in (settling/melt) -> 0"
+    },
+    {
+      "resort": "heavenly",
+      "resortId": "66eb1b97cbd1c8aacee63a8f",
+      "source": "snotel",
+      "date": "2026-11-21",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "518:CA:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "heavenly",
+      "resortId": "66eb1b97cbd1c8aacee63a8f",
+      "source": "snotel",
+      "date": "2026-11-22",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "518:CA:SNTL",
+      "match": "good",
+      "flag": "depth fell -2in (settling/melt) -> 0"
+    },
+    {
+      "resort": "heavenly",
+      "resortId": "66eb1b97cbd1c8aacee63a8f",
+      "source": "snotel",
+      "date": "2026-11-23",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "518:CA:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "heavenly",
+      "resortId": "66eb1b97cbd1c8aacee63a8f",
+      "source": "snotel",
+      "date": "2026-11-24",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "518:CA:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "heavenly",
+      "resortId": "66eb1b97cbd1c8aacee63a8f",
+      "source": "snotel",
+      "date": "2026-11-25",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "518:CA:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "heavenly",
+      "resortId": "66eb1b97cbd1c8aacee63a8f",
+      "source": "snotel",
+      "date": "2026-11-26",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "518:CA:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "heavenly",
+      "resortId": "66eb1b97cbd1c8aacee63a8f",
+      "source": "snotel",
+      "date": "2026-11-27",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "518:CA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "jackson-hole",
+      "resortId": "66eb1b97cbd1c8aacee63abc",
+      "source": "snotel",
+      "date": "2026-11-05",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "689:WY:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "jackson-hole",
+      "resortId": "66eb1b97cbd1c8aacee63abc",
+      "source": "snotel",
+      "date": "2026-11-06",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "689:WY:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "jackson-hole",
+      "resortId": "66eb1b97cbd1c8aacee63abc",
+      "source": "snotel",
+      "date": "2026-11-07",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "689:WY:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "jackson-hole",
+      "resortId": "66eb1b97cbd1c8aacee63abc",
+      "source": "snotel",
+      "date": "2026-11-08",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "689:WY:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "jackson-hole",
+      "resortId": "66eb1b97cbd1c8aacee63abc",
+      "source": "snotel",
+      "date": "2026-11-09",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "689:WY:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "jackson-hole",
+      "resortId": "66eb1b97cbd1c8aacee63abc",
+      "source": "snotel",
+      "date": "2026-11-10",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "689:WY:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "jackson-hole",
+      "resortId": "66eb1b97cbd1c8aacee63abc",
+      "source": "snotel",
+      "date": "2026-11-11",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "689:WY:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "jackson-hole",
+      "resortId": "66eb1b97cbd1c8aacee63abc",
+      "source": "snotel",
+      "date": "2026-11-12",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "689:WY:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "jackson-hole",
+      "resortId": "66eb1b97cbd1c8aacee63abc",
+      "source": "snotel",
+      "date": "2026-11-13",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "689:WY:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "jackson-hole",
+      "resortId": "66eb1b97cbd1c8aacee63abc",
+      "source": "snotel",
+      "date": "2026-11-14",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "689:WY:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "jackson-hole",
+      "resortId": "66eb1b97cbd1c8aacee63abc",
+      "source": "snotel",
+      "date": "2026-11-15",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "689:WY:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "jackson-hole",
+      "resortId": "66eb1b97cbd1c8aacee63abc",
+      "source": "snotel",
+      "date": "2026-11-16",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "689:WY:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "jackson-hole",
+      "resortId": "66eb1b97cbd1c8aacee63abc",
+      "source": "snotel",
+      "date": "2026-11-17",
+      "newSnowIn": 4.0,
+      "method": "snwd_delta",
+      "triplet": "689:WY:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "jackson-hole",
+      "resortId": "66eb1b97cbd1c8aacee63abc",
+      "source": "snotel",
+      "date": "2026-11-18",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "689:WY:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "jackson-hole",
+      "resortId": "66eb1b97cbd1c8aacee63abc",
+      "source": "snotel",
+      "date": "2026-11-19",
+      "newSnowIn": 7.0,
+      "method": "snwd_delta",
+      "triplet": "689:WY:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "jackson-hole",
+      "resortId": "66eb1b97cbd1c8aacee63abc",
+      "source": "snotel",
+      "date": "2026-11-20",
+      "newSnowIn": 1.0,
+      "method": "snwd_delta",
+      "triplet": "689:WY:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "jackson-hole",
+      "resortId": "66eb1b97cbd1c8aacee63abc",
+      "source": "snotel",
+      "date": "2026-11-21",
+      "newSnowIn": 2.0,
+      "method": "snwd_delta",
+      "triplet": "689:WY:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "jackson-hole",
+      "resortId": "66eb1b97cbd1c8aacee63abc",
+      "source": "snotel",
+      "date": "2026-11-22",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "689:WY:SNTL",
+      "match": "moderate",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "jackson-hole",
+      "resortId": "66eb1b97cbd1c8aacee63abc",
+      "source": "snotel",
+      "date": "2026-11-23",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "689:WY:SNTL",
+      "match": "moderate",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "jackson-hole",
+      "resortId": "66eb1b97cbd1c8aacee63abc",
+      "source": "snotel",
+      "date": "2026-11-24",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "689:WY:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "jackson-hole",
+      "resortId": "66eb1b97cbd1c8aacee63abc",
+      "source": "snotel",
+      "date": "2026-11-25",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "689:WY:SNTL",
+      "match": "moderate",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "jackson-hole",
+      "resortId": "66eb1b97cbd1c8aacee63abc",
+      "source": "snotel",
+      "date": "2026-11-26",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "689:WY:SNTL",
+      "match": "moderate",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "jackson-hole",
+      "resortId": "66eb1b97cbd1c8aacee63abc",
+      "source": "snotel",
+      "date": "2026-11-27",
+      "newSnowIn": 2.0,
+      "method": "snwd_delta",
+      "triplet": "689:WY:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "killington",
+      "resortId": "66eb1b97cbd1c8aacee63acd",
+      "source": "snotel",
+      "date": "2026-11-05",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "2042:VT:SCAN",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "killington",
+      "resortId": "66eb1b97cbd1c8aacee63acd",
+      "source": "snotel",
+      "date": "2026-11-06",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "2042:VT:SCAN",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "killington",
+      "resortId": "66eb1b97cbd1c8aacee63acd",
+      "source": "snotel",
+      "date": "2026-11-07",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "2042:VT:SCAN",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "killington",
+      "resortId": "66eb1b97cbd1c8aacee63acd",
+      "source": "snotel",
+      "date": "2026-11-08",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "2042:VT:SCAN",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "killington",
+      "resortId": "66eb1b97cbd1c8aacee63acd",
+      "source": "snotel",
+      "date": "2026-11-09",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "2042:VT:SCAN",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "killington",
+      "resortId": "66eb1b97cbd1c8aacee63acd",
+      "source": "snotel",
+      "date": "2026-11-10",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "2042:VT:SCAN",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "killington",
+      "resortId": "66eb1b97cbd1c8aacee63acd",
+      "source": "snotel",
+      "date": "2026-11-11",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "2042:VT:SCAN",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "killington",
+      "resortId": "66eb1b97cbd1c8aacee63acd",
+      "source": "snotel",
+      "date": "2026-11-12",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "2042:VT:SCAN",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "killington",
+      "resortId": "66eb1b97cbd1c8aacee63acd",
+      "source": "snotel",
+      "date": "2026-11-13",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "2042:VT:SCAN",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "killington",
+      "resortId": "66eb1b97cbd1c8aacee63acd",
+      "source": "snotel",
+      "date": "2026-11-14",
+      "newSnowIn": 1.0,
+      "method": "snwd_delta",
+      "triplet": "2042:VT:SCAN",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "killington",
+      "resortId": "66eb1b97cbd1c8aacee63acd",
+      "source": "snotel",
+      "date": "2026-11-15",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "2042:VT:SCAN",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "killington",
+      "resortId": "66eb1b97cbd1c8aacee63acd",
+      "source": "snotel",
+      "date": "2026-11-16",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "2042:VT:SCAN",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "killington",
+      "resortId": "66eb1b97cbd1c8aacee63acd",
+      "source": "snotel",
+      "date": "2026-11-17",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "2042:VT:SCAN",
+      "match": "weak",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "killington",
+      "resortId": "66eb1b97cbd1c8aacee63acd",
+      "source": "snotel",
+      "date": "2026-11-18",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "2042:VT:SCAN",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "killington",
+      "resortId": "66eb1b97cbd1c8aacee63acd",
+      "source": "snotel",
+      "date": "2026-11-19",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "2042:VT:SCAN",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "killington",
+      "resortId": "66eb1b97cbd1c8aacee63acd",
+      "source": "snotel",
+      "date": "2026-11-20",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "2042:VT:SCAN",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "killington",
+      "resortId": "66eb1b97cbd1c8aacee63acd",
+      "source": "snotel",
+      "date": "2026-11-21",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "2042:VT:SCAN",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "killington",
+      "resortId": "66eb1b97cbd1c8aacee63acd",
+      "source": "snotel",
+      "date": "2026-11-22",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "2042:VT:SCAN",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "killington",
+      "resortId": "66eb1b97cbd1c8aacee63acd",
+      "source": "snotel",
+      "date": "2026-11-23",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "2042:VT:SCAN",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "killington",
+      "resortId": "66eb1b97cbd1c8aacee63acd",
+      "source": "snotel",
+      "date": "2026-11-24",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "2042:VT:SCAN",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "killington",
+      "resortId": "66eb1b97cbd1c8aacee63acd",
+      "source": "snotel",
+      "date": "2026-11-25",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "2042:VT:SCAN",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "killington",
+      "resortId": "66eb1b97cbd1c8aacee63acd",
+      "source": "snotel",
+      "date": "2026-11-26",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "2042:VT:SCAN",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "killington",
+      "resortId": "66eb1b97cbd1c8aacee63acd",
+      "source": "snotel",
+      "date": "2026-11-27",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "2042:VT:SCAN",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "mammoth",
+      "resortId": "66eb1b97cbd1c8aacee63a8d",
+      "source": "snotel",
+      "date": "2026-11-05",
+      "newSnowIn": 0.0,
+      "method": "swe_x10",
+      "triplet": "MHP:CA:MSNT",
+      "match": "weak",
+      "flag": "SWE x10 assumed ratio"
+    },
+    {
+      "resort": "mammoth",
+      "resortId": "66eb1b97cbd1c8aacee63a8d",
+      "source": "snotel",
+      "date": "2026-11-06",
+      "newSnowIn": 0.0,
+      "method": "swe_x10",
+      "triplet": "MHP:CA:MSNT",
+      "match": "weak",
+      "flag": "SWE x10 assumed ratio"
+    },
+    {
+      "resort": "mammoth",
+      "resortId": "66eb1b97cbd1c8aacee63a8d",
+      "source": "snotel",
+      "date": "2026-11-07",
+      "newSnowIn": 0.0,
+      "method": "swe_x10",
+      "triplet": "MHP:CA:MSNT",
+      "match": "weak",
+      "flag": "SWE x10 assumed ratio"
+    },
+    {
+      "resort": "mammoth",
+      "resortId": "66eb1b97cbd1c8aacee63a8d",
+      "source": "snotel",
+      "date": "2026-11-08",
+      "newSnowIn": 0.0,
+      "method": "swe_x10",
+      "triplet": "MHP:CA:MSNT",
+      "match": "weak",
+      "flag": "SWE x10 assumed ratio"
+    },
+    {
+      "resort": "mammoth",
+      "resortId": "66eb1b97cbd1c8aacee63a8d",
+      "source": "snotel",
+      "date": "2026-11-09",
+      "newSnowIn": 0.0,
+      "method": "swe_x10",
+      "triplet": "MHP:CA:MSNT",
+      "match": "weak",
+      "flag": "SWE x10 assumed ratio"
+    },
+    {
+      "resort": "mammoth",
+      "resortId": "66eb1b97cbd1c8aacee63a8d",
+      "source": "snotel",
+      "date": "2026-11-10",
+      "newSnowIn": 0.0,
+      "method": "swe_x10",
+      "triplet": "MHP:CA:MSNT",
+      "match": "weak",
+      "flag": "SWE x10 assumed ratio"
+    },
+    {
+      "resort": "mammoth",
+      "resortId": "66eb1b97cbd1c8aacee63a8d",
+      "source": "snotel",
+      "date": "2026-11-11",
+      "newSnowIn": 0.0,
+      "method": "swe_x10",
+      "triplet": "MHP:CA:MSNT",
+      "match": "weak",
+      "flag": "SWE x10 assumed ratio"
+    },
+    {
+      "resort": "mammoth",
+      "resortId": "66eb1b97cbd1c8aacee63a8d",
+      "source": "snotel",
+      "date": "2026-11-12",
+      "newSnowIn": 0.0,
+      "method": "swe_x10",
+      "triplet": "MHP:CA:MSNT",
+      "match": "weak",
+      "flag": "SWE x10 assumed ratio"
+    },
+    {
+      "resort": "mammoth",
+      "resortId": "66eb1b97cbd1c8aacee63a8d",
+      "source": "snotel",
+      "date": "2026-11-13",
+      "newSnowIn": 8.0,
+      "method": "swe_x10",
+      "triplet": "MHP:CA:MSNT",
+      "match": "weak",
+      "flag": "SWE x10 assumed ratio"
+    },
+    {
+      "resort": "mammoth",
+      "resortId": "66eb1b97cbd1c8aacee63a8d",
+      "source": "snotel",
+      "date": "2026-11-14",
+      "newSnowIn": 1.0,
+      "method": "swe_x10",
+      "triplet": "MHP:CA:MSNT",
+      "match": "weak",
+      "flag": "SWE x10 assumed ratio"
+    },
+    {
+      "resort": "mammoth",
+      "resortId": "66eb1b97cbd1c8aacee63a8d",
+      "source": "snotel",
+      "date": "2026-11-15",
+      "newSnowIn": 0.0,
+      "method": "swe_x10",
+      "triplet": "MHP:CA:MSNT",
+      "match": "weak",
+      "flag": "SWE x10 assumed ratio"
+    },
+    {
+      "resort": "mammoth",
+      "resortId": "66eb1b97cbd1c8aacee63a8d",
+      "source": "snotel",
+      "date": "2026-11-16",
+      "newSnowIn": 5.0,
+      "method": "swe_x10",
+      "triplet": "MHP:CA:MSNT",
+      "match": "weak",
+      "flag": "SWE x10 assumed ratio"
+    },
+    {
+      "resort": "mammoth",
+      "resortId": "66eb1b97cbd1c8aacee63a8d",
+      "source": "snotel",
+      "date": "2026-11-17",
+      "newSnowIn": 0.0,
+      "method": "swe_x10",
+      "triplet": "MHP:CA:MSNT",
+      "match": "weak",
+      "flag": "SWE x10 assumed ratio"
+    },
+    {
+      "resort": "mammoth",
+      "resortId": "66eb1b97cbd1c8aacee63a8d",
+      "source": "snotel",
+      "date": "2026-11-18",
+      "newSnowIn": 18.0,
+      "method": "swe_x10",
+      "triplet": "MHP:CA:MSNT",
+      "match": "weak",
+      "flag": "SWE x10 assumed ratio"
+    },
+    {
+      "resort": "mammoth",
+      "resortId": "66eb1b97cbd1c8aacee63a8d",
+      "source": "snotel",
+      "date": "2026-11-19",
+      "newSnowIn": 11.0,
+      "method": "swe_x10",
+      "triplet": "MHP:CA:MSNT",
+      "match": "weak",
+      "flag": "SWE x10 assumed ratio"
+    },
+    {
+      "resort": "mammoth",
+      "resortId": "66eb1b97cbd1c8aacee63a8d",
+      "source": "snotel",
+      "date": "2026-11-20",
+      "newSnowIn": 0.0,
+      "method": "swe_x10",
+      "triplet": "MHP:CA:MSNT",
+      "match": "weak",
+      "flag": "SWE x10 assumed ratio"
+    },
+    {
+      "resort": "mammoth",
+      "resortId": "66eb1b97cbd1c8aacee63a8d",
+      "source": "snotel",
+      "date": "2026-11-21",
+      "newSnowIn": 1.0,
+      "method": "swe_x10",
+      "triplet": "MHP:CA:MSNT",
+      "match": "weak",
+      "flag": "SWE x10 assumed ratio"
+    },
+    {
+      "resort": "mammoth",
+      "resortId": "66eb1b97cbd1c8aacee63a8d",
+      "source": "snotel",
+      "date": "2026-11-22",
+      "newSnowIn": 0.0,
+      "method": "swe_x10",
+      "triplet": "MHP:CA:MSNT",
+      "match": "weak",
+      "flag": "SWE x10 assumed ratio"
+    },
+    {
+      "resort": "mammoth",
+      "resortId": "66eb1b97cbd1c8aacee63a8d",
+      "source": "snotel",
+      "date": "2026-11-23",
+      "newSnowIn": 0.0,
+      "method": "swe_x10",
+      "triplet": "MHP:CA:MSNT",
+      "match": "weak",
+      "flag": "SWE x10 assumed ratio"
+    },
+    {
+      "resort": "mammoth",
+      "resortId": "66eb1b97cbd1c8aacee63a8d",
+      "source": "snotel",
+      "date": "2026-11-24",
+      "newSnowIn": 1.0,
+      "method": "swe_x10",
+      "triplet": "MHP:CA:MSNT",
+      "match": "weak",
+      "flag": "SWE x10 assumed ratio"
+    },
+    {
+      "resort": "mammoth",
+      "resortId": "66eb1b97cbd1c8aacee63a8d",
+      "source": "snotel",
+      "date": "2026-11-25",
+      "newSnowIn": 0.0,
+      "method": "swe_x10",
+      "triplet": "MHP:CA:MSNT",
+      "match": "weak",
+      "flag": "SWE x10 assumed ratio"
+    },
+    {
+      "resort": "mammoth",
+      "resortId": "66eb1b97cbd1c8aacee63a8d",
+      "source": "snotel",
+      "date": "2026-11-26",
+      "newSnowIn": 0.0,
+      "method": "swe_x10",
+      "triplet": "MHP:CA:MSNT",
+      "match": "weak",
+      "flag": "SWE x10 assumed ratio"
+    },
+    {
+      "resort": "mammoth",
+      "resortId": "66eb1b97cbd1c8aacee63a8d",
+      "source": "snotel",
+      "date": "2026-11-27",
+      "newSnowIn": null,
+      "method": "swe_x10",
+      "triplet": "MHP:CA:MSNT",
+      "match": "weak",
+      "flag": "missing WTEQ"
+    },
+    {
+      "resort": "mt-bachelor",
+      "resortId": "66eb1b97cbd1c8aacee63aa5",
+      "source": "snotel",
+      "date": "2026-11-05",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "815:OR:SNTL",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "mt-bachelor",
+      "resortId": "66eb1b97cbd1c8aacee63aa5",
+      "source": "snotel",
+      "date": "2026-11-06",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "815:OR:SNTL",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "mt-bachelor",
+      "resortId": "66eb1b97cbd1c8aacee63aa5",
+      "source": "snotel",
+      "date": "2026-11-07",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "815:OR:SNTL",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "mt-bachelor",
+      "resortId": "66eb1b97cbd1c8aacee63aa5",
+      "source": "snotel",
+      "date": "2026-11-08",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "815:OR:SNTL",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "mt-bachelor",
+      "resortId": "66eb1b97cbd1c8aacee63aa5",
+      "source": "snotel",
+      "date": "2026-11-09",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "815:OR:SNTL",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "mt-bachelor",
+      "resortId": "66eb1b97cbd1c8aacee63aa5",
+      "source": "snotel",
+      "date": "2026-11-10",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "815:OR:SNTL",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "mt-bachelor",
+      "resortId": "66eb1b97cbd1c8aacee63aa5",
+      "source": "snotel",
+      "date": "2026-11-11",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "815:OR:SNTL",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "mt-bachelor",
+      "resortId": "66eb1b97cbd1c8aacee63aa5",
+      "source": "snotel",
+      "date": "2026-11-12",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "815:OR:SNTL",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "mt-bachelor",
+      "resortId": "66eb1b97cbd1c8aacee63aa5",
+      "source": "snotel",
+      "date": "2026-11-13",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "815:OR:SNTL",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "mt-bachelor",
+      "resortId": "66eb1b97cbd1c8aacee63aa5",
+      "source": "snotel",
+      "date": "2026-11-14",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "815:OR:SNTL",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "mt-bachelor",
+      "resortId": "66eb1b97cbd1c8aacee63aa5",
+      "source": "snotel",
+      "date": "2026-11-15",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "815:OR:SNTL",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "mt-bachelor",
+      "resortId": "66eb1b97cbd1c8aacee63aa5",
+      "source": "snotel",
+      "date": "2026-11-16",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "815:OR:SNTL",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "mt-bachelor",
+      "resortId": "66eb1b97cbd1c8aacee63aa5",
+      "source": "snotel",
+      "date": "2026-11-17",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "815:OR:SNTL",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "mt-bachelor",
+      "resortId": "66eb1b97cbd1c8aacee63aa5",
+      "source": "snotel",
+      "date": "2026-11-18",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "815:OR:SNTL",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "mt-bachelor",
+      "resortId": "66eb1b97cbd1c8aacee63aa5",
+      "source": "snotel",
+      "date": "2026-11-19",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "815:OR:SNTL",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "mt-bachelor",
+      "resortId": "66eb1b97cbd1c8aacee63aa5",
+      "source": "snotel",
+      "date": "2026-11-20",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "815:OR:SNTL",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "mt-bachelor",
+      "resortId": "66eb1b97cbd1c8aacee63aa5",
+      "source": "snotel",
+      "date": "2026-11-21",
+      "newSnowIn": 1.0,
+      "method": "snwd_delta",
+      "triplet": "815:OR:SNTL",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "mt-bachelor",
+      "resortId": "66eb1b97cbd1c8aacee63aa5",
+      "source": "snotel",
+      "date": "2026-11-22",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "815:OR:SNTL",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "mt-bachelor",
+      "resortId": "66eb1b97cbd1c8aacee63aa5",
+      "source": "snotel",
+      "date": "2026-11-23",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "815:OR:SNTL",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "mt-bachelor",
+      "resortId": "66eb1b97cbd1c8aacee63aa5",
+      "source": "snotel",
+      "date": "2026-11-24",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "815:OR:SNTL",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "mt-bachelor",
+      "resortId": "66eb1b97cbd1c8aacee63aa5",
+      "source": "snotel",
+      "date": "2026-11-25",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "815:OR:SNTL",
+      "match": "weak",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "mt-bachelor",
+      "resortId": "66eb1b97cbd1c8aacee63aa5",
+      "source": "snotel",
+      "date": "2026-11-26",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "815:OR:SNTL",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "mt-bachelor",
+      "resortId": "66eb1b97cbd1c8aacee63aa5",
+      "source": "snotel",
+      "date": "2026-11-27",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "815:OR:SNTL",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "palisades",
+      "resortId": "66eb1b97cbd1c8aacee63a8e",
+      "source": "snotel",
+      "date": "2026-11-05",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "784:CA:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "palisades",
+      "resortId": "66eb1b97cbd1c8aacee63a8e",
+      "source": "snotel",
+      "date": "2026-11-06",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "784:CA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "palisades",
+      "resortId": "66eb1b97cbd1c8aacee63a8e",
+      "source": "snotel",
+      "date": "2026-11-07",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "784:CA:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "palisades",
+      "resortId": "66eb1b97cbd1c8aacee63a8e",
+      "source": "snotel",
+      "date": "2026-11-08",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "784:CA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "palisades",
+      "resortId": "66eb1b97cbd1c8aacee63a8e",
+      "source": "snotel",
+      "date": "2026-11-09",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "784:CA:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "palisades",
+      "resortId": "66eb1b97cbd1c8aacee63a8e",
+      "source": "snotel",
+      "date": "2026-11-10",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "784:CA:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "palisades",
+      "resortId": "66eb1b97cbd1c8aacee63a8e",
+      "source": "snotel",
+      "date": "2026-11-11",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "784:CA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "palisades",
+      "resortId": "66eb1b97cbd1c8aacee63a8e",
+      "source": "snotel",
+      "date": "2026-11-12",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "784:CA:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "palisades",
+      "resortId": "66eb1b97cbd1c8aacee63a8e",
+      "source": "snotel",
+      "date": "2026-11-13",
+      "newSnowIn": 11.0,
+      "method": "snwd_delta",
+      "triplet": "784:CA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "palisades",
+      "resortId": "66eb1b97cbd1c8aacee63a8e",
+      "source": "snotel",
+      "date": "2026-11-14",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "784:CA:SNTL",
+      "match": "good",
+      "flag": "depth fell -2in (settling/melt) -> 0"
+    },
+    {
+      "resort": "palisades",
+      "resortId": "66eb1b97cbd1c8aacee63a8e",
+      "source": "snotel",
+      "date": "2026-11-15",
+      "newSnowIn": 1.0,
+      "method": "snwd_delta",
+      "triplet": "784:CA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "palisades",
+      "resortId": "66eb1b97cbd1c8aacee63a8e",
+      "source": "snotel",
+      "date": "2026-11-16",
+      "newSnowIn": 12.0,
+      "method": "snwd_delta",
+      "triplet": "784:CA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "palisades",
+      "resortId": "66eb1b97cbd1c8aacee63a8e",
+      "source": "snotel",
+      "date": "2026-11-17",
+      "newSnowIn": 1.0,
+      "method": "snwd_delta",
+      "triplet": "784:CA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "palisades",
+      "resortId": "66eb1b97cbd1c8aacee63a8e",
+      "source": "snotel",
+      "date": "2026-11-18",
+      "newSnowIn": 6.0,
+      "method": "snwd_delta",
+      "triplet": "784:CA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "palisades",
+      "resortId": "66eb1b97cbd1c8aacee63a8e",
+      "source": "snotel",
+      "date": "2026-11-19",
+      "newSnowIn": 7.0,
+      "method": "snwd_delta",
+      "triplet": "784:CA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "palisades",
+      "resortId": "66eb1b97cbd1c8aacee63a8e",
+      "source": "snotel",
+      "date": "2026-11-20",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "784:CA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "palisades",
+      "resortId": "66eb1b97cbd1c8aacee63a8e",
+      "source": "snotel",
+      "date": "2026-11-21",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "784:CA:SNTL",
+      "match": "good",
+      "flag": "depth fell -2in (settling/melt) -> 0"
+    },
+    {
+      "resort": "palisades",
+      "resortId": "66eb1b97cbd1c8aacee63a8e",
+      "source": "snotel",
+      "date": "2026-11-22",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "784:CA:SNTL",
+      "match": "good",
+      "flag": "depth fell -2in (settling/melt) -> 0"
+    },
+    {
+      "resort": "palisades",
+      "resortId": "66eb1b97cbd1c8aacee63a8e",
+      "source": "snotel",
+      "date": "2026-11-23",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "784:CA:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "palisades",
+      "resortId": "66eb1b97cbd1c8aacee63a8e",
+      "source": "snotel",
+      "date": "2026-11-24",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "784:CA:SNTL",
+      "match": "good",
+      "flag": "depth fell -3in (settling/melt) -> 0"
+    },
+    {
+      "resort": "palisades",
+      "resortId": "66eb1b97cbd1c8aacee63a8e",
+      "source": "snotel",
+      "date": "2026-11-25",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "784:CA:SNTL",
+      "match": "good",
+      "flag": "depth fell -2in (settling/melt) -> 0"
+    },
+    {
+      "resort": "palisades",
+      "resortId": "66eb1b97cbd1c8aacee63a8e",
+      "source": "snotel",
+      "date": "2026-11-26",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "784:CA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "palisades",
+      "resortId": "66eb1b97cbd1c8aacee63a8e",
+      "source": "snotel",
+      "date": "2026-11-27",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "784:CA:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "park-city",
+      "resortId": "66eb1b97cbd1c8aacee63a72",
+      "source": "snotel",
+      "date": "2026-11-05",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "814:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "park-city",
+      "resortId": "66eb1b97cbd1c8aacee63a72",
+      "source": "snotel",
+      "date": "2026-11-06",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "814:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "park-city",
+      "resortId": "66eb1b97cbd1c8aacee63a72",
+      "source": "snotel",
+      "date": "2026-11-07",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "814:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "park-city",
+      "resortId": "66eb1b97cbd1c8aacee63a72",
+      "source": "snotel",
+      "date": "2026-11-08",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "814:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "park-city",
+      "resortId": "66eb1b97cbd1c8aacee63a72",
+      "source": "snotel",
+      "date": "2026-11-09",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "814:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "park-city",
+      "resortId": "66eb1b97cbd1c8aacee63a72",
+      "source": "snotel",
+      "date": "2026-11-10",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "814:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "park-city",
+      "resortId": "66eb1b97cbd1c8aacee63a72",
+      "source": "snotel",
+      "date": "2026-11-11",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "814:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "park-city",
+      "resortId": "66eb1b97cbd1c8aacee63a72",
+      "source": "snotel",
+      "date": "2026-11-12",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "814:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "park-city",
+      "resortId": "66eb1b97cbd1c8aacee63a72",
+      "source": "snotel",
+      "date": "2026-11-13",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "814:UT:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "park-city",
+      "resortId": "66eb1b97cbd1c8aacee63a72",
+      "source": "snotel",
+      "date": "2026-11-14",
+      "newSnowIn": 6.0,
+      "method": "snwd_delta",
+      "triplet": "814:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "park-city",
+      "resortId": "66eb1b97cbd1c8aacee63a72",
+      "source": "snotel",
+      "date": "2026-11-15",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "814:UT:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "park-city",
+      "resortId": "66eb1b97cbd1c8aacee63a72",
+      "source": "snotel",
+      "date": "2026-11-16",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "814:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "park-city",
+      "resortId": "66eb1b97cbd1c8aacee63a72",
+      "source": "snotel",
+      "date": "2026-11-17",
+      "newSnowIn": 6.0,
+      "method": "snwd_delta",
+      "triplet": "814:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "park-city",
+      "resortId": "66eb1b97cbd1c8aacee63a72",
+      "source": "snotel",
+      "date": "2026-11-18",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "814:UT:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "park-city",
+      "resortId": "66eb1b97cbd1c8aacee63a72",
+      "source": "snotel",
+      "date": "2026-11-19",
+      "newSnowIn": 9.0,
+      "method": "snwd_delta",
+      "triplet": "814:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "park-city",
+      "resortId": "66eb1b97cbd1c8aacee63a72",
+      "source": "snotel",
+      "date": "2026-11-20",
+      "newSnowIn": 5.0,
+      "method": "snwd_delta",
+      "triplet": "814:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "park-city",
+      "resortId": "66eb1b97cbd1c8aacee63a72",
+      "source": "snotel",
+      "date": "2026-11-21",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "814:UT:SNTL",
+      "match": "good",
+      "flag": "depth fell -2in (settling/melt) -> 0"
+    },
+    {
+      "resort": "park-city",
+      "resortId": "66eb1b97cbd1c8aacee63a72",
+      "source": "snotel",
+      "date": "2026-11-22",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "814:UT:SNTL",
+      "match": "good",
+      "flag": "depth fell -2in (settling/melt) -> 0"
+    },
+    {
+      "resort": "park-city",
+      "resortId": "66eb1b97cbd1c8aacee63a72",
+      "source": "snotel",
+      "date": "2026-11-23",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "814:UT:SNTL",
+      "match": "good",
+      "flag": "depth fell -2in (settling/melt) -> 0"
+    },
+    {
+      "resort": "park-city",
+      "resortId": "66eb1b97cbd1c8aacee63a72",
+      "source": "snotel",
+      "date": "2026-11-24",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "814:UT:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "park-city",
+      "resortId": "66eb1b97cbd1c8aacee63a72",
+      "source": "snotel",
+      "date": "2026-11-25",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "814:UT:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "park-city",
+      "resortId": "66eb1b97cbd1c8aacee63a72",
+      "source": "snotel",
+      "date": "2026-11-26",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "814:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "park-city",
+      "resortId": "66eb1b97cbd1c8aacee63a72",
+      "source": "snotel",
+      "date": "2026-11-27",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "814:UT:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "snowbird",
+      "resortId": "66eb1b97cbd1c8aacee63a70",
+      "source": "snotel",
+      "date": "2026-11-05",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "766:UT:SNTL",
+      "match": "good",
+      "flag": "depth fell -3in (settling/melt) -> 0"
+    },
+    {
+      "resort": "snowbird",
+      "resortId": "66eb1b97cbd1c8aacee63a70",
+      "source": "snotel",
+      "date": "2026-11-06",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "766:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "snowbird",
+      "resortId": "66eb1b97cbd1c8aacee63a70",
+      "source": "snotel",
+      "date": "2026-11-07",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "766:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "snowbird",
+      "resortId": "66eb1b97cbd1c8aacee63a70",
+      "source": "snotel",
+      "date": "2026-11-08",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "766:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "snowbird",
+      "resortId": "66eb1b97cbd1c8aacee63a70",
+      "source": "snotel",
+      "date": "2026-11-09",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "766:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "snowbird",
+      "resortId": "66eb1b97cbd1c8aacee63a70",
+      "source": "snotel",
+      "date": "2026-11-10",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "766:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "snowbird",
+      "resortId": "66eb1b97cbd1c8aacee63a70",
+      "source": "snotel",
+      "date": "2026-11-11",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "766:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "snowbird",
+      "resortId": "66eb1b97cbd1c8aacee63a70",
+      "source": "snotel",
+      "date": "2026-11-12",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "766:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "snowbird",
+      "resortId": "66eb1b97cbd1c8aacee63a70",
+      "source": "snotel",
+      "date": "2026-11-13",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "766:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "snowbird",
+      "resortId": "66eb1b97cbd1c8aacee63a70",
+      "source": "snotel",
+      "date": "2026-11-14",
+      "newSnowIn": 6.0,
+      "method": "snwd_delta",
+      "triplet": "766:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "snowbird",
+      "resortId": "66eb1b97cbd1c8aacee63a70",
+      "source": "snotel",
+      "date": "2026-11-15",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "766:UT:SNTL",
+      "match": "good",
+      "flag": "depth fell -2in (settling/melt) -> 0"
+    },
+    {
+      "resort": "snowbird",
+      "resortId": "66eb1b97cbd1c8aacee63a70",
+      "source": "snotel",
+      "date": "2026-11-16",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "766:UT:SNTL",
+      "match": "good",
+      "flag": "depth fell -2in (settling/melt) -> 0"
+    },
+    {
+      "resort": "snowbird",
+      "resortId": "66eb1b97cbd1c8aacee63a70",
+      "source": "snotel",
+      "date": "2026-11-17",
+      "newSnowIn": 17.0,
+      "method": "snwd_delta",
+      "triplet": "766:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "snowbird",
+      "resortId": "66eb1b97cbd1c8aacee63a70",
+      "source": "snotel",
+      "date": "2026-11-18",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "766:UT:SNTL",
+      "match": "good",
+      "flag": "depth fell -7in (settling/melt) -> 0"
+    },
+    {
+      "resort": "snowbird",
+      "resortId": "66eb1b97cbd1c8aacee63a70",
+      "source": "snotel",
+      "date": "2026-11-19",
+      "newSnowIn": 5.0,
+      "method": "snwd_delta",
+      "triplet": "766:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "snowbird",
+      "resortId": "66eb1b97cbd1c8aacee63a70",
+      "source": "snotel",
+      "date": "2026-11-20",
+      "newSnowIn": 4.0,
+      "method": "snwd_delta",
+      "triplet": "766:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "snowbird",
+      "resortId": "66eb1b97cbd1c8aacee63a70",
+      "source": "snotel",
+      "date": "2026-11-21",
+      "newSnowIn": 2.0,
+      "method": "snwd_delta",
+      "triplet": "766:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "snowbird",
+      "resortId": "66eb1b97cbd1c8aacee63a70",
+      "source": "snotel",
+      "date": "2026-11-22",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "766:UT:SNTL",
+      "match": "good",
+      "flag": "depth fell -4in (settling/melt) -> 0"
+    },
+    {
+      "resort": "snowbird",
+      "resortId": "66eb1b97cbd1c8aacee63a70",
+      "source": "snotel",
+      "date": "2026-11-23",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "766:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "snowbird",
+      "resortId": "66eb1b97cbd1c8aacee63a70",
+      "source": "snotel",
+      "date": "2026-11-24",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "766:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "snowbird",
+      "resortId": "66eb1b97cbd1c8aacee63a70",
+      "source": "snotel",
+      "date": "2026-11-25",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "766:UT:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "snowbird",
+      "resortId": "66eb1b97cbd1c8aacee63a70",
+      "source": "snotel",
+      "date": "2026-11-26",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "766:UT:SNTL",
+      "match": "good",
+      "flag": "depth fell -2in (settling/melt) -> 0"
+    },
+    {
+      "resort": "snowbird",
+      "resortId": "66eb1b97cbd1c8aacee63a70",
+      "source": "snotel",
+      "date": "2026-11-27",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "766:UT:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "steamboat",
+      "resortId": "66eb1b97cbd1c8aacee63a80",
+      "source": "snotel",
+      "date": "2026-11-05",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "457:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "steamboat",
+      "resortId": "66eb1b97cbd1c8aacee63a80",
+      "source": "snotel",
+      "date": "2026-11-06",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "457:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "steamboat",
+      "resortId": "66eb1b97cbd1c8aacee63a80",
+      "source": "snotel",
+      "date": "2026-11-07",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "457:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "steamboat",
+      "resortId": "66eb1b97cbd1c8aacee63a80",
+      "source": "snotel",
+      "date": "2026-11-08",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "457:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "steamboat",
+      "resortId": "66eb1b97cbd1c8aacee63a80",
+      "source": "snotel",
+      "date": "2026-11-09",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "457:CO:SNTL",
+      "match": "moderate",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "steamboat",
+      "resortId": "66eb1b97cbd1c8aacee63a80",
+      "source": "snotel",
+      "date": "2026-11-10",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "457:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "steamboat",
+      "resortId": "66eb1b97cbd1c8aacee63a80",
+      "source": "snotel",
+      "date": "2026-11-11",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "457:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "steamboat",
+      "resortId": "66eb1b97cbd1c8aacee63a80",
+      "source": "snotel",
+      "date": "2026-11-12",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "457:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "steamboat",
+      "resortId": "66eb1b97cbd1c8aacee63a80",
+      "source": "snotel",
+      "date": "2026-11-13",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "457:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "steamboat",
+      "resortId": "66eb1b97cbd1c8aacee63a80",
+      "source": "snotel",
+      "date": "2026-11-14",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "457:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "steamboat",
+      "resortId": "66eb1b97cbd1c8aacee63a80",
+      "source": "snotel",
+      "date": "2026-11-15",
+      "newSnowIn": 1.0,
+      "method": "snwd_delta",
+      "triplet": "457:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "steamboat",
+      "resortId": "66eb1b97cbd1c8aacee63a80",
+      "source": "snotel",
+      "date": "2026-11-16",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "457:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "steamboat",
+      "resortId": "66eb1b97cbd1c8aacee63a80",
+      "source": "snotel",
+      "date": "2026-11-17",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "457:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "steamboat",
+      "resortId": "66eb1b97cbd1c8aacee63a80",
+      "source": "snotel",
+      "date": "2026-11-18",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "457:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "steamboat",
+      "resortId": "66eb1b97cbd1c8aacee63a80",
+      "source": "snotel",
+      "date": "2026-11-19",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "457:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "steamboat",
+      "resortId": "66eb1b97cbd1c8aacee63a80",
+      "source": "snotel",
+      "date": "2026-11-20",
+      "newSnowIn": 1.0,
+      "method": "snwd_delta",
+      "triplet": "457:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "steamboat",
+      "resortId": "66eb1b97cbd1c8aacee63a80",
+      "source": "snotel",
+      "date": "2026-11-21",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "457:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "steamboat",
+      "resortId": "66eb1b97cbd1c8aacee63a80",
+      "source": "snotel",
+      "date": "2026-11-22",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "457:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "steamboat",
+      "resortId": "66eb1b97cbd1c8aacee63a80",
+      "source": "snotel",
+      "date": "2026-11-23",
+      "newSnowIn": 1.0,
+      "method": "snwd_delta",
+      "triplet": "457:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "steamboat",
+      "resortId": "66eb1b97cbd1c8aacee63a80",
+      "source": "snotel",
+      "date": "2026-11-24",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "457:CO:SNTL",
+      "match": "moderate",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "steamboat",
+      "resortId": "66eb1b97cbd1c8aacee63a80",
+      "source": "snotel",
+      "date": "2026-11-25",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "457:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "steamboat",
+      "resortId": "66eb1b97cbd1c8aacee63a80",
+      "source": "snotel",
+      "date": "2026-11-26",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "457:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "steamboat",
+      "resortId": "66eb1b97cbd1c8aacee63a80",
+      "source": "snotel",
+      "date": "2026-11-27",
+      "newSnowIn": 2.0,
+      "method": "snwd_delta",
+      "triplet": "457:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "stevens-pass",
+      "resortId": "66eb1b97cbd1c8aacee63a9e",
+      "source": "snotel",
+      "date": "2026-11-05",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "791:WA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "stevens-pass",
+      "resortId": "66eb1b97cbd1c8aacee63a9e",
+      "source": "snotel",
+      "date": "2026-11-06",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "791:WA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "stevens-pass",
+      "resortId": "66eb1b97cbd1c8aacee63a9e",
+      "source": "snotel",
+      "date": "2026-11-07",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "791:WA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "stevens-pass",
+      "resortId": "66eb1b97cbd1c8aacee63a9e",
+      "source": "snotel",
+      "date": "2026-11-08",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "791:WA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "stevens-pass",
+      "resortId": "66eb1b97cbd1c8aacee63a9e",
+      "source": "snotel",
+      "date": "2026-11-09",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "791:WA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "stevens-pass",
+      "resortId": "66eb1b97cbd1c8aacee63a9e",
+      "source": "snotel",
+      "date": "2026-11-10",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "791:WA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "stevens-pass",
+      "resortId": "66eb1b97cbd1c8aacee63a9e",
+      "source": "snotel",
+      "date": "2026-11-11",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "791:WA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "stevens-pass",
+      "resortId": "66eb1b97cbd1c8aacee63a9e",
+      "source": "snotel",
+      "date": "2026-11-12",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "791:WA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "stevens-pass",
+      "resortId": "66eb1b97cbd1c8aacee63a9e",
+      "source": "snotel",
+      "date": "2026-11-13",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "791:WA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "stevens-pass",
+      "resortId": "66eb1b97cbd1c8aacee63a9e",
+      "source": "snotel",
+      "date": "2026-11-14",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "791:WA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "stevens-pass",
+      "resortId": "66eb1b97cbd1c8aacee63a9e",
+      "source": "snotel",
+      "date": "2026-11-15",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "791:WA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "stevens-pass",
+      "resortId": "66eb1b97cbd1c8aacee63a9e",
+      "source": "snotel",
+      "date": "2026-11-16",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "791:WA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "stevens-pass",
+      "resortId": "66eb1b97cbd1c8aacee63a9e",
+      "source": "snotel",
+      "date": "2026-11-17",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "791:WA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "stevens-pass",
+      "resortId": "66eb1b97cbd1c8aacee63a9e",
+      "source": "snotel",
+      "date": "2026-11-18",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "791:WA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "stevens-pass",
+      "resortId": "66eb1b97cbd1c8aacee63a9e",
+      "source": "snotel",
+      "date": "2026-11-19",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "791:WA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "stevens-pass",
+      "resortId": "66eb1b97cbd1c8aacee63a9e",
+      "source": "snotel",
+      "date": "2026-11-20",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "791:WA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "stevens-pass",
+      "resortId": "66eb1b97cbd1c8aacee63a9e",
+      "source": "snotel",
+      "date": "2026-11-21",
+      "newSnowIn": 1.0,
+      "method": "snwd_delta",
+      "triplet": "791:WA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "stevens-pass",
+      "resortId": "66eb1b97cbd1c8aacee63a9e",
+      "source": "snotel",
+      "date": "2026-11-22",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "791:WA:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "stevens-pass",
+      "resortId": "66eb1b97cbd1c8aacee63a9e",
+      "source": "snotel",
+      "date": "2026-11-23",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "791:WA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "stevens-pass",
+      "resortId": "66eb1b97cbd1c8aacee63a9e",
+      "source": "snotel",
+      "date": "2026-11-24",
+      "newSnowIn": 1.0,
+      "method": "snwd_delta",
+      "triplet": "791:WA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "stevens-pass",
+      "resortId": "66eb1b97cbd1c8aacee63a9e",
+      "source": "snotel",
+      "date": "2026-11-25",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "791:WA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "stevens-pass",
+      "resortId": "66eb1b97cbd1c8aacee63a9e",
+      "source": "snotel",
+      "date": "2026-11-26",
+      "newSnowIn": 2.0,
+      "method": "snwd_delta",
+      "triplet": "791:WA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "stevens-pass",
+      "resortId": "66eb1b97cbd1c8aacee63a9e",
+      "source": "snotel",
+      "date": "2026-11-27",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "791:WA:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "stowe",
+      "resortId": "66eb1b97cbd1c8aacee63acc",
+      "source": "snotel",
+      "date": "2026-11-05",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "2041:VT:SCAN",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "stowe",
+      "resortId": "66eb1b97cbd1c8aacee63acc",
+      "source": "snotel",
+      "date": "2026-11-06",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "2041:VT:SCAN",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "stowe",
+      "resortId": "66eb1b97cbd1c8aacee63acc",
+      "source": "snotel",
+      "date": "2026-11-07",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "2041:VT:SCAN",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "stowe",
+      "resortId": "66eb1b97cbd1c8aacee63acc",
+      "source": "snotel",
+      "date": "2026-11-08",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "2041:VT:SCAN",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "stowe",
+      "resortId": "66eb1b97cbd1c8aacee63acc",
+      "source": "snotel",
+      "date": "2026-11-09",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "2041:VT:SCAN",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "stowe",
+      "resortId": "66eb1b97cbd1c8aacee63acc",
+      "source": "snotel",
+      "date": "2026-11-10",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "2041:VT:SCAN",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "stowe",
+      "resortId": "66eb1b97cbd1c8aacee63acc",
+      "source": "snotel",
+      "date": "2026-11-11",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "2041:VT:SCAN",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "stowe",
+      "resortId": "66eb1b97cbd1c8aacee63acc",
+      "source": "snotel",
+      "date": "2026-11-12",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "2041:VT:SCAN",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "stowe",
+      "resortId": "66eb1b97cbd1c8aacee63acc",
+      "source": "snotel",
+      "date": "2026-11-13",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "2041:VT:SCAN",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "stowe",
+      "resortId": "66eb1b97cbd1c8aacee63acc",
+      "source": "snotel",
+      "date": "2026-11-14",
+      "newSnowIn": 3.0,
+      "method": "snwd_delta",
+      "triplet": "2041:VT:SCAN",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "stowe",
+      "resortId": "66eb1b97cbd1c8aacee63acc",
+      "source": "snotel",
+      "date": "2026-11-15",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "2041:VT:SCAN",
+      "match": "weak",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "stowe",
+      "resortId": "66eb1b97cbd1c8aacee63acc",
+      "source": "snotel",
+      "date": "2026-11-16",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "2041:VT:SCAN",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "stowe",
+      "resortId": "66eb1b97cbd1c8aacee63acc",
+      "source": "snotel",
+      "date": "2026-11-17",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "2041:VT:SCAN",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "stowe",
+      "resortId": "66eb1b97cbd1c8aacee63acc",
+      "source": "snotel",
+      "date": "2026-11-18",
+      "newSnowIn": 1.0,
+      "method": "snwd_delta",
+      "triplet": "2041:VT:SCAN",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "stowe",
+      "resortId": "66eb1b97cbd1c8aacee63acc",
+      "source": "snotel",
+      "date": "2026-11-19",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "2041:VT:SCAN",
+      "match": "weak",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "stowe",
+      "resortId": "66eb1b97cbd1c8aacee63acc",
+      "source": "snotel",
+      "date": "2026-11-20",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "2041:VT:SCAN",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "stowe",
+      "resortId": "66eb1b97cbd1c8aacee63acc",
+      "source": "snotel",
+      "date": "2026-11-21",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "2041:VT:SCAN",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "stowe",
+      "resortId": "66eb1b97cbd1c8aacee63acc",
+      "source": "snotel",
+      "date": "2026-11-22",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "2041:VT:SCAN",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "stowe",
+      "resortId": "66eb1b97cbd1c8aacee63acc",
+      "source": "snotel",
+      "date": "2026-11-23",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "2041:VT:SCAN",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "stowe",
+      "resortId": "66eb1b97cbd1c8aacee63acc",
+      "source": "snotel",
+      "date": "2026-11-24",
+      "newSnowIn": 1.0,
+      "method": "snwd_delta",
+      "triplet": "2041:VT:SCAN",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "stowe",
+      "resortId": "66eb1b97cbd1c8aacee63acc",
+      "source": "snotel",
+      "date": "2026-11-25",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "2041:VT:SCAN",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "stowe",
+      "resortId": "66eb1b97cbd1c8aacee63acc",
+      "source": "snotel",
+      "date": "2026-11-26",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "2041:VT:SCAN",
+      "match": "weak",
+      "flag": null
+    },
+    {
+      "resort": "stowe",
+      "resortId": "66eb1b97cbd1c8aacee63acc",
+      "source": "snotel",
+      "date": "2026-11-27",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "2041:VT:SCAN",
+      "match": "weak",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "vail",
+      "resortId": "66eb1b97cbd1c8aacee63a7d",
+      "source": "snotel",
+      "date": "2026-11-05",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "842:CO:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "vail",
+      "resortId": "66eb1b97cbd1c8aacee63a7d",
+      "source": "snotel",
+      "date": "2026-11-06",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "842:CO:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "vail",
+      "resortId": "66eb1b97cbd1c8aacee63a7d",
+      "source": "snotel",
+      "date": "2026-11-07",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "842:CO:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "vail",
+      "resortId": "66eb1b97cbd1c8aacee63a7d",
+      "source": "snotel",
+      "date": "2026-11-08",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "842:CO:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "vail",
+      "resortId": "66eb1b97cbd1c8aacee63a7d",
+      "source": "snotel",
+      "date": "2026-11-09",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "842:CO:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "vail",
+      "resortId": "66eb1b97cbd1c8aacee63a7d",
+      "source": "snotel",
+      "date": "2026-11-10",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "842:CO:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "vail",
+      "resortId": "66eb1b97cbd1c8aacee63a7d",
+      "source": "snotel",
+      "date": "2026-11-11",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "842:CO:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "vail",
+      "resortId": "66eb1b97cbd1c8aacee63a7d",
+      "source": "snotel",
+      "date": "2026-11-12",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "842:CO:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "vail",
+      "resortId": "66eb1b97cbd1c8aacee63a7d",
+      "source": "snotel",
+      "date": "2026-11-13",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "842:CO:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "vail",
+      "resortId": "66eb1b97cbd1c8aacee63a7d",
+      "source": "snotel",
+      "date": "2026-11-14",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "842:CO:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "vail",
+      "resortId": "66eb1b97cbd1c8aacee63a7d",
+      "source": "snotel",
+      "date": "2026-11-15",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "842:CO:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "vail",
+      "resortId": "66eb1b97cbd1c8aacee63a7d",
+      "source": "snotel",
+      "date": "2026-11-16",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "842:CO:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "vail",
+      "resortId": "66eb1b97cbd1c8aacee63a7d",
+      "source": "snotel",
+      "date": "2026-11-17",
+      "newSnowIn": 1.0,
+      "method": "snwd_delta",
+      "triplet": "842:CO:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "vail",
+      "resortId": "66eb1b97cbd1c8aacee63a7d",
+      "source": "snotel",
+      "date": "2026-11-18",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "842:CO:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "vail",
+      "resortId": "66eb1b97cbd1c8aacee63a7d",
+      "source": "snotel",
+      "date": "2026-11-19",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "842:CO:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "vail",
+      "resortId": "66eb1b97cbd1c8aacee63a7d",
+      "source": "snotel",
+      "date": "2026-11-20",
+      "newSnowIn": 3.0,
+      "method": "snwd_delta",
+      "triplet": "842:CO:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "vail",
+      "resortId": "66eb1b97cbd1c8aacee63a7d",
+      "source": "snotel",
+      "date": "2026-11-21",
+      "newSnowIn": 1.0,
+      "method": "snwd_delta",
+      "triplet": "842:CO:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "vail",
+      "resortId": "66eb1b97cbd1c8aacee63a7d",
+      "source": "snotel",
+      "date": "2026-11-22",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "842:CO:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "vail",
+      "resortId": "66eb1b97cbd1c8aacee63a7d",
+      "source": "snotel",
+      "date": "2026-11-23",
+      "newSnowIn": 1.0,
+      "method": "snwd_delta",
+      "triplet": "842:CO:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "vail",
+      "resortId": "66eb1b97cbd1c8aacee63a7d",
+      "source": "snotel",
+      "date": "2026-11-24",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "842:CO:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "vail",
+      "resortId": "66eb1b97cbd1c8aacee63a7d",
+      "source": "snotel",
+      "date": "2026-11-25",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "842:CO:SNTL",
+      "match": "good",
+      "flag": "depth fell -1in (settling/melt) -> 0"
+    },
+    {
+      "resort": "vail",
+      "resortId": "66eb1b97cbd1c8aacee63a7d",
+      "source": "snotel",
+      "date": "2026-11-26",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "842:CO:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "vail",
+      "resortId": "66eb1b97cbd1c8aacee63a7d",
+      "source": "snotel",
+      "date": "2026-11-27",
+      "newSnowIn": 1.0,
+      "method": "snwd_delta",
+      "triplet": "842:CO:SNTL",
+      "match": "good",
+      "flag": null
+    },
+    {
+      "resort": "winter-park",
+      "resortId": "66eb1b97cbd1c8aacee63a83",
+      "source": "snotel",
+      "date": "2026-11-05",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1186:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "winter-park",
+      "resortId": "66eb1b97cbd1c8aacee63a83",
+      "source": "snotel",
+      "date": "2026-11-06",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1186:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "winter-park",
+      "resortId": "66eb1b97cbd1c8aacee63a83",
+      "source": "snotel",
+      "date": "2026-11-07",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1186:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "winter-park",
+      "resortId": "66eb1b97cbd1c8aacee63a83",
+      "source": "snotel",
+      "date": "2026-11-08",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1186:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "winter-park",
+      "resortId": "66eb1b97cbd1c8aacee63a83",
+      "source": "snotel",
+      "date": "2026-11-09",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1186:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "winter-park",
+      "resortId": "66eb1b97cbd1c8aacee63a83",
+      "source": "snotel",
+      "date": "2026-11-10",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1186:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "winter-park",
+      "resortId": "66eb1b97cbd1c8aacee63a83",
+      "source": "snotel",
+      "date": "2026-11-11",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1186:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "winter-park",
+      "resortId": "66eb1b97cbd1c8aacee63a83",
+      "source": "snotel",
+      "date": "2026-11-12",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1186:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "winter-park",
+      "resortId": "66eb1b97cbd1c8aacee63a83",
+      "source": "snotel",
+      "date": "2026-11-13",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1186:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "winter-park",
+      "resortId": "66eb1b97cbd1c8aacee63a83",
+      "source": "snotel",
+      "date": "2026-11-14",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1186:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "winter-park",
+      "resortId": "66eb1b97cbd1c8aacee63a83",
+      "source": "snotel",
+      "date": "2026-11-15",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1186:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "winter-park",
+      "resortId": "66eb1b97cbd1c8aacee63a83",
+      "source": "snotel",
+      "date": "2026-11-16",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1186:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "winter-park",
+      "resortId": "66eb1b97cbd1c8aacee63a83",
+      "source": "snotel",
+      "date": "2026-11-17",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1186:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "winter-park",
+      "resortId": "66eb1b97cbd1c8aacee63a83",
+      "source": "snotel",
+      "date": "2026-11-18",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1186:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "winter-park",
+      "resortId": "66eb1b97cbd1c8aacee63a83",
+      "source": "snotel",
+      "date": "2026-11-19",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1186:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "winter-park",
+      "resortId": "66eb1b97cbd1c8aacee63a83",
+      "source": "snotel",
+      "date": "2026-11-20",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1186:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "winter-park",
+      "resortId": "66eb1b97cbd1c8aacee63a83",
+      "source": "snotel",
+      "date": "2026-11-21",
+      "newSnowIn": 2.0,
+      "method": "snwd_delta",
+      "triplet": "1186:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "winter-park",
+      "resortId": "66eb1b97cbd1c8aacee63a83",
+      "source": "snotel",
+      "date": "2026-11-22",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1186:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "winter-park",
+      "resortId": "66eb1b97cbd1c8aacee63a83",
+      "source": "snotel",
+      "date": "2026-11-23",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1186:CO:SNTL",
+      "match": "moderate",
+      "flag": "depth fell -2in (settling/melt) -> 0"
+    },
+    {
+      "resort": "winter-park",
+      "resortId": "66eb1b97cbd1c8aacee63a83",
+      "source": "snotel",
+      "date": "2026-11-24",
+      "newSnowIn": 2.0,
+      "method": "snwd_delta",
+      "triplet": "1186:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "winter-park",
+      "resortId": "66eb1b97cbd1c8aacee63a83",
+      "source": "snotel",
+      "date": "2026-11-25",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1186:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "winter-park",
+      "resortId": "66eb1b97cbd1c8aacee63a83",
+      "source": "snotel",
+      "date": "2026-11-26",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1186:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    },
+    {
+      "resort": "winter-park",
+      "resortId": "66eb1b97cbd1c8aacee63a83",
+      "source": "snotel",
+      "date": "2026-11-27",
+      "newSnowIn": 0.0,
+      "method": "snwd_delta",
+      "triplet": "1186:CO:SNTL",
+      "match": "moderate",
+      "flag": null
+    }
+  ]
+}
