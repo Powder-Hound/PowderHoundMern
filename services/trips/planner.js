@@ -4,6 +4,7 @@ import { localOrigins, rules } from '../../data/trips/rules.v1.js';
 import { copy } from './copy.js';
 import { publicLodgingLinks } from './lodging.js';
 
+const passNames = { epic: 'Epic', ikon: 'Ikon', 'mountain-collective': 'Mountain Collective', indy: 'Indy' };
 const dayMs = 86_400_000;
 const bulletin = (label, sourceUrl) => ({ label, sourceUrl });
 const link = (label, url, kind) => ({ label, url, kind, compensated: false, sourceUrl: url });
@@ -25,7 +26,8 @@ export function passFit(resort, passes, dates) {
   }
   const match = families.find((pass) => resort.passes[pass]?.verified && resort.passes[pass].value);
   // The request only identifies a pass family. Exact product and remaining days are unknown.
-  if (match) return { status: 'limited', note: copy.passVariant, sourceUrl: passSources[match] };
+  if (match) return { status: 'limited', label: copy.passLists(passNames[match], resort.facts.name.value),
+    note: copy.passVariant, sourceUrl: resort.passes[match].sourceUrl };
   const unknown = families.find((pass) => !resort.passes[pass]?.verified);
   if (unknown) return { status: 'check', note: copy.passUnknown, sourceUrl: passSources[unknown] };
   return { status: 'not-covered', note: copy.passAbsent, sourceUrl: passSources[first] };
@@ -33,8 +35,11 @@ export function passFit(resort, passes, dates) {
 
 export function chooseDates(request) {
   const { startDate, endDate, stormDate, flexDays = 0 } = request;
-  const startOffset = request.origin.type === 'fly' ? 1 : 0;
-  const endOffset = endDate !== startDate || startOffset ? -1 : 0;
+  const fly = request.origin.type === 'fly';
+  const shortDrive = !fly && endDate <= addDays(startDate, 1);
+  const nightBefore = shortDrive && startDate !== endDate && stormDate === endDate;
+  const startOffset = fly || nightBefore ? 1 : 0;
+  const endOffset = shortDrive ? 0 : -1;
   const firstSki = addDays(startDate, startOffset);
   const lastSki = addDays(endDate, endOffset);
   let shift = 0;
@@ -47,7 +52,7 @@ export function chooseDates(request) {
   const end = addDays(endDate, shift);
   const powderDay = stormDate && stormDate >= addDays(firstSki, shift) && stormDate <= addDays(lastSki, shift)
     ? stormDate : undefined;
-  return { start, end, ...(powderDay && { powderDay }), holdLabel: copy.hold(powderDay ?? start) };
+  return { start, end, ...(powderDay && { powderDay }), holdDate: powderDay ?? addDays(start, startOffset) };
 }
 
 export function scoreResort(resort, request, dates, roadStatus) {
@@ -88,8 +93,10 @@ function travelFor(request, facts, dates) {
   const links = [...factLink(facts.road, 'road'), ...factLink(facts.transit, 'transit')];
   const legs = [];
   if (origin.type === 'drive') {
-    legs.push({ mode: 'drive', from: origin.city ?? copy.driveOrigin, to: name, label: copy.road, date: dates.start });
-    legs.push({ mode: 'drive', from: name, to: origin.city ?? copy.driveOrigin, label: copy.road, date: dates.end });
+    legs.push({ mode: 'drive', from: origin.city, to: name,
+      label: origin.city ? copy.route(origin.city, name) : copy.driveTo(name), date: dates.start });
+    legs.push({ mode: 'drive', from: name, to: origin.city,
+      label: origin.city ? copy.route(name, origin.city) : copy.driveHome, date: dates.end });
   } else if (facts.airport?.verified) {
     const airport = facts.airport.value;
     if (origin.airport !== airport) {
@@ -110,21 +117,37 @@ function travelFor(request, facts, dates) {
   }
   return {
     mode: origin.type, links,
-    legs: legs.map(({ label, ...leg }) => ({ ...leg, note: label })),
+    legs: legs.map(({ label, ...leg }) => leg.mode === 'drive' ? { ...leg, label } : { ...leg, note: label }),
   };
 }
 
-function itinerary(dates, mode, blocked) {
+function itinerary(dates, travel, facts, onMountain, lodging, blocked, operatorRequested) {
   const days = [];
-  const span = (Date.parse(dates.end) - Date.parse(dates.start)) / dayMs;
-  for (let offset = 0; offset <= span; offset++) {
-    const date = addDays(dates.start, offset);
-    const dayTrip = dates.start === dates.end && mode === 'drive';
-    const driveAndSki = mode === 'drive' && addDays(dates.start, 1) === dates.end;
-    const title = dayTrip ? copy.dayTrip : date === dates.end ? copy.departure :
-      date === dates.start && dates.powderDay !== date && !driveAndSki ? copy.arrival : copy.ride;
-    const notes = blocked ? [blocked] : date === dates.powderDay ? [copy.powder] : [];
-    days.push({ date, title: blocked ? copy.blocked : title, notes });
+  const fly = travel.mode === 'fly';
+  const overnight = dates.start < dates.end;
+  const shortDrive = !fly && dates.end <= addDays(dates.start, 1);
+  const road = factLink(facts.road, 'road');
+  const transit = factLink(facts.transit, 'transit');
+  const lifts = factLink(facts.liftStatus, 'resort');
+  const transport = fly ? [...factLink(facts.airportTravel, 'transit'), ...road] : road;
+  const activities = [...onMountain.guides, ...(operatorRequested ? factLink(facts.avalanche, 'avalanche') : [])];
+  if (blocked) return [{ date: dates.start, title: copy.blocked, notes: [blocked], links: road }];
+  for (let date = dates.start; date <= dates.end; date = addDays(date, 1)) {
+    const first = date === dates.start;
+    const last = date === dates.end;
+    const ski = shortDrive ? !first || date >= dates.holdDate : !last && (!first || !fly);
+    const title = ski ? copy.ride(facts.name.value, last && overnight) : first ? copy.arrival : copy.departure;
+    const notes = [];
+    if (first) notes.push(fly ? copy.flyNote : copy.driveNote);
+    if (first && overnight) notes.push(copy.lodgingNight);
+    if (date === dates.powderDay) notes.push(copy.powder);
+    const links = [
+      ...(first || last ? transport : []),
+      ...(ski ? [...lifts, ...onMountain.lessons, ...activities] : first ? lifts : []),
+      ...((first || ski) ? transit : []),
+      ...(first ? [...onMountain.rentals, ...(lodging.directLink ? [lodging.directLink] : [])] : []),
+    ];
+    days.push({ date, title, notes, links: [...new Map(links.map((item) => [item.url, item])).values()] });
   }
   return days;
 }
@@ -140,8 +163,17 @@ export function planTrip(request, {
   const { resort, fit, feasible, incompatible, closedRoad, closedResort, childLessons, lodgingFit, ownRegion } = selected;
   const { slug, facts } = resort;
   const direct = facts.name.sourceUrl;
-  const alternatives = ranked.filter((row) => row.feasible && row.resort.slug !== slug).slice(0, 2)
-    .map((row) => resortSummary(row.resort));
+  const alternatives = ranked.filter(({ feasible: eligible, resort: candidate }) =>
+    eligible && candidate.slug !== slug &&
+    (request.origin.type === 'fly' || candidate.facts.state.value === facts.state.value))
+    .slice(0, 2)
+    .map(({ resort: alternative, fit: alternativeFit }) => {
+      const summary = resortSummary(alternative);
+      const reason = alternativeFit.label ? `${alternativeFit.label}.` :
+        request.origin.type === 'fly' && summary.airport ? copy.airportListed(summary.airport) :
+          copy.resortLocation(summary.name, summary.state);
+      return { ...summary, reason };
+    });
   const lodgingRow = publicLodgingLinks(lodgingLinks, lodgingLinksLive && !fixture).find((row) => row.resortSlug === slug);
   const overnight = dates.start < dates.end;
   const lodging = {
@@ -156,12 +188,16 @@ export function planTrip(request, {
     lodging.label = overnight ? copy.lodging : copy.dayOnly;
   }
 
+  if (overnight && feasible && facts.lodgingPage?.verified) {
+    [lodging.directLink] = factLink(facts.lodgingPage, 'resort');
+  }
   const wants = request.wants ?? [];
   const lessons = wants.includes('lessons') || request.party.some(({ role, ability }) => role === 'child' || ability === 'beginner');
   const operatorWants = wants.filter((want) => ['guide', 'cat', 'heli'].includes(want));
   const guides = operatorWants.flatMap((want) => factLink(facts[want], 'operator'));
   const blocked = closedRoad ? copy.closedRoad : closedResort ? copy.closedResort :
-    incompatible ? copy.unsupportedParty : !feasible ? copy.airport : undefined;
+    incompatible ? copy.unsupportedParty : !feasible ?
+      (facts.airport?.verified ? copy.sameAirport : copy.gatewayUnknown) : undefined;
   const travel = travelFor(request, facts, dates);
   if (!feasible) {
     travel.legs = [];
@@ -170,45 +206,50 @@ export function planTrip(request, {
 
   const checks = [
     bulletin(closedRoad ? copy.closedRoad : copy.road, facts.road.sourceUrl),
-    bulletin(closedResort ? copy.closedResort : copy.lifts, facts.trailMap.sourceUrl),
-    bulletin(fit.note, fit.sourceUrl),
+    bulletin(closedResort ? copy.closedResort : copy.lifts, facts.liftStatus?.sourceUrl),
   ];
-  if (incompatible || !facts.terrain.verified) checks.push(bulletin(copy.unsupportedParty, facts.trailMap.sourceUrl));
-  if (lessons) checks.push(bulletin(copy.lessons, facts.lessons.sourceUrl));
-  if (wants.includes('rentals')) checks.push(bulletin(copy.rentals, facts.rentals.sourceUrl));
+  if (incompatible || !facts.terrain.verified ||
+    (!facts.snowboard.verified && request.party.some(({ sport }) => sport === 'board'))) {
+    checks.push(bulletin(copy.unsupportedParty, incompatible ? facts.snowboard.sourceUrl : facts.trailMap.sourceUrl));
+  }
+  if (lessons) checks.push(bulletin(copy.lessons, facts.lessons.verified ? facts.lessons.sourceUrl : undefined));
+  if (wants.includes('rentals')) checks.push(bulletin(copy.rentals, facts.rentals.verified ? facts.rentals.sourceUrl : undefined));
   if (dates.powderDay) checks.push(bulletin(copy.powder, direct));
   if (request.origin.type === 'fly') {
     const flightReady = feasible && Boolean(request.origin.airport);
     checks.push(bulletin(flightReady ? copy.flyDates : copy.airport, facts.airport?.sourceUrl ?? direct));
   }
   if (operatorWants.length) {
-    for (const guide of guides) checks.push(bulletin(copy.operator, guide.sourceUrl));
+    if (guides.length) checks.push(bulletin(copy.operator));
     if (guides.length !== operatorWants.length) checks.push(bulletin(copy.operatorUnknown, direct));
     checks.push({ ...bulletin(copy.checkAvalanche(facts.avalanche.value), facts.avalanche.sourceUrl), kind: 'avalanche' });
   }
 
+  const summary = resortSummary(resort);
   const why = [];
-  if (ownRegion && feasible && request.origin.type === 'drive') why.push(copy.startingState(facts.name.value));
-  if (facts.airport?.verified && feasible && request.origin.type === 'fly') why.push(copy.airportListed(facts.airport.value));
-  if (childLessons) why.push(copy.lessonFit);
-  if (lodgingFit) why.push(copy.lodgingFit);
-  if (!why.length) why.push(blocked ?? fit.note);
+  if (feasible) {
+    if (ownRegion && request.origin.type === 'drive') why.push(copy.startingState(summary.name, summary.state, request.origin.city));
+    if (summary.airport && request.origin.type === 'fly') why.push(copy.airportListed(summary.airport));
+    if (childLessons) why.push(copy.lessonFit);
+    if (lodgingFit) why.push(copy.lodgingFit(summary.name, request.lodgingStyle));
+  }
+  const onMountain = {
+    tickets: [link(copy.liftTickets, direct, 'resort')],
+    lessons: lessons ? factLink(facts.lessons, 'resort') : [],
+    rentals: wants.includes('rentals') ? factLink(facts.rentals, 'resort') : [],
+    guides,
+  };
   const id = createHash('sha256').update(JSON.stringify({ slug, request, dates }, (_, value) => {
     if (!value || typeof value !== 'object' || Array.isArray(value)) return value;
     return Object.fromEntries(Object.keys(value).sort().map((key) => [key, value[key]]));
   })).digest('hex').slice(0, 24);
 
   return {
-    id, resort: resortSummary(resort), alternatives, why, passFit: fit, dates,
-    days: itinerary(dates, request.origin.type, blocked), travel, lodging,
-    onMountain: {
-      tickets: [link(copy.liftTickets, direct, 'resort')],
-      lessons: lessons ? factLink(facts.lessons, 'resort') : [],
-      rentals: wants.includes('rentals') ? factLink(facts.rentals, 'resort') : [],
-      guides,
-    },
+    id, resort: summary, alternatives, why, passFit: fit, dates: feasible ? dates : { start: dates.start, end: dates.end },
+    days: itinerary(dates, travel, facts, onMountain, lodging, blocked, operatorWants.length),
+    travel, lodging, onMountain,
     apres: wants.includes('apres') ? factLink(facts.dining, 'resort') : [],
-    checks, disclosures: [copy.cost, ...(lodging.disclosure ? [lodging.disclosure] : [])],
+    checks, disclosures: [copy.cost],
     generatedAt, fixture,
   };
 }

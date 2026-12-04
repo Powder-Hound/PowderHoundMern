@@ -24,8 +24,8 @@ const approved = { resortSlug: 'snowbird', status: 'approved', url: 'https://exp
 const enabled = { TRIP_PLANNER_ENABLED: 'true' };
 
 test('pilot catalog has unique slugs, season evidence, and a pending lodging seed for every resort', () => {
-  assert.equal(catalog.length, 13);
-  assert.equal(new Set(catalog.map(({ slug }) => slug)).size, 13);
+  assert.equal(catalog.length, 14);
+  assert.equal(new Set(catalog.map(({ slug }) => slug)).size, 14);
   assert.deepEqual(lodgingSeed.map(({ resortSlug }) => resortSlug), catalog.map(({ slug }) => slug));
   assert.ok(lodgingSeed.every(({ status, url }) => status === 'pending-remint' && url === null));
   for (const row of catalog) {
@@ -49,7 +49,7 @@ test('pass family membership is conditional and outside-season access remains a 
 test('date flexibility reaches a ski day and leaves distant storms outside the hold', () => {
   const fly = { ...drive, origin: { type: 'fly', airport: 'LAX' }, flexDays: 2 };
   assert.deepEqual(chooseDates({ ...fly, stormDate: '2027-01-17' }), {
-    start: '2027-01-16', end: '2027-01-18', powderDay: '2027-01-17', holdLabel: 'Hold 2027-01-17',
+    start: '2027-01-16', end: '2027-01-18', powderDay: '2027-01-17', holdDate: '2027-01-17',
   });
   assert.equal(chooseDates({ ...fly, stormDate: '2027-01-18' }).powderDay, undefined);
 });
@@ -192,7 +192,7 @@ test('planner is 404 when off and stays are 404 in default mode', async () => {
   assert.equal((await off('/resorts')).status, 404);
   assert.equal((await off('/plan', drive)).status, 404);
   const on = serve(enabled);
-  assert.equal((await on('/resorts')).body.resorts.length, 13);
+  assert.equal((await on('/resorts')).body.resorts.length, 14);
   assert.equal((await on('/plan', drive)).status, 200);
   assert.equal((await on('/stays/search', {})).status, 404);
 });
@@ -250,4 +250,39 @@ test('lodging approval CLI defaults to offline dry run and refuses a URI without
   assert.equal(parseApproval(args).apply, undefined);
   assert.throws(() => parseApproval([...args, '--uri', 'mongodb://127.0.0.1/trip_test']), /explicit --apply/);
   assert.throws(() => parseApproval([...args, '--apply', '--uri', 'mongodb://example.org/trip_test']), /local Mongo URI/);
+});
+
+
+test('fly plans need two nights, and verified gateway plans have ski days', async () => {
+  const send = serve(enabled);
+  const fly = { ...drive, stormDate: '2027-01-15', origin: { type: 'fly', airport: 'JFK' } };
+  for (const endDate of [dates.startDate, '2027-01-15']) {
+    const response = await send('/plan', { ...fly, endDate });
+    assert.equal(response.status, 400);
+    assert.deepEqual(response.body.fields, ['endDate']);
+  }
+  const { body: { plan } } = await send('/plan', fly);
+  assert.equal(plan.travel.legs[0].to, 'SLC');
+  assert.equal(plan.days[1].title, 'Ski Snowbird');
+  assert.ok(plan.days[1].links.some(({ label }) => label === 'Snowbird lift and trail report'));
+  assert.equal(plan.passFit.label, 'Ikon lists Snowbird');
+  assert.ok(plan.alternatives.every(({ reason }) => reason));
+});
+
+test('the night before a drive trip keeps the storm day available to ski', () => {
+  const stormDate = '2027-01-15';
+  const plan = planTrip({ ...drive, origin: { type: 'drive' }, stormDate, endDate: stormDate });
+  assert.equal(plan.dates.holdDate, stormDate);
+  assert.deepEqual(plan.days.map(({ title }) => title), ['Travel day', 'Ski Snowbird and head home']);
+  assert.deepEqual(plan.travel.legs.map(({ label }) => label), ['Drive to Snowbird', 'Drive home']);
+  assert.deepEqual(plan.why, []);
+});
+
+test('catalog distinguishes documented pass memberships from unknowns', () => {
+  assert.equal(find('loveland').passes.indy.value, true);
+  assert.equal(find('snowbird').passes.epic.verified, false);
+  for (const slug of ['arapahoe-basin', 'palisades-tahoe']) {
+    assert.equal(find(slug).passes['mountain-collective'].value, false);
+    assert.equal(find(slug).passes['mountain-collective'].verified, true);
+  }
 });

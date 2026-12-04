@@ -18,7 +18,7 @@ const isoDate = (path) => body(path).isString().bail().matches(/^(?:[1-8]\d{3}|9
   .isISO8601({ strict: true });
 const dateRange = (start, end, minimum) => body(end).custom((value, { req }) => {
   const nights = (Date.parse(value) - Date.parse(req.body?.[start])) / 86_400_000;
-  return nights >= minimum && nights <= 31;
+  return nights >= (minimum ?? (req.body?.origin?.type === 'fly' ? 2 : 0)) && nights <= 31;
 });
 
 const planRules = [
@@ -28,7 +28,7 @@ const planRules = [
   oneOf('origin.type', ['drive', 'fly']),
   shortString('origin.city', 100).optional(),
   body('origin.airport').optional().isString().bail().matches(/^[A-Za-z]{3}$/).toUpperCase(),
-  isoDate('startDate'), isoDate('endDate'), dateRange('startDate', 'endDate', 0),
+  isoDate('startDate'), isoDate('endDate'), dateRange('startDate', 'endDate'),
   integer('flexDays', 0, 3).optional(),
   body('party').isArray({ min: 1, max: 20 }),
   body('party.*').isObject({ strict: true }),

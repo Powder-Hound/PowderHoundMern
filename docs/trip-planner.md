@@ -1,8 +1,8 @@
 # Trip planner backend
 
-The signed-out planner serves a season-versioned catalog, ranks resorts, and builds an itinerary from the submitted dates and party. It uses source links for pass access, road status, lessons, rentals and verified operators. Jackson Hole, Big Sky and Palisades Tahoe have published airport gateways and unpaid Google Flights and Kiwi search links.
+The signed-out planner serves a season-versioned catalog, ranks resorts, and builds an itinerary from the submitted dates and party. It uses source links for pass access, road status, lessons, rentals and verified operators. Resorts with a published airport gateway get unpaid Google Flights and Kiwi search links. A fly trip needs at least two nights.
 
-The brief names 14 resorts and sets the pilot size to 13. This build includes Alta, Snowbird, Brighton, Solitude, Park City, Breckenridge, Keystone, Arapahoe Basin, Copper Mountain, Vail, Jackson Hole, Big Sky and Palisades Tahoe. Loveland is outside this pilot.
+The pilot catalog and pending lodging seed cover 14 resorts, including Loveland on I-70.
 
 ## Flags
 
@@ -12,7 +12,8 @@ The brief names 14 resorts and sets the pilot size to 13. This build includes Al
 | `DUFFEL_MODE` | off | `mock` serves fixture stays. `test` requires a server-side `duffel_test_` token and serves a 503 stub. |
 | `LODGING_LINKS_LIVE` | off | Exact value `true` allows approved planner URLs. |
 | `VITE_TRIP_PLANNER` | off | Controls the planner UI in the client. |
-| `VITE_TRIP_PLANNER_FIXTURES` | off | Client value `1` uses bundled fixtures. |
+| `VITE_TRIP_PLANNER_FIXTURES` | off | Client value `1` replays bundled backend plans. |
+| `VITE_TRIP_PLANNER_MOCK_STAYS` | off | Client value `1` shows sandbox stays when the server or fixture offers them. |
 
 Startup rejects tokens with the `duffel_live_` prefix. The planner and adapter make no supplier calls.
 
@@ -25,7 +26,7 @@ npm test
 node scripts/export-trip-fixtures.js
 ```
 
-The exporter writes four `{ plan }` responses, `resorts.json` and `lodging-links.json` to the workspace's `shared-fixtures/` using a fixed timestamp. Tests use in-memory HTTP streams and fixture data.
+The exporter writes five `{ plan }` responses, `scenario-requests.json`, `resorts.json` and `lodging-links.json` to the workspace's `shared-fixtures/` using a fixed timestamp. Copy the JSON files into the client’s `src/tripPlanner/fixtures/` to refresh preview mode. Tests use in-memory HTTP streams and fixture data.
 
 To serve only the planner locally, start Express with the mock stays adapter. This avoids starting the main server's scheduled jobs and connecting to Mongo.
 
@@ -45,13 +46,13 @@ JS
 
 ## Catalog and planning limits
 
-Catalog facts include an issuer or official source and a verification flag. An unverified fact has a null `verifiedAt`. Published pass-family membership is separate from a traveler's entitlement. The request has no exact product, remaining days or reservation data, so the planner asks travelers to check. Indy membership remains unverified in this pilot. Lesson age bands are populated only when reviewed. Approximate map centers are used for mock stays search. Operating dates and property-to-lift access remain checks.
+Catalog facts include an issuer or official source and a verification flag. An unverified fact has a null `verifiedAt`. Published pass-family membership is separate from a traveler's entitlement. The request has no exact product, remaining days or reservation data, so the planner asks travelers to check. Indy lists Loveland. Other unconfirmed memberships stay unknown. The Mountain Collective’s published 2026/27 roster excludes Arapahoe Basin and Palisades Tahoe. Unchecked templated lessons, rentals and map pages are marked unverified. Lesson age bands are populated only when reviewed. Approximate map centers are used for mock stays search. Operating dates and property-to-lift access remain checks.
 
 Storm dates come from the request. Road and resort checks point to official sources for current conditions. The itinerary leaves flight schedules, lodging availability and prices, and winter transfer times for the traveler to verify.
 
 ## Approve an Expedia Creator link
 
-Planner approvals live in `tripLodgingLinks`. The existing Dashboard query and resort population expose legacy `expediaLinks` documents. A separate collection keeps planner approvals out of those reads and allows stable slug-based lookup without a resort ID migration. Missing approval rows fall back to the checked-in 13-resort seed. The public endpoint omits URLs unless approval and the live flag are both present, and a fixture plan keeps its lodging action pending.
+Planner approvals live in `tripLodgingLinks`. The existing Dashboard query and resort population expose legacy `expediaLinks` documents. A separate collection keeps planner approvals out of those reads and allows stable slug-based lookup without a resort ID migration. Missing approval rows fall back to the checked-in 14-resort seed. The public endpoint omits URLs unless approval and the live flag are both present, and a fixture plan keeps its lodging action pending.
 
 Once Colin has re-minted and reviewed a Creator URL, dry-run the update. Replace the sample code before applying it.
 

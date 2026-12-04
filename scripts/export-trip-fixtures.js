@@ -8,10 +8,11 @@ const generatedAt = '2026-12-03T00:00:00.000Z';
 const adult = (ability) => ({ role: 'adult', sport: 'ski', ability });
 const child = { role: 'child', ageBand: '6-12', sport: 'ski', ability: 'beginner' };
 const dates = { startDate: '2027-01-14', endDate: '2027-01-16', stormDate: '2027-01-15' };
+const flyDates = { ...dates, endDate: '2027-01-17' };
 const scenarios = {
   'snowbird-drive': {
-    ...dates, resortSlug: 'snowbird', origin: { type: 'drive', city: 'Salt Lake City' },
-    party: [adult('intermediate'), adult('intermediate')], passes: ['epic'], budget: 'mid',
+    ...dates, startDate: dates.stormDate, endDate: dates.stormDate, resortSlug: 'snowbird', origin: { type: 'drive', city: 'Salt Lake City' },
+    party: [adult('intermediate'), adult('advanced')], passes: ['ikon'], budget: 'mid',
     wants: ['rentals', 'guide'],
   },
   'breckenridge-drive': {
@@ -20,12 +21,17 @@ const scenarios = {
     wants: ['lessons', 'rentals'],
   },
   'jackson-hole-fly': {
-    ...dates, resortSlug: 'jackson-hole', origin: { type: 'fly', airport: 'JFK' },
+    ...flyDates, resortSlug: 'jackson-hole', origin: { type: 'fly', airport: 'JFK' },
     party: [adult('advanced'), adult('advanced')], passes: ['ikon'], budget: 'high',
-    lodgingStyle: 'walk-to-lift', wants: ['guide'],
+    lodgingStyle: 'walk-to-lift', wants: ['guide', 'cat'],
+  },
+  'snowbird-fly': {
+    ...flyDates, resortSlug: 'snowbird', origin: { type: 'fly', airport: 'JFK' },
+    party: [adult('intermediate'), adult('advanced')], passes: ['ikon'], budget: 'mid',
+    lodgingStyle: 'walk-to-lift', wants: ['rentals'],
   },
   'palisades-tahoe-fly': {
-    ...dates, resortSlug: 'palisades-tahoe', origin: { type: 'fly', airport: 'LAX' },
+    ...flyDates, resortSlug: 'palisades-tahoe', origin: { type: 'fly', airport: 'LAX' },
     party: [adult('intermediate')], passes: ['ikon'], budget: 'mid',
     lodgingStyle: 'shuttle-ok', wants: ['rentals'],
   },
@@ -33,6 +39,7 @@ const scenarios = {
 
 await mkdir(output, { recursive: true });
 const payloads = {
+  'scenario-requests': scenarios,
   resorts: { resorts: catalog.map(resortSummary) },
   'lodging-links': { links: publicLodgingLinks() },
 };

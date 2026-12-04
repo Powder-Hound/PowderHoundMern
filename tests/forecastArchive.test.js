@@ -1,3 +1,4 @@
+import { memoryHttp } from "./helpers/memoryHttp.js";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -38,20 +39,6 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const ISSUED = new Date("2026-11-29T13:30:00.000Z");
 const ISSUED_LATER = new Date("2026-11-29T18:00:00.000Z");
 const NEXT_DAY = new Date("2026-11-30T13:30:00.000Z");
-
-function listen(app) {
-  return new Promise((resolve, reject) => {
-    const server = app.listen(0, "127.0.0.1");
-    server.once("listening", () => resolve(server));
-    server.once("error", reject);
-  });
-}
-
-function close(server) {
-  return new Promise((resolve, reject) => {
-    server.close((err) => (err ? reject(err) : resolve()));
-  });
-}
 
 function memorySnapshots() {
   const docs = [];
@@ -697,20 +684,19 @@ describe("GET /api/archive/forecast", () => {
     process.env.JWT_SECRET = "archive-test-secret";
     const app = express();
     app.use("/api/archive", archiveRouter);
-    const server = await listen(app);
+    const send = memoryHttp(app);
     const originalError = console.error;
     console.error = () => {};
     try {
-      const { port } = server.address();
-      const missing = await fetch(
-        `http://127.0.0.1:${port}/api/archive/forecast?resortId=507f1f77bcf86cd799439011&from=2026-11-01&to=2026-11-30`
+      const missing = await send(
+        `/api/archive/forecast?resortId=507f1f77bcf86cd799439011&from=2026-11-01&to=2026-11-30`
       );
       const missingBody = await missing.json();
       assert.equal(missing.status, 401);
       assert.equal(missingBody.message, "Malformed or missing token");
 
-      const bad = await fetch(
-        `http://127.0.0.1:${port}/api/archive/forecast?resortId=507f1f77bcf86cd799439011&from=2026-11-01&to=2026-11-30`,
+      const bad = await send(
+        `/api/archive/forecast?resortId=507f1f77bcf86cd799439011&from=2026-11-01&to=2026-11-30`,
         { headers: { authorization: "Bearer not-a-token" } }
       );
       const badBody = await bad.json();
@@ -720,7 +706,6 @@ describe("GET /api/archive/forecast", () => {
       console.error = originalError;
       if (previous == null) delete process.env.JWT_SECRET;
       else process.env.JWT_SECRET = previous;
-      await close(server);
     }
   });
 

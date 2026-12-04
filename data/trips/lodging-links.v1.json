@@ -60,6 +60,12 @@
     "url": null
   },
   {
+    "resortSlug": "loveland",
+    "brand": "Expedia",
+    "status": "pending-remint",
+    "url": null
+  },
+  {
     "resortSlug": "jackson-hole",
     "brand": "Expedia",
     "status": "pending-remint",
