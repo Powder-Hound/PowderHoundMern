@@ -1,13 +1,18 @@
 import { ExpediaLink } from "../models/expediaLink.model.js";
+import {
+  chooseExpediaLinkDoc,
+  linkListError,
+  presentExpediaLinkDocs,
+} from "../utils/expediaAffiliateLinks.js";
 
-// Get all Expedia links
+// Get all Expedia links. One document per resort, malformed links omitted.
 export const getAllExpediaLinks = async (req, res) => {
   try {
     const expediaLinks = await ExpediaLink.find().populate(
       "resortId",
       "resortName"
     );
-    res.status(200).send(expediaLinks);
+    res.status(200).send(presentExpediaLinkDocs(expediaLinks));
   } catch (error) {
     res.status(500).send({ message: "Server error", error: error.message });
   }
@@ -17,10 +22,11 @@ export const getAllExpediaLinks = async (req, res) => {
 export const getExpediaLinksByResort = async (req, res) => {
   try {
     const { resortId } = req.params;
-    const expediaLink = await ExpediaLink.findOne({ resortId }).populate(
+    const docs = await ExpediaLink.find({ resortId }).populate(
       "resortId",
       "resortName"
     );
+    const expediaLink = chooseExpediaLinkDoc(docs);
 
     if (!expediaLink) {
       return res
@@ -39,8 +45,12 @@ export const addExpediaLinks = async (req, res) => {
   try {
     const { resortId, links } = req.body;
 
-    if (!resortId || !links || !Array.isArray(links)) {
+    if (!resortId || !Array.isArray(links)) {
       return res.status(400).send({ message: "Invalid data format" });
+    }
+    const linkProblem = linkListError(links);
+    if (linkProblem) {
+      return res.status(400).send({ message: linkProblem });
     }
 
     const newExpediaLink = new ExpediaLink({ resortId, links });
@@ -63,6 +73,10 @@ export const updateExpediaLinks = async (req, res) => {
 
     if (!Array.isArray(links)) {
       return res.status(400).send({ message: "Links should be an array" });
+    }
+    const linkProblem = linkListError(links);
+    if (linkProblem) {
+      return res.status(400).send({ message: linkProblem });
     }
 
     const updatedExpediaLink = await ExpediaLink.findOneAndUpdate(

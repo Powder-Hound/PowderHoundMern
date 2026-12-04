@@ -1,0 +1,41 @@
+rank,resortId,resortName,expedia_search_url,affiliate_link
+1,66eb1b97cbd1c8aacee63a72,Park City Mountain Resort,https://www.expedia.com/Hotel-Search?destination=Park%20City%2C%20Utah&startDate=2027-01-22&endDate=2027-01-25,https://expedia.com/affiliate/f43J4Un
+2,66eb1b97cbd1c8aacee63a70,Snowbird,https://www.expedia.com/Hotel-Search?destination=Snowbird%2C%20Utah&startDate=2027-01-22&endDate=2027-01-25,https://expedia.com/affiliate/xKXQFRj
+3,66eb1b97cbd1c8aacee63a6f,Alta Ski Area,https://www.expedia.com/Hotel-Search?destination=Alta%2C%20Utah&startDate=2027-01-22&endDate=2027-01-25,https://expedia.com/affiliate/9sgPcnq
+4,66eb1b97cbd1c8aacee63a73,Brighton Resort,https://www.expedia.com/Hotel-Search?destination=Brighton%2C%20Utah&startDate=2027-01-22&endDate=2027-01-25,https://expedia.com/affiliate/w1XO7Ee
+5,66eb1b97cbd1c8aacee63a71,Deer Valley Resort,https://www.expedia.com/Hotel-Search?destination=Park%20City%2C%20Utah&startDate=2027-01-22&endDate=2027-01-25,https://expedia.com/affiliate/f43J4Un
+6,66eb1b97cbd1c8aacee63a7d,Vail,https://www.expedia.com/Hotel-Search?destination=Vail%2C%20Colorado&startDate=2027-01-22&endDate=2027-01-25,https://expedia.com/affiliate/y3bLnSa
+7,66eb1b97cbd1c8aacee63a7c,Breckenridge,https://www.expedia.com/Hotel-Search?destination=Breckenridge%2C%20Colorado&startDate=2027-01-22&endDate=2027-01-25,https://expedia.com/affiliate/Tg6Ij1Y
+8,66eb1b97cbd1c8aacee63a80,Steamboat,https://www.expedia.com/Hotel-Search?destination=Steamboat%20Springs%2C%20Colorado&startDate=2027-01-22&endDate=2027-01-25,https://expedia.com/affiliate/F7nFuWn
+9,66eb1b97cbd1c8aacee63a83,Winter Park Resort,https://www.expedia.com/Hotel-Search?destination=Winter%20Park%2C%20Colorado&startDate=2027-01-22&endDate=2027-01-25,https://expedia.com/affiliate/VBqCD4S
+10,66eb1b97cbd1c8aacee63a7b,Aspen Snowmass,https://www.expedia.com/Hotel-Search?destination=Aspen%2C%20Colorado&startDate=2027-01-22&endDate=2027-01-25,https://expedia.com/affiliate/qIHd2z3
+11,66eb1b97cbd1c8aacee63a8e,Squaw Valley Alpine Meadows (Palisades Tahoe),https://www.expedia.com/Hotel-Search?destination=Olympic%20Valley%2C%20California&startDate=2027-01-22&endDate=2027-01-25,https://expedia.com/affiliate/ksuGgDM
+12,66eb1b97cbd1c8aacee63a8f,Heavenly Mountain Resort,https://www.expedia.com/Hotel-Search?destination=South%20Lake%20Tahoe%2C%20California&startDate=2027-01-22&endDate=2027-01-25,https://expedia.com/affiliate/vRmMo3c
+13,66eb1b97cbd1c8aacee63abc,Jackson Hole Mountain Resort,https://www.expedia.com/Hotel-Search?destination=Teton%20Village%2C%20Wyoming&startDate=2027-01-22&endDate=2027-01-25,https://expedia.com/affiliate/SlwEy4J
+14,66eb1b97cbd1c8aacee63ac1,Big Sky Resort,https://www.expedia.com/Hotel-Search?destination=Big%20Sky%2C%20Montana&startDate=2027-01-22&endDate=2027-01-25,https://expedia.com/affiliate/jPYIdob
+15,66eb1b97cbd1c8aacee63a8d,Mammoth Mountain,https://www.expedia.com/Hotel-Search?destination=Mammoth%20Lakes%2C%20California&startDate=2027-01-22&endDate=2027-01-25,https://expedia.com/affiliate/DFo2aqj
+16,66eb1b97cbd1c8aacee63aa5,Mt. Bachelor,https://www.expedia.com/Hotel-Search?destination=Bend%2C%20Oregon&startDate=2027-01-22&endDate=2027-01-25,https://expedia.com/affiliate/ZFLkukM
+17,66eb1b97cbd1c8aacee63a9e,Stevens Pass,https://www.expedia.com/Hotel-Search?destination=Skykomish%2C%20Washington&startDate=2027-01-22&endDate=2027-01-25,https://expedia.com/affiliate/YGeyHF0
+18,66eb1b97cbd1c8aacee63a9d,Crystal Mountain,https://www.expedia.com/Hotel-Search?destination=Enumclaw%2C%20Washington&startDate=2027-01-22&endDate=2027-01-25,https://expedia.com/affiliate/gA17kwM
+19,66eb1b97cbd1c8aacee63acc,Stowe Mountain Resort,https://www.expedia.com/Hotel-Search?destination=Stowe%2C%20Vermont&startDate=2027-01-22&endDate=2027-01-25,https://expedia.com/affiliate/AVDW0U1
+20,66eb1b97cbd1c8aacee63acd,Killington Resort,https://www.expedia.com/Hotel-Search?destination=Killington%2C%20Vermont&startDate=2027-01-22&endDate=2027-01-25,https://expedia.com/affiliate/ZAiOQkf
+21,66eb1b97cbd1c8aacee63a74,Solitude Mountain Resort,https://www.expedia.com/Hotel-Search?destination=Solitude%2C%20Utah&startDate=2027-01-22&endDate=2027-01-25,https://expedia.com/affiliate/VgsYATK
+22,66eb1b97cbd1c8aacee63a7e,Keystone,https://www.expedia.com/Hotel-Search?destination=Keystone%2C%20Colorado&startDate=2027-01-22&endDate=2027-01-25,https://expedia.com/affiliate/NyOc8YF
+23,66eb1b97cbd1c8aacee63a84,Arapahoe Basin,https://www.expedia.com/Hotel-Search?destination=Dillon%2C%20Colorado&startDate=2027-01-22&endDate=2027-01-25,https://expedia.com/affiliate/4yKC5l9
+24,66eb1b97cbd1c8aacee63a82,Copper Mountain,https://www.expedia.com/Hotel-Search?destination=Copper%20Mountain%2C%20Colorado&startDate=2027-01-22&endDate=2027-01-25,https://expedia.com/affiliate/RQOSsXH
+25,66eb1b97cbd1c8aacee63a89,Loveland Ski Area,https://www.expedia.com/Hotel-Search?destination=Georgetown%2C%20Colorado&startDate=2027-01-22&endDate=2027-01-25,https://expedia.com/affiliate/2Rfk7Qr
+26,66eb1b97cbd1c8aacee63aee,Whistler Blackcomb,https://www.expedia.com/Hotel-Search?destination=Whistler%2C%20British%20Columbia&startDate=2027-01-22&endDate=2027-01-25,https://expedia.com/affiliate/MCnT32G
+27,66eb1b97cbd1c8aacee63af3,Lake Louise Ski Resort,https://www.expedia.com/Hotel-Search?destination=Lake%20Louise%2C%20Alberta&startDate=2027-01-22&endDate=2027-01-25,https://expedia.com/affiliate/7jrc59c
+28,66eb1b97cbd1c8aacee63af4,Sunshine Village,https://www.expedia.com/Hotel-Search?destination=Banff%2C%20Alberta&startDate=2027-01-22&endDate=2027-01-25,https://expedia.com/affiliate/DL2eYCZ
+29,66eb1b97cbd1c8aacee63aef,Revelstoke Mountain Resort,https://www.expedia.com/Hotel-Search?destination=Revelstoke%2C%20British%20Columbia&startDate=2027-01-22&endDate=2027-01-25,https://expedia.com/affiliate/M6MctEY
+30,66eb1b97cbd1c8aacee63a7f,Telluride Ski Resort,https://www.expedia.com/Hotel-Search?destination=Telluride%2C%20Colorado&startDate=2027-01-22&endDate=2027-01-25,https://expedia.com/affiliate/AB4Kii2
+31,66eb1b97cbd1c8aacee63a8c,Crested Butte Mountain Resort,https://www.expedia.com/Hotel-Search?destination=Crested%20Butte%2C%20Colorado&startDate=2027-01-22&endDate=2027-01-25,https://expedia.com/affiliate/92XpuMK
+32,66eb1b97cbd1c8aacee63a85,Beaver Creek,https://www.expedia.com/Hotel-Search?destination=Avon%2C%20Colorado&startDate=2027-01-22&endDate=2027-01-25,https://expedia.com/affiliate/U8lLKxc
+33,66eb1b97cbd1c8aacee63ab5,Taos Ski Valley,https://www.expedia.com/Hotel-Search?destination=Taos%20Ski%20Valley%2C%20New%20Mexico&startDate=2027-01-22&endDate=2027-01-25,https://expedia.com/affiliate/92U7uwz
+34,66eb1b97cbd1c8aacee63aac,Sun Valley,https://www.expedia.com/Hotel-Search?destination=Ketchum%2C%20Idaho&startDate=2027-01-22&endDate=2027-01-25,https://expedia.com/affiliate/P4rYNh0
+35,66eb1b97cbd1c8aacee63ac2,Whitefish Mountain Resort,https://www.expedia.com/Hotel-Search?destination=Whitefish%2C%20Montana&startDate=2027-01-22&endDate=2027-01-25,https://expedia.com/affiliate/Sv9Jreq
+36,66eb1b97cbd1c8aacee63a76,Snowbasin Resort,https://www.expedia.com/Hotel-Search?destination=Huntsville%2C%20Utah&startDate=2027-01-22&endDate=2027-01-25,https://expedia.com/affiliate/P9UfM8y
+37,66eb1b97cbd1c8aacee63abd,Grand Targhee Resort,https://www.expedia.com/Hotel-Search?destination=Alta%2C%20Wyoming&startDate=2027-01-22&endDate=2027-01-25,https://expedia.com/affiliate/QvPBVJi
+38,66eb1b97cbd1c8aacee63a90,Northstar California,https://www.expedia.com/Hotel-Search?destination=Truckee%2C%20California&startDate=2027-01-22&endDate=2027-01-25,https://expedia.com/affiliate/6cRPIUF
+39,66eb1b97cbd1c8aacee63ad4,Sugarloaf Mountain,https://www.expedia.com/Hotel-Search?destination=Carrabassett%20Valley%2C%20Maine&startDate=2027-01-22&endDate=2027-01-25,https://expedia.com/affiliate/IQiCUsW
+40,66eb1b97cbd1c8aacee63af5,Mont Tremblant,https://www.expedia.com/Hotel-Search?destination=Mont%20Tremblant%2C%20Quebec&startDate=2027-01-22&endDate=2027-01-25,https://expedia.com/affiliate/KF0v3Zm

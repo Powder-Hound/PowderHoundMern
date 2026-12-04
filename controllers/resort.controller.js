@@ -1,4 +1,5 @@
 import { Resort } from "../models/resorts.model.js";
+import { sanitizeResortPayload } from "../utils/expediaAffiliateLinks.js";
 
 export const createResort = async (req, res) => {
   if (req.permissions === "admin") {
@@ -22,7 +23,7 @@ export const getResort = async (req, res) => {
   try {
     const resort = await Resort.findById(req.params.id).populate("expediaLink");
     if (resort) {
-      res.status(200).send({ success: true, data: resort });
+      res.status(200).send({ success: true, data: sanitizeResortPayload(resort) });
     } else {
       res.status(404).send({ success: false, message: "Resort not found" });
     }
@@ -63,7 +64,10 @@ export const findResort = async (req, res) => {
     try {
       const resort = await Resort.find(query).populate("expediaLink");
       if (resort) {
-        res.status(200).send({ success: true, data: resort });
+        res.status(200).send({
+          success: true,
+          data: resort.map(sanitizeResortPayload),
+        });
       } else {
         res.status(404).send({ success: false, message: "Resort not found" });
       }
@@ -95,7 +99,10 @@ export const findListOfResorts = async (req, res) => {
     const resorts = await Resort.find({ _id: { $in: ids } }).populate(
       "expediaLink"
     );
-    res.status(200).send({ success: true, data: resorts });
+    res.status(200).send({
+      success: true,
+      data: resorts.map(sanitizeResortPayload),
+    });
   } catch (error) {
     res.status(500).send({ success: false, message: error.message || error });
   }
@@ -133,7 +140,7 @@ export const getAllResorts = async (req, res) => {
     return res.status(200).send({
       success: true,
       resorts: {
-        data: resorts,
+        data: resorts.map(sanitizeResortPayload),
       },
     });
   } catch (error) {
@@ -154,7 +161,10 @@ export const updateResort = async (req, res) => {
         { new: true }
       ).populate("expediaLink");
       if (updatedResort) {
-        res.status(200).send({ success: true, data: updatedResort });
+        res.status(200).send({
+          success: true,
+          data: sanitizeResortPayload(updatedResort),
+        });
       } else {
         res.status(404).send({ success: false, message: "Resort not found" });
       }
