@@ -835,6 +835,16 @@ export function certainDroppedIdSet() {
   return cachedHiddenIds;
 }
 
+/** Off unless RESORT_DEDUPE_HIDE is exactly "true". Deploy does not hide ids. */
+export function resortDedupeHideEnabled(env = process.env) {
+  return String(env.RESORT_DEDUPE_HIDE ?? "").trim().toLowerCase() === "true";
+}
+
+export function harvestHiddenResortIds(env = process.env) {
+  if (!resortDedupeHideEnabled(env)) return new Set();
+  return certainDroppedIdSet();
+}
+
 let cachedAliases;
 
 /** Dropped CERTAIN id → kept id. REVIEW ids are not aliases. */
@@ -1498,7 +1508,7 @@ export function renderMergeListMarkdown(plan) {
   lines.push("## Aliases");
   lines.push("");
   lines.push(
-    "CERTAIN dropped ids alias to the kept id in `resolveResortId` before resort, weather, Expedia, archive, notification create, CRM, and followed-resort lookups. Notification create only swaps the resort id. It does not change alert copy, the alert cron, `stormAlertGate`, or `weatherAlertService`. A follower or client that still sends the old id gets the kept resort. Deleting an alias id does not delete the kept resort. REVIEW ids are not aliases. The data migration still rewrites stored ids; the alias covers callers that have not updated."
+    "Harvest and the full resort list hide CERTAIN dropped ids only when `RESORT_DEDUPE_HIDE` is exactly `true`. The default is off, so a deploy does not hide ids. `deleteResort` returns 409 for an alias id and does not delete the kept resort. CRM `followsResort`, createUser, and getUser resolve aliases. Notification create only swaps the stored resort id. It does not change alert copy, the alert cron, `stormAlertGate`, or `weatherAlertService`. REVIEW ids are not aliases. `--write` still rewrites stored ids."
   );
   lines.push("");
   lines.push("## Scanned and kept apart");

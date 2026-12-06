@@ -7,16 +7,19 @@ import {
   applyOperationsLocal,
   buildDedupeOperations,
   catalogPlan,
-  certainDroppedIdSet,
   chooseDisplayName,
   classifyResorts,
+  harvestHiddenResortIds,
   loadJoinedCatalog,
   keeperDrift,
   renderMergeListCsv,
   renderMergeListMarkdown,
   resolveResortId,
   resolveResortIdList,
+  resortAliasMap,
 } from "../utils/resortDedupe.js";
+import { aliasResortPreference } from "../controllers/user.controller.js";
+import { RESORT_PAIRS } from "./fixtures/clientResortPairs.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const KEPT = "66eb1b97cbd1c8aacee63a84";
@@ -168,12 +171,53 @@ describe("harvest catalog scan", () => {
     assert.equal(plan.dropToKept.has("66eb1b97cbd1c8aacee63a94"), false);
   });
 
-  it("hides only the CERTAIN dropped ids from harvest", () => {
-    const hidden = certainDroppedIdSet();
+  it("hides dropped ids from harvest only when RESORT_DEDUPE_HIDE=true", () => {
+    assert.equal(harvestHiddenResortIds({}).size, 0);
+    assert.equal(harvestHiddenResortIds({ RESORT_DEDUPE_HIDE: "" }).size, 0);
+    assert.equal(harvestHiddenResortIds({ RESORT_DEDUPE_HIDE: "false" }).size, 0);
+    const hidden = harvestHiddenResortIds({ RESORT_DEDUPE_HIDE: "true" });
     assert.equal(hidden.size, 9);
     assert.equal(hidden.has(DROPPED), true);
     assert.equal(hidden.has(KEPT), false);
     assert.equal(hidden.has("66eb1b97cbd1c8aacee63a94"), false);
+  });
+
+  it("agrees with client RESORT_PAIRS and the zero-follower live keeper", () => {
+    const aliases = resortAliasMap();
+    const live = classifyResorts(loadJoinedCatalog(), {
+      followersKnown: true,
+      followers: new Map(),
+    });
+    assert.equal(RESORT_PAIRS.length, 9);
+    assert.equal(aliases.size, 9);
+    for (const pair of RESORT_PAIRS) {
+      assert.equal(pair.also.length, 1);
+      assert.equal(aliases.get(pair.also[0]), pair.keep);
+      const committed = plan.certain.find((group) => group.kept.id === pair.keep);
+      assert.ok(committed, pair.name);
+      assert.deepEqual(
+        committed.dropped.map((row) => row.id),
+        pair.also
+      );
+      const members = new Set([pair.keep, ...pair.also]);
+      const chosen = live.certain.find(
+        (group) =>
+          members.has(group.kept.id) &&
+          group.dropped.every((row) => members.has(row.id)) &&
+          members.size === group.dropped.length + 1
+      );
+      assert.equal(chosen.kept.id, pair.keep, pair.name);
+    }
+  });
+
+  it("resolves a dropped follow on the create and get user shape", () => {
+    const stored = aliasResortPreference({
+      name: "Ada",
+      resortPreference: { resorts: [DROPPED, KEPT, DROPPED], skiPass: { Ikon: true } },
+    });
+    assert.deepEqual(stored.resortPreference.resorts, [KEPT]);
+    assert.equal(stored.resortPreference.skiPass.Ikon, true);
+    assert.equal(stored.name, "Ada");
   });
 
   it("matches the committed merge list", () => {

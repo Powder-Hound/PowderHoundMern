@@ -1,6 +1,6 @@
 import { Resort } from "../models/resorts.model.js";
 import {
-  certainDroppedIdSet,
+  harvestHiddenResortIds,
   resolveResortId,
   resolveResortIdList,
 } from "../utils/resortDedupe.js";
@@ -120,10 +120,9 @@ const HARVEST_RESORT_FIELDS = {
 
 export const getHarvestResorts = async (req, res) => {
   try {
-    const hidden = certainDroppedIdSet();
+    const hidden = harvestHiddenResortIds();
     const resorts = await Resort.find({}, HARVEST_RESORT_FIELDS).lean();
-    // Hide CERTAIN duplicate ids. The migration still deletes them; this is
-    // only so signup chips do not list both names before that write runs.
+    // Off unless RESORT_DEDUPE_HIDE=true, which is set only after --write.
     const data = resorts.filter((resort) => !hidden.has(String(resort._id)));
     return res.status(200).send({
       success: true,
@@ -140,7 +139,7 @@ export const getHarvestResorts = async (req, res) => {
 
 export const getAllResorts = async (req, res) => {
   try {
-    const hidden = certainDroppedIdSet();
+    const hidden = harvestHiddenResortIds();
     const resorts = await Resort.find({}).populate("expediaLink");
     return res.status(200).send({
       success: true,

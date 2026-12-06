@@ -245,54 +245,126 @@ function backupPayload(dataset, plan) {
   };
 }
 
-export function printSummary({ plan, built, source, drift }) {
-  console.log(`Source: ${source}`);
-  console.log(`Resorts scanned: ${plan.resortCount}`);
-  console.log(`CERTAIN groups: ${plan.certain.length} (these are written with --write)`);
-  console.log(`REVIEW groups: ${plan.review.length} (not written)`);
-  console.log(
+function membersById(plan) {
+  const map = new Map();
+  for (const group of plan?.groups || []) {
+    for (const member of [group.kept, ...group.dropped]) map.set(member.id, member);
+  }
+  return map;
+}
+
+export function dryRunRewriteLines({ plan, built }) {
+  const lines = ["Dropped-id followers:"];
+  const members = membersById(plan);
+  const droppedIds = built?.dropToKept
+    ? [...built.dropToKept.keys()].sort()
+    : (plan?.certain || []).flatMap((group) => group.dropped.map((dropped) => dropped.id));
+  for (const droppedId of droppedIds) {
+    const member = members.get(droppedId);
+    const count = plan?.followersKnown ? String(member?.followers ?? 0) : "unknown";
+    const name = member?.name || droppedId;
+    lines.push(`  ${droppedId} ${name}: ${count} followers`);
+  }
+  const userOps = (built?.ops || []).filter(
+    (op) => op.collection === "users" && op.type === "update"
+  );
+  const noteOps = (built?.ops || []).filter((op) => op.collection === "notifications");
+  if (!built) {
+    lines.push("User docs that would be rewritten: not queried");
+    lines.push("Notification docs that would be rewritten: not queried");
+    return lines;
+  }
+  lines.push(`User docs that would be rewritten: ${userOps.length}`);
+  for (const op of userOps) {
+    const fields = Object.keys(op.set || {}).sort().join(", ") || "(none)";
+    lines.push(`  ${op.id} fields: ${fields}`);
+  }
+  lines.push(`Notification docs that would be rewritten: ${noteOps.length}`);
+  for (const op of noteOps) {
+    const next = op.set?.resortId ? `resortId -> ${op.set.resortId}` : op.type;
+    lines.push(`  ${op.id} ${next}`);
+  }
+  return lines;
+}
+
+export function printSummary({ plan, built, source, drift, mode = "dry-run" }) {
+  const lines = [
+    `Source: ${source}`,
+    `Resorts scanned: ${plan.resortCount}`,
+    `CERTAIN groups: ${plan.certain.length} (these are written with --write)`,
+    `REVIEW groups: ${plan.review.length} (not written)`,
     plan.followersKnown
       ? "Follower counts: production read (read-only)."
-      : "Follower counts: unknown. No production read in this environment. Real counts need a prod dry-run by Colin."
-  );
+      : "Follower counts: unknown. No production read in this environment. Real counts need a prod dry-run by Colin.",
+  ];
   if (drift?.length) {
-    console.log("Keeper differences versus docs/resort-dedupe-merge-list.md:");
-    for (const line of drift) console.log(`  ${line}`);
+    lines.push("Keeper differences versus docs/resort-dedupe-merge-list.md:");
+    for (const line of drift) lines.push(`  ${line}`);
   }
   for (const group of plan.groups) {
-    console.log("");
-    console.log(
-      `#${group.group} ${group.confidence}${group.applied ? "" : " (not written)"}`
-    );
-    console.log(`  keep ${group.kept.id} ${group.kept.name}`);
+    lines.push("");
+    lines.push(`#${group.group} ${group.confidence}${group.applied ? "" : " (not written)"}`);
+    lines.push(`  keep ${group.kept.id} ${group.kept.name}`);
     for (const dropped of group.dropped) {
-      console.log(`  drop ${dropped.id} ${dropped.name}`);
+      lines.push(`  drop ${dropped.id} ${dropped.name}`);
     }
-    console.log(`  display name: ${group.displayName}`);
-    console.log(`  followers: ${formatFollowers(group)}`);
-    console.log(`  ${group.reason}`);
-    console.log(`  ${group.keeperReason}`);
+    lines.push(`  display name: ${group.displayName}`);
+    lines.push(`  followers: ${formatFollowers(group)}`);
+    lines.push(`  ${group.reason}`);
+    lines.push(`  ${group.keeperReason}`);
   }
-  console.log("");
+  lines.push("");
   if (built) {
-    console.log(`Follower memberships remapped: ${built.followersRemapped}`);
-    console.log(`Other references: ${formatReferenceSummary(built.summary)}`);
+    lines.push(`Follower memberships remapped: ${built.followersRemapped}`);
+    lines.push(`Other references: ${formatReferenceSummary(built.summary)}`);
     if (built.errors.length) {
-      console.log("Errors:");
-      for (const error of built.errors) console.log(`  ${error}`);
+      lines.push("Errors:");
+      for (const error of built.errors) lines.push(`  ${error}`);
     }
   } else {
-    console.log(
+    lines.push(
       "Other references: not queried — prod dry-run required (users.resortPreference.resorts, users.alertThreshold, forecastSnapshots.resortId, resortWeatherData.resortId, expediaLinks.resortId, notifications.resortId, stormAlertStates.resortId, obsDaily.resortId, forecastIngestRuns.failedIds, admin_audit.filters)."
     );
   }
-  console.log(wantsWrite(process.argv) ? "Mode: --write" : "Mode: dry-run (no writes)");
+  lines.push(...dryRunRewriteLines({ plan, built }));
+  lines.push(mode === "write" ? "Mode: --write" : "Mode: dry-run (no writes)");
+  for (const line of lines) console.log(line);
+  return lines;
+}
+
+export async function analyzeDatabase(db, { acceptLive = false } = {}) {
+  const committed = catalogPlan();
+  const liveDocs = await db.collection("resorts").find({}).toArray();
+  const resorts = liveDocs.map(fromMongoResort);
+  const [followers, snapshots, expedia] = await Promise.all([
+    countFollowers(db),
+    countByResort(db, "forecastSnapshots"),
+    countByResort(db, "expediaLinks"),
+  ]);
+  const live = classifyResorts(resorts, {
+    followers,
+    snapshots,
+    expedia,
+    followersKnown: true,
+  });
+  const drift = keeperDrift(committed, live);
+  const chosen = acceptLive ? live : committed;
+  const liveIds = new Set(resorts.map((resort) => resort.id));
+  const dropToKept = new Map();
+  const certain = [];
+  for (const group of chosen.certain) {
+    if (!liveIds.has(group.kept.id)) continue;
+    certain.push(group);
+    for (const dropped of group.dropped) dropToKept.set(dropped.id, group.kept.id);
+  }
+  const dataset = await loadDataset(db, dropToKept);
+  const built = buildDedupeOperations(dataset, { certain, dropToKept });
+  return { committed, live, drift, certain, dropToKept, dataset, built };
 }
 
 async function run(argv = process.argv) {
   const write = wantsWrite(argv);
   const acceptLive = wantsAcceptLive(argv);
-  const committed = catalogPlan();
 
   if (!process.env.MONGODB_URI) {
     printSummary({ plan: committed, built: null, source: "catalog file", drift: [] });
@@ -306,36 +378,15 @@ async function run(argv = process.argv) {
   await mongoose.connect(process.env.MONGODB_URI);
   try {
     const db = mongoose.connection.db;
-    const liveDocs = await db.collection("resorts").find({}).toArray();
-    const resorts = liveDocs.map(fromMongoResort);
-    const [followers, snapshots, expedia] = await Promise.all([
-      countFollowers(db),
-      countByResort(db, "forecastSnapshots"),
-      countByResort(db, "expediaLinks"),
-    ]);
-    const live = classifyResorts(resorts, {
-      followers,
-      snapshots,
-      expedia,
-      followersKnown: true,
+    const { live, drift, certain, dataset, built } = await analyzeDatabase(db, {
+      acceptLive,
     });
-    const drift = keeperDrift(committed, live);
-    const chosen = acceptLive ? live : committed;
-    const liveIds = new Set(resorts.map((resort) => resort.id));
-    const dropToKept = new Map();
-    const certain = [];
-    for (const group of chosen.certain) {
-      if (!liveIds.has(group.kept.id)) continue;
-      certain.push(group);
-      for (const dropped of group.dropped) dropToKept.set(dropped.id, group.kept.id);
-    }
-    const dataset = await loadDataset(db, dropToKept);
-    const built = buildDedupeOperations(dataset, { certain, dropToKept });
     printSummary({
       plan: live,
       built,
       source: `MongoDB database ${db.databaseName} (read-only until --write)`,
       drift,
+      mode: write ? "write" : "dry-run",
     });
 
     if (!write) {
