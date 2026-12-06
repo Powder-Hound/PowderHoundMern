@@ -83,21 +83,28 @@ describe("harvest catalog scan", () => {
     const arapahoe = plan.certain.find((row) => row.kept.id === KEPT);
     assert.equal(arapahoe.dropped[0].id, DROPPED);
     assert.equal(arapahoe.displayName, "Arapahoe Basin");
-    assert.equal(arapahoe.passConfirm, true);
-    assert.equal(arapahoe.passes.Ikon, false);
-    assert.equal(arapahoe.passes.Indy, true);
-    assert.equal(arapahoe.passes["Mountain Collective"], true);
+    assert.equal(arapahoe.passConfirm, false);
+    assert.equal(arapahoe.passStatus, "sourced");
+    assert.equal(arapahoe.passes.Ikon, true);
+    assert.equal(arapahoe.passes.Indy, false);
+    assert.equal(arapahoe.passes["Mountain Collective"], false);
     assert.equal(arapahoe.passes.Epic, false);
-    assert.match(arapahoe.reason, /CONFIRM with Colin/);
+    assert.match(arapahoe.reason, /ikonpass\.com\/en\/destinations\/arapahoe-basin/);
+    assert.equal(arapahoe.reason.includes("CONFIRM with Colin"), false);
     assert.equal(arapahoe.kept.followers, null);
 
     const redRiver = plan.certain.find((row) => row.kept.name === "Red River Ski Area");
     const lostTrail = plan.certain.find((row) => row.kept.name === "Lost Trail Powder Mountain");
     const stevens = plan.certain.find((row) => row.kept.name === "Stevens Pass");
     assert.equal(redRiver.passConfirm, false);
+    assert.equal(redRiver.passStatus, "indy-unverified");
     assert.equal(redRiver.passes.Indy, true);
+    assert.match(redRiver.reason, /Unverified for 2026-27/);
+    assert.match(redRiver.reason, /enchanted-forest-xc/);
     assert.equal(lostTrail.passConfirm, false);
+    assert.equal(lostTrail.passStatus, "indy-confirmed");
     assert.equal(lostTrail.passes.Indy, true);
+    assert.match(lostTrail.reason, /indyskipass\.com\/our-resorts\/lost-trail-powder-mountain/);
     assert.equal(stevens.passConfirm, false);
     assert.equal(stevens.passes.Epic, true);
   });
@@ -351,9 +358,10 @@ describe("reference remap", () => {
     assert.deepEqual(after.users[2].resortPreference.resorts, [KEPT]);
     assert.deepEqual(after.users[2].alertThreshold.byResort, { [KEPT]: 4 });
 
-    assert.equal(after.resorts.find((row) => row.id === KEPT).Ikon, false);
-    assert.equal(after.resorts.find((row) => row.id === KEPT).Indy, true);
-    assert.equal(after.resorts.find((row) => row.id === KEPT)["Mountain Collective"], true);
+    assert.equal(after.resorts.find((row) => row.id === KEPT).Ikon, true);
+    assert.equal(after.resorts.find((row) => row.id === KEPT).Epic, false);
+    assert.equal(after.resorts.find((row) => row.id === KEPT).Indy, false);
+    assert.equal(after.resorts.find((row) => row.id === KEPT)["Mountain Collective"], false);
     assert.equal(after.resorts.some((row) => row.id === DROPPED), false);
 
     assert.equal(after.forecastSnapshots.some((row) => row._id === "snap-collision"), false);

@@ -43,6 +43,27 @@ const DISPLAY_SUFFIXES = GENERIC_SUFFIXES.filter(
 
 const PASS_FIELDS = ["Ikon", "Epic", "Indy", "Mountain Collective"];
 
+/** 2026-27 Ikon destination page: Ikon and Ikon Base are unlimited, no blackouts. */
+export const IKON_ARAPAHOE_URL =
+  "https://www.ikonpass.com/en/destinations/arapahoe-basin";
+export const ARAPAHOE_KEPT_ID = "66eb1b97cbd1c8aacee63a84";
+export const ARAPAHOE_DROPPED_ID = "67b0fae68ff4e2851cea446a";
+export const ARAPAHOE_2026_PASSES = {
+  Ikon: true,
+  Epic: false,
+  Indy: false,
+  "Mountain Collective": false,
+};
+
+/** Current Indy partner directory sold with 26/27 passes. */
+export const INDY_RESORTS_URL = "https://www.indyskipass.com/our-resorts";
+export const INDY_LOST_TRAIL_URL =
+  "https://www.indyskipass.com/our-resorts/lost-trail-powder-mountain";
+export const INDY_ENCHANTED_FOREST_URL =
+  "https://www.indyskipass.com/our-resorts/enchanted-forest-xc";
+export const LOST_TRAIL_KEPT_ID = "66eb1b97cbd1c8aacee63ac7";
+export const RED_RIVER_KEPT_ID = "66eb1b97cbd1c8aacee63ab8";
+
 const EXTERNAL_ID_FIELDS = [
   "opensnowSlug",
   "openSnowSlug",
@@ -264,7 +285,12 @@ export function collectExternalIds(resort) {
 }
 
 export function passCount(resort) {
-  return PASS_FIELDS.filter((field) => resort?.[field] === true).length;
+  const id = resortIdOf(resort);
+  const source =
+    id === ARAPAHOE_KEPT_ID || id === ARAPAHOE_DROPPED_ID
+      ? ARAPAHOE_2026_PASSES
+      : resort;
+  return PASS_FIELDS.filter((field) => source?.[field] === true).length;
 }
 
 export function hasCoordinates(resort) {
@@ -299,12 +325,24 @@ export function formatPassFlags(resort) {
 
 /**
  * One row with flags and the other blank: union (the blank row adds nothing).
- * Two rows that each have flags but disagree: do not union the conflict.
- * Agreed flags stay. Conflicting flags stay on the kept row and are flagged
- * for confirmation. A union would invent a combination neither row claims.
+ * Arapahoe Basin uses the 2026-27 Ikon destination page instead of either
+ * stored row. Lost Trail's Indy flag is confirmed on the Indy partner list.
+ * Red River Ski Area is not on that list, so its kept-row Indy value is left
+ * as stored and marked unverified.
  */
 export function reconcilePassFlags(members, kept) {
   const keptRow = kept || members[0];
+  const keptId = resortIdOf(keptRow);
+  const memberIds = new Set([keptId, ...members.map((member) => resortIdOf(member))]);
+  if (memberIds.has(ARAPAHOE_KEPT_ID)) {
+    return {
+      flags: { ...ARAPAHOE_2026_PASSES },
+      conflicts: [],
+      confirm: false,
+      source: IKON_ARAPAHOE_URL,
+      status: "sourced",
+    };
+  }
   const flagged = members.filter(rowHasPassFlag);
   const flags = {};
   const conflicts = [];
@@ -329,7 +367,16 @@ export function reconcilePassFlags(members, kept) {
       flags[field] = anyTrue;
     }
   }
-  return { flags, conflicts, confirm: conflicts.length > 0 };
+  const result = { flags, conflicts, confirm: conflicts.length > 0, source: "", status: "" };
+  if (keptId === LOST_TRAIL_KEPT_ID) {
+    result.flags.Indy = true;
+    result.source = INDY_LOST_TRAIL_URL;
+    result.status = "indy-confirmed";
+  } else if (keptId === RED_RIVER_KEPT_ID) {
+    result.source = INDY_RESORTS_URL;
+    result.status = "indy-unverified";
+  }
+  return result;
 }
 
 function catalogKey(resort) {
@@ -584,14 +631,23 @@ function displayFacts(name) {
 function passFlagNote(members, kept) {
   const reconciled = reconcilePassFlags(members, kept);
   const flagged = members.filter(rowHasPassFlag);
-  if (reconciled.confirm) {
-    const listed = members
-      .map((member) => `${member.resortName} (${resortIdOf(member)}): ${formatPassFlags(member)}`)
-      .join(". ");
-    const fields = reconciled.conflicts.map((conflict) => conflict.field).join(", ");
+  if (reconciled.status === "sourced") {
     return {
       reconciled,
-      note: ` Pass flags CONFLICT on ${fields}. Both values: ${listed}. Agreed flags are kept. Conflicting flags stay on the kept row (${kept.resortName}: ${formatPassFlags(kept)}) instead of a union, which would invent a combination neither row claims. The kept row is the 2024-09-18 catalog document (it has the resort image). The other value exists only on the 2025-02-15 duplicate. PowAlertClient's primary chip for this id lists the same passes as the kept row. CONFIRM with Colin before changing ${fields}.`,
+      note: ` Pass flags for 2026-27 are Ikon true, Epic false, Indy false, Mountain Collective false. Source: ${reconciled.source} (Ikon Pass and Ikon Base Pass are unlimited, no blackouts).`,
+    };
+  }
+  if (reconciled.status === "indy-confirmed") {
+    return {
+      reconciled,
+      note: ` Pass flags: Indy true is confirmed for 2026-27 at ${INDY_LOST_TRAIL_URL} and on the partner directory ${INDY_RESORTS_URL}. The other row is blank, so the union keeps Indy.`,
+    };
+  }
+  if (reconciled.status === "indy-unverified") {
+    const indy = reconciled.flags.Indy ? "true" : "false";
+    return {
+      reconciled,
+      note: ` Pass flags: Indy stays ${indy}, the value already on the kept row. Unverified for 2026-27. ${INDY_RESORTS_URL} lists Enchanted Forest XC in Red River, NM (${INDY_ENCHANTED_FOREST_URL}), not Red River Ski Area.`,
     };
   }
   if (flagged.length === 1) {
@@ -738,6 +794,8 @@ function buildGroup({
     passes: reconciled.flags,
     passConflicts: reconciled.conflicts,
     passConfirm: reconciled.confirm,
+    passStatus: reconciled.status || "",
+    passSource: reconciled.source || "",
     kept: memberSummary(kept, signals),
     dropped: dropped.map((member) => memberSummary(member, signals)),
     members,
@@ -1407,20 +1465,26 @@ export function renderMergeListMarkdown(plan) {
   lines.push("## Pass flags");
   lines.push("");
   lines.push(
-    "Blank versus one flagged row is a union. Stevens Pass already agrees (Epic on both rows). Arapahoe Basin is the only conflict: the migration does not turn both Ikon and Indy on. Colin needs to confirm that pair."
+    "Arapahoe Basin is set from the 2026-27 Ikon destination page. Lost Trail Indy is confirmed on the Indy partner list. Red River Ski Area is not on that list, so its kept-row Indy flag is left as stored and marked unverified. Any other blank-versus-flagged pair is a union. Stevens Pass already agrees (Epic on both rows)."
   );
   lines.push("");
   for (const group of plan.certain) {
     const flagged = group.members.filter((member) =>
       ["Ikon", "Epic", "Indy", "Mountain Collective"].some((field) => member[field] === true)
     );
-    if (!flagged.length && !group.passConfirm) continue;
+    if (!flagged.length && !group.passStatus) continue;
     const detail = group.members
       .map((member) => `${member.resortName}: ${formatPassFlags(member)}`)
       .join("; ");
-    const outcome = group.passConfirm
-      ? `CONFIRM. Written flags: ${formatPassFlags({ ...group.passes, resortName: group.kept.name })}.`
-      : `Union result: ${formatPassFlags({ ...group.passes })}.`;
+    const written = formatPassFlags(group.passes);
+    let outcome = `Union result: ${written}.`;
+    if (group.passStatus === "sourced") {
+      outcome = `Written from ${group.passSource}: ${written}.`;
+    } else if (group.passStatus === "indy-confirmed") {
+      outcome = `Indy confirmed at ${group.passSource}. Written: ${written}.`;
+    } else if (group.passStatus === "indy-unverified") {
+      outcome = `Unverified. Kept-row Indy left as stored. Written: ${written}. Directory: ${group.passSource}.`;
+    }
     lines.push(`- **${group.kept.name}:** ${detail}. ${outcome}`);
   }
   lines.push("");
@@ -1433,7 +1497,7 @@ export function renderMergeListMarkdown(plan) {
   lines.push("## Aliases");
   lines.push("");
   lines.push(
-    "CERTAIN dropped ids alias to the kept id in `resolveResortId` before resort, weather, Expedia, archive, notification, CRM, and followed-resort lookups. A follower or client that still sends the old id gets the kept resort. Deleting an alias id does not delete the kept resort. REVIEW ids are not aliases. The data migration still rewrites stored ids; the alias covers callers that have not updated."
+    "CERTAIN dropped ids alias to the kept id in `resolveResortId` before resort, weather, Expedia, archive, notification create, CRM, and followed-resort lookups. Notification create only swaps the resort id. It does not change alert copy, the alert cron, `stormAlertGate`, or `weatherAlertService`. A follower or client that still sends the old id gets the kept resort. Deleting an alias id does not delete the kept resort. REVIEW ids are not aliases. The data migration still rewrites stored ids; the alias covers callers that have not updated."
   );
   lines.push("");
   lines.push("## Scanned and kept apart");

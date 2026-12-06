@@ -585,10 +585,10 @@
     "snowStick": "https://www.arapahoebasin.com/webcams/",
     "Latitude": 39.6428,
     "Longitude": -105.8717,
-    "Ikon": false,
+    "Ikon": true,
     "Epic": false,
-    "Mountain Collective": true,
-    "Indy": true,
+    "Mountain Collective": false,
+    "Indy": false,
     "Country": "United States",
     "Image": "https://res.cloudinary.com/dsrmh2kkp/image/upload/v1732575890/PowAlert/ResortImages/xfxdpk16abcgy29fayfl.png"
   },

@@ -52,6 +52,8 @@ export const createNotification = async (req, res) => {
       return res.status(400).send({ message: "Invalid userId provided." });
     }
 
+    // Id lookup only. Alert copy, cron, stormAlertGate, and weatherAlertService
+    // are unchanged. A dropped resort id is stored as the kept id.
     const notification = await Notification.create({
       userId: new mongoose.Types.ObjectId(userId),
       resortId: new mongoose.Types.ObjectId(resolveResortId(resortId)),
