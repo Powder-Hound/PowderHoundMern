@@ -68,7 +68,20 @@ export const buildValidatePhoneResponse = ({
   return { status: 200, body };
 };
 
-export const createValidatePhoneNumber = (lookupFetch) => {
+/* Lookup is advisory. The SPA waits for this response before it asks Twilio
+   to send the code, so a slow Lookup must not hold that send open. */
+export const LOOKUP_BUDGET_MS = 800;
+
+const lookupTimeoutError = () => {
+  const error = new Error("Twilio Lookup timed out");
+  error.code = "lookup_timeout";
+  return error;
+};
+
+export const createValidatePhoneNumber = (
+  lookupFetch,
+  budgetMs = LOOKUP_BUDGET_MS
+) => {
   return async (req, res) => {
     const input = req.body?.phoneNumber;
     const to = usE164Phone(input);
@@ -77,8 +90,14 @@ export const createValidatePhoneNumber = (lookupFetch) => {
       return res.status(status).send(body);
     }
 
+    let timer;
     try {
-      const lookup = await lookupFetch(to);
+      const lookup = await Promise.race([
+        lookupFetch(to),
+        new Promise((_, reject) => {
+          timer = setTimeout(() => reject(lookupTimeoutError()), budgetMs);
+        }),
+      ]);
       const { status, body } = buildValidatePhoneResponse({ input, lookup });
       return res.status(status).send(body);
     } catch (error) {
@@ -88,6 +107,8 @@ export const createValidatePhoneNumber = (lookupFetch) => {
         lookupError: error,
       });
       return res.status(status).send(body);
+    } finally {
+      clearTimeout(timer);
     }
   };
 };
