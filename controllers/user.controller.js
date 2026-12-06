@@ -5,6 +5,7 @@ import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
 import { digitsPhone } from "../utils/phone.js";
 import { applyEmailPreferenceFields } from "../utils/email.js";
+import { resolveResortIdList } from "../utils/resortDedupe.js";
 dotenv.config();
 
 const SERVER_OWNED_USER_FIELDS = [
@@ -228,10 +229,9 @@ export const updateUser = async (req, res) => {
       }
 
       try {
-        updateFields.resortPreference.resorts =
-          updateFields.resortPreference.resorts.map(
-            (resortId) => new mongoose.Types.ObjectId(String(resortId))
-          );
+        updateFields.resortPreference.resorts = resolveResortIdList(
+          updateFields.resortPreference.resorts
+        ).map((resortId) => new mongoose.Types.ObjectId(String(resortId)));
       } catch {
         return res.status(400).send({
           success: false,
@@ -333,10 +333,9 @@ export const updateUserPreferences = async (req, res) => {
             .send({ success: false, message: "Resorts must be an array" });
         }
         try {
-          updateFields.resortPreference.resorts =
-            updateFields.resortPreference.resorts.map(
-              (resortId) => new mongoose.Types.ObjectId(String(resortId))
-            );
+          updateFields.resortPreference.resorts = resolveResortIdList(
+            updateFields.resortPreference.resorts
+          ).map((resortId) => new mongoose.Types.ObjectId(String(resortId)));
         } catch {
           return res.status(400).send({
             success: false,

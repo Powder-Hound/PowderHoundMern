@@ -23,7 +23,7 @@ Runs are written to `forecastIngestRuns` with `job: "obsArchive"`. The forecast 
 - `obsDaily`, unique on `{resortId, source, date}`. `source` is `snotel` for SNOTEL, SCAN, and the one manual snow course. `newSnowIn` is a depth change (`snwd_delta`) or SWE change times 10 (`swe_x10`). A missing sensor stays `null`. A negative change is stored as `0` and flagged. Every `snwd_delta` estimate is flagged as a lower bound because settling and melt hide new snow.
 - `stations`, one document per triplet (`name`, `lat`, `lon`, `elevFt`, `network`). The seed inputs have no station coordinates, so `lat` and `lon` are null.
 
-Station matches live in `data/obsStationSeed.json`: 119 resorts and 96 stations. The 20 hand-checked pilots keep the triplet, method, and match from the accuracy file, including three weak matches farther than 10 miles (Aspen Snowmass 17.5, Mt. Bachelor 11.6, Killington 41). The other 99 resorts are included only when the snow-data catalog has an auto-nearest station within 10 miles. Auto match is `good` at or under 2.5 miles and `moderate` through 10. Hand-checked match is copied.
+Station matches live in `data/obsStationSeed.json`: 112 resorts and 96 stations. The 20 hand-checked pilots keep the triplet, method, and match from the accuracy file, including three weak matches farther than 10 miles (Aspen Snowmass 17.5, Mt. Bachelor 11.6, Killington 41). The other 92 resorts are included only when the snow-data catalog has an auto-nearest station within 10 miles. Auto match is `good` at or under 2.5 miles and `moderate` through 10. Hand-checked match is copied.
 
 ## Read API
 

@@ -240,15 +240,6 @@
       "origin": "auto-nearest"
     },
     {
-      "resortId": "67b0fae68ff4e2851cea446a",
-      "name": "Arapahoe Basin Ski Area",
-      "triplet": "505:CO:SNTL",
-      "method": "snwd_delta",
-      "match": "good",
-      "miles": 0.3,
-      "origin": "auto-nearest"
-    },
-    {
       "resortId": "66eb1b97cbd1c8aacee63ae7",
       "name": "Arctic Valley Ski Area",
       "triplet": "1332:AK:SNTL",
@@ -546,15 +537,6 @@
       "origin": "auto-nearest"
     },
     {
-      "resortId": "67b0fae68ff4e2851cea44aa",
-      "name": "Lost Trail - Powder Mtn",
-      "triplet": "727:MT:SNTL",
-      "method": "snwd_delta",
-      "match": "good",
-      "miles": 0.7,
-      "origin": "auto-nearest"
-    },
-    {
       "resortId": "66eb1b97cbd1c8aacee63ac7",
       "name": "Lost Trail Powder Mountain",
       "triplet": "727:MT:SNTL",
@@ -654,15 +636,6 @@
       "origin": "auto-nearest"
     },
     {
-      "resortId": "67b0fae68ff4e2851cea44c0",
-      "name": "Mt. Baker",
-      "triplet": "909:WA:SNTL",
-      "method": "snwd_delta",
-      "match": "good",
-      "miles": 1.3,
-      "origin": "auto-nearest"
-    },
-    {
       "resortId": "66eb1b97cbd1c8aacee63aa7",
       "name": "Mt. Hood Meadows",
       "triplet": "651:OR:SNTL",
@@ -678,15 +651,6 @@
       "method": "snwd_delta",
       "match": "moderate",
       "miles": 3.2,
-      "origin": "auto-nearest"
-    },
-    {
-      "resortId": "67b0fae68ff4e2851cea44c4",
-      "name": "Mt. Rose - Ski Tahoe",
-      "triplet": "652:NV:SNTL",
-      "method": "snwd_delta",
-      "match": "good",
-      "miles": 1,
       "origin": "auto-nearest"
     },
     {
@@ -714,15 +678,6 @@
       "method": "snwd_delta",
       "match": "moderate",
       "miles": 5.6,
-      "origin": "auto-nearest"
-    },
-    {
-      "resortId": "67b0fae68ff4e2851cea44c9",
-      "name": "Nordic Valley Resort",
-      "triplet": "1300:UT:SNTL",
-      "method": "snwd_delta",
-      "match": "moderate",
-      "miles": 5.8,
       "origin": "auto-nearest"
     },
     {
@@ -795,15 +750,6 @@
       "method": "snwd_delta",
       "match": "good",
       "miles": 2.5,
-      "origin": "auto-nearest"
-    },
-    {
-      "resortId": "67b0fae68ff4e2851cea44db",
-      "name": "Red River",
-      "triplet": "715:NM:SNTL",
-      "method": "snwd_delta",
-      "match": "moderate",
-      "miles": 3.6,
       "origin": "auto-nearest"
     },
     {
@@ -921,15 +867,6 @@
       "method": "snwd_delta",
       "match": "good",
       "miles": 1.7,
-      "origin": "auto-nearest"
-    },
-    {
-      "resortId": "67b0fae68ff4e2851cea44f3",
-      "name": "Stevens Pass Resort",
-      "triplet": "791:WA:SNTL",
-      "method": "snwd_delta",
-      "match": "good",
-      "miles": 0.2,
       "origin": "auto-nearest"
     },
     {

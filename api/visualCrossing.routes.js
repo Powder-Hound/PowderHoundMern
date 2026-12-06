@@ -14,6 +14,7 @@ import {
   validateQuery,
   validateIds,
 } from "../middleware/validationMiddleware.js";
+import { resolveResortId } from "../utils/resortDedupe.js";
 
 const visualCrossingRouter = express.Router();
 
@@ -141,7 +142,7 @@ visualCrossingRouter.get(
 // ✅ Get weather data by a single resort ID
 visualCrossingRouter.get("/:resortId", verifyToken, async (req, res, next) => {
   try {
-    const { resortId } = req.params;
+    const resortId = resolveResortId(req.params.resortId);
 
     if (!mongoose.Types.ObjectId.isValid(resortId)) {
       return res

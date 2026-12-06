@@ -368,10 +368,10 @@ describe("station seed", () => {
     const hand = seed.resorts.filter((row) => row.origin === "hand-checked");
     const auto = seed.resorts.filter((row) => row.origin === "auto-nearest");
     assert.equal(hand.length, 20);
-    assert.equal(auto.length, 99);
-    assert.equal(seed.resorts.length, 119);
+    assert.equal(auto.length, 92);
+    assert.equal(seed.resorts.length, 112);
     assert.equal(seed.stations.length, 96);
-    assert.equal(new Set(seed.resorts.map((row) => row.resortId)).size, 119);
+    assert.equal(new Set(seed.resorts.map((row) => row.resortId)).size, 112);
     assert.equal(new Set(seed.stations.map((row) => row.triplet)).size, 96);
 
     const byId = new Map(seed.resorts.map((row) => [row.resortId, row]));

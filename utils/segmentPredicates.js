@@ -181,7 +181,8 @@ export async function resolveFollowsResort(value, { findResort } = {}) {
   if (!raw) return { ok: true, id: null };
 
   if (isMongoObjectIdString(raw)) {
-    return { ok: true, id: new mongoose.Types.ObjectId(raw) };
+    const { resolveResortId } = await import("./resortDedupe.js");
+    return { ok: true, id: new mongoose.Types.ObjectId(resolveResortId(raw)) };
   }
 
   const finder = findResort ?? defaultFindResort;
