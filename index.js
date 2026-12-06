@@ -17,6 +17,7 @@ import expediaLinkRouter from "./api/expediaLink.routes.js";
 import adminRouter from "./api/admin.routes.js";
 import healthRouter from "./api/health.routes.js";
 import archiveRouter from "./api/archive.routes.js";
+import dealsRouter from "./api/deals.routes.js";
 import { serveAdminHtml } from "./controllers/admin.controller.js";
 import startVisualCrossingCron from "./cron/visualCrossingCron.js";
 import startObsArchiveCron from "./cron/obsArchiveCron.js";
@@ -46,6 +47,9 @@ const swaggerDocs = swaggerJsDoc(swaggerOptions);
 app.set("trust proxy", 1);
 app.use(morgan()); // Logs requests to the console
 app.use(cors(corsOptions));
+// The nightly deals upload can be larger than the default JSON cap.
+// Registered before the global parser so this path keeps a 256kb limit.
+app.use("/api/deals/feed", express.json({ limit: "256kb" }));
 app.use(express.json());
 
 // Swagger UI
@@ -61,6 +65,7 @@ app.use("/api/expedia-links", expediaLinkRouter);
 app.use("/api/admin", adminRouter);
 app.use("/api/health", healthRouter);
 app.use("/api/archive", archiveRouter);
+app.use("/api/deals", dealsRouter);
 app.get("/admin", serveAdminHtml);
 app.use("/admin", express.static(publicDir));
 
