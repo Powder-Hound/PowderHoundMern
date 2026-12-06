@@ -84,6 +84,27 @@ describe("existing users collection + /go persist fields", () => {
     assert.equal(user.alertThreshold.uom, "in");
   });
 
+  it("persists NoPass and still strips unknown pass keys", () => {
+    const user = new User({
+      phoneNumber: "17205550199",
+      phoneVerifySID: "VE_TEST_SID",
+      resortPreference: {
+        skiPass: {
+          Epic: false,
+          Ikon: false,
+          Indy: false,
+          MountainCollective: false,
+          NoPass: true,
+          MC: true,
+        },
+      },
+    });
+    assert.equal(user.validateSync(), undefined);
+    assert.equal(user.resortPreference.skiPass.NoPass, true);
+    assert.equal(user.resortPreference.skiPass.Epic, false);
+    assert.equal(user.resortPreference.skiPass.toObject().MC, undefined);
+  });
+
   it("defaults snowfallPeriod to 24 when omitted", () => {
     const user = new User({
       phoneNumber: "17205550100",
