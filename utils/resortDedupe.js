@@ -327,8 +327,9 @@ export function formatPassFlags(resort) {
  * One row with flags and the other blank: union (the blank row adds nothing).
  * Arapahoe Basin uses the 2026-27 Ikon destination page instead of either
  * stored row. Lost Trail's Indy flag is confirmed on the Indy partner list.
- * Red River Ski Area is not on that list, so its kept-row Indy value is left
- * as stored and marked unverified.
+ * Red River Ski Area is not on that list, so Indy is set false. A wrong
+ * "on your pass" is worse than a missing one. Enchanted Forest XC is the
+ * only Red River, NM partner.
  */
 export function reconcilePassFlags(members, kept) {
   const keptRow = kept || members[0];
@@ -373,8 +374,9 @@ export function reconcilePassFlags(members, kept) {
     result.source = INDY_LOST_TRAIL_URL;
     result.status = "indy-confirmed";
   } else if (keptId === RED_RIVER_KEPT_ID) {
+    result.flags.Indy = false;
     result.source = INDY_RESORTS_URL;
-    result.status = "indy-unverified";
+    result.status = "indy-not-listed";
   }
   return result;
 }
@@ -643,11 +645,10 @@ function passFlagNote(members, kept) {
       note: ` Pass flags: Indy true is confirmed for 2026-27 at ${INDY_LOST_TRAIL_URL} and on the partner directory ${INDY_RESORTS_URL}. The other row is blank, so the union keeps Indy.`,
     };
   }
-  if (reconciled.status === "indy-unverified") {
-    const indy = reconciled.flags.Indy ? "true" : "false";
+  if (reconciled.status === "indy-not-listed") {
     return {
       reconciled,
-      note: ` Pass flags: Indy stays ${indy}, the value already on the kept row. Unverified for 2026-27. ${INDY_RESORTS_URL} lists Enchanted Forest XC in Red River, NM (${INDY_ENCHANTED_FOREST_URL}), not Red River Ski Area.`,
+      note: ` Pass flags: Indy false. Red River Ski Area is not on the 2026-27 Indy directory ${INDY_RESORTS_URL}. Enchanted Forest XC is the only Red River, NM partner (${INDY_ENCHANTED_FOREST_URL}).`,
     };
   }
   if (flagged.length === 1) {
@@ -1465,7 +1466,7 @@ export function renderMergeListMarkdown(plan) {
   lines.push("## Pass flags");
   lines.push("");
   lines.push(
-    "Arapahoe Basin is set from the 2026-27 Ikon destination page. Lost Trail Indy is confirmed on the Indy partner list. Red River Ski Area is not on that list, so its kept-row Indy flag is left as stored and marked unverified. Any other blank-versus-flagged pair is a union. Stevens Pass already agrees (Epic on both rows)."
+    "Arapahoe Basin is set from the 2026-27 Ikon destination page. Lost Trail Indy is confirmed on the Indy partner list. Red River Ski Area is not on that directory, so Indy is set false. Any other blank-versus-flagged pair is a union. Stevens Pass already agrees (Epic on both rows)."
   );
   lines.push("");
   for (const group of plan.certain) {
@@ -1482,8 +1483,8 @@ export function renderMergeListMarkdown(plan) {
       outcome = `Written from ${group.passSource}: ${written}.`;
     } else if (group.passStatus === "indy-confirmed") {
       outcome = `Indy confirmed at ${group.passSource}. Written: ${written}.`;
-    } else if (group.passStatus === "indy-unverified") {
-      outcome = `Unverified. Kept-row Indy left as stored. Written: ${written}. Directory: ${group.passSource}.`;
+    } else if (group.passStatus === "indy-not-listed") {
+      outcome = `Indy set false. Not on ${group.passSource}. Enchanted Forest XC is the only Red River, NM partner (${INDY_ENCHANTED_FOREST_URL}). Written: ${written}.`;
     }
     lines.push(`- **${group.kept.name}:** ${detail}. ${outcome}`);
   }

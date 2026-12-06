@@ -97,9 +97,10 @@ describe("harvest catalog scan", () => {
     const lostTrail = plan.certain.find((row) => row.kept.name === "Lost Trail Powder Mountain");
     const stevens = plan.certain.find((row) => row.kept.name === "Stevens Pass");
     assert.equal(redRiver.passConfirm, false);
-    assert.equal(redRiver.passStatus, "indy-unverified");
-    assert.equal(redRiver.passes.Indy, true);
-    assert.match(redRiver.reason, /Unverified for 2026-27/);
+    assert.equal(redRiver.passStatus, "indy-not-listed");
+    assert.equal(redRiver.passes.Indy, false);
+    assert.match(redRiver.reason, /indyskipass\.com\/our-resorts/);
+    assert.match(redRiver.reason, /Indy false/);
     assert.match(redRiver.reason, /enchanted-forest-xc/);
     assert.equal(lostTrail.passConfirm, false);
     assert.equal(lostTrail.passStatus, "indy-confirmed");
@@ -107,6 +108,37 @@ describe("harvest catalog scan", () => {
     assert.match(lostTrail.reason, /indyskipass\.com\/our-resorts\/lost-trail-powder-mountain/);
     assert.equal(stevens.passConfirm, false);
     assert.equal(stevens.passes.Epic, true);
+  });
+
+  it("writes Red River Indy false when the stored kept row is still true", () => {
+    const keptId = "66eb1b97cbd1c8aacee63ab8";
+    const droppedId = "67b0fae68ff4e2851cea44db";
+    const kept = resort({
+      _id: keptId,
+      id: keptId,
+      resortName: "Red River Ski Area",
+      State: "New Mexico",
+      City: "Red River",
+      Website: "https://www.redriverskiarea.com/",
+      Latitude: 36.7078,
+      Longitude: -105.4052,
+      Indy: true,
+      Image: "photo",
+    });
+    const dropped = resort({
+      _id: droppedId,
+      id: droppedId,
+      resortName: "Red River",
+      State: "New Mexico",
+      City: "Red River",
+      Website: "https://www.redriverskiarea.com",
+      Latitude: 36.7085,
+      Longitude: -105.4061,
+    });
+    const group = classifyResorts([kept, dropped]);
+    const built = buildDedupeOperations({ resorts: [kept, dropped] }, group);
+    const after = applyOperationsLocal({ resorts: [kept, dropped] }, built.ops);
+    assert.equal(after.resorts.find((row) => row.id === keptId).Indy, false);
   });
 
   it("uses the better-known display name for each CERTAIN group", () => {
