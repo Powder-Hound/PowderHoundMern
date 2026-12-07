@@ -39,7 +39,7 @@ mock.module("../models/users.model.js", {
   namedExports: { User: FakeUser },
 });
 
-const { createUser, updateUser, updateUserPreferences, deleteUser } = await import(
+const { createUser, getUser, updateUser, updateUserPreferences, deleteUser } = await import(
   "../controllers/user.controller.js"
 );
 const { kitHooks, scheduleKitSync } = await import("../services/kitSync.js");
@@ -138,6 +138,162 @@ describe("user writes queue kit sync after the response", () => {
     assert.equal(attributed.body.user.ref, "");
     assert.equal(attributed.body.user.from.length, 64);
     assert.notEqual(attributed.body.user.emailSource, "go");
+  });
+
+  it("stores profile fields on signup and never fails when the airport is invalid", async () => {
+    process.env.JWT_SECRET = process.env.JWT_SECRET || "test-secret";
+    scheduled.length = 0;
+    const created = resCapture();
+    await createUser(
+      {
+        body: {
+          phoneNumber: "7205550190",
+          phoneVerifySID: "VE_TEST",
+          name: "Pat",
+          email: "pat@powalert.com",
+          emailMarketingConsent: false,
+          homeAirport: " den ",
+          japanInterest: true,
+          dealsOptIn: true,
+        },
+      },
+      created
+    );
+    assert.equal(created.statusCode, 201);
+    assert.equal(created.body.user.homeAirport, "DEN");
+    assert.equal(created.body.user.japanInterest, true);
+    assert.equal(created.body.user.dealsOptIn, true);
+    assert.equal(created.body.user.emailMarketingConsent, false);
+    assert.equal(scheduled.at(-1).user.homeAirport, "DEN");
+    assert.equal(scheduled.at(-1).user.japanInterest, true);
+    assert.equal(scheduled.at(-1).user.dealsOptIn, true);
+
+    const bad = resCapture();
+    await createUser(
+      {
+        body: {
+          phoneNumber: "7205550191",
+          phoneVerifySID: "VE_TEST",
+          name: "Pat",
+          email: "pat@powalert.com",
+          homeAirport: "DENVER",
+          japanInterest: "yes",
+          dealsOptIn: "true",
+        },
+      },
+      bad
+    );
+    assert.equal(bad.statusCode, 201);
+    assert.equal(bad.body.user.homeAirport, "");
+    assert.equal(bad.body.user.japanInterest, undefined);
+    assert.notEqual(bad.body.user.dealsOptIn, true);
+    assert.equal(scheduled.at(-1).user.homeAirport, "");
+    assert.notEqual(scheduled.at(-1).user.japanInterest, true);
+    assert.notEqual(scheduled.at(-1).user.dealsOptIn, true);
+  });
+
+  it("persists profile fields on preferences and user update, and rejects a bad airport", async () => {
+    const id = "64b000000000000000000077";
+    store.set(
+      id,
+      new FakeUser({
+        _id: id,
+        email: "pat@powalert.com",
+        emailMarketingConsent: true,
+        homeAirport: "",
+        dealsOptIn: false,
+        name: "Pat",
+        phoneNumber: "17205550177",
+        phoneVerifySID: "VE",
+      })
+    );
+    scheduled.length = 0;
+
+    const bad = resCapture();
+    await updateUserPreferences(
+      {
+        params: { id },
+        permissions: "admin",
+        body: { homeAirport: "nope" },
+      },
+      bad
+    );
+    assert.equal(bad.statusCode, 400);
+    assert.match(bad.body.message, /homeAirport/);
+    assert.equal(store.get(id).homeAirport, "");
+    assert.equal(scheduled.length, 0);
+
+    const badBool = resCapture();
+    await updateUserPreferences(
+      {
+        params: { id },
+        permissions: "admin",
+        body: { japanInterest: "yes", dealsOptIn: true },
+      },
+      badBool
+    );
+    assert.equal(badBool.statusCode, 400);
+    assert.match(badBool.body.message, /japanInterest/);
+    assert.equal(store.get(id).dealsOptIn, false);
+    assert.equal(store.get(id).japanInterest, undefined);
+    assert.equal(scheduled.length, 0);
+
+    const prefs = resCapture();
+    await updateUserPreferences(
+      {
+        params: { id },
+        permissions: "admin",
+        body: {
+          homeAirport: " hnd ",
+          japanInterest: false,
+          dealsOptIn: true,
+        },
+      },
+      prefs
+    );
+    assert.equal(prefs.statusCode, 200);
+    assert.equal(prefs.body.data.homeAirport, "HND");
+    assert.equal(prefs.body.data.japanInterest, false);
+    assert.equal(prefs.body.data.dealsOptIn, true);
+    assert.equal(prefs.body.data.emailMarketingConsent, true);
+    assert.equal(scheduled.at(-1).user.homeAirport, "HND");
+    assert.equal(scheduled.at(-1).user.dealsOptIn, true);
+
+    const badUpdate = resCapture();
+    await updateUser(
+      {
+        params: { id },
+        permissions: "admin",
+        body: { homeAirport: "AB1", dealsOptIn: false },
+      },
+      badUpdate
+    );
+    assert.equal(badUpdate.statusCode, 400);
+    assert.equal(store.get(id).homeAirport, "HND");
+    assert.equal(store.get(id).dealsOptIn, true);
+
+    const updated = resCapture();
+    await updateUser(
+      {
+        params: { id },
+        permissions: "admin",
+        body: { homeAirport: "lax", japanInterest: true, dealsOptIn: false },
+      },
+      updated
+    );
+    assert.equal(updated.statusCode, 200);
+    assert.equal(updated.body.data.homeAirport, "LAX");
+    assert.equal(updated.body.data.japanInterest, true);
+    assert.equal(updated.body.data.dealsOptIn, false);
+    assert.equal(updated.body.data.emailMarketingConsent, true);
+
+    const fetched = resCapture();
+    await getUser({ params: { id }, permissions: "admin", userID: id }, fetched);
+    assert.equal(fetched.statusCode, 200);
+    assert.equal(fetched.body.data.homeAirport, "LAX");
+    assert.equal(fetched.body.data.japanInterest, true);
+    assert.equal(fetched.body.data.dealsOptIn, false);
+    assert.equal(fetched.body.data.emailMarketingConsent, true);
   });
 
   it("preference and user updates queue a change, a clear, and not a consent unsubscribe", async () => {

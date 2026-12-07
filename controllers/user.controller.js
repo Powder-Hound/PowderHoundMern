@@ -6,7 +6,7 @@ import dotenv from "dotenv";
 import { digitsPhone } from "../utils/phone.js";
 import { applyEmailPreferenceFields, normalizeEmail } from "../utils/email.js";
 import { queueKitSync } from "../services/kitSync.js";
-import { applySignupAttribution } from "../utils/kitProfile.js";
+import { applySignupAttribution, collectProfileFields } from "../utils/kitProfile.js";
 dotenv.config();
 
 const SERVER_OWNED_USER_FIELDS = [
@@ -36,7 +36,7 @@ const hashPassword = async (password) => {
 };
 
 export const createUser = async (req, res) => {
-  const user = req.body || {};
+  const user = { ...(req.body || {}) };
   const phoneNumber = digitsPhone(user.phoneNumber);
 
   if (!phoneNumber || !user.phoneVerifySID) {
@@ -46,9 +46,15 @@ export const createUser = async (req, res) => {
     });
   }
 
+  const profile = collectProfileFields(user, { dropInvalid: true });
+  delete user.homeAirport;
+  delete user.japanInterest;
+  delete user.dealsOptIn;
+
   const newUser = new User({
     ...user,
     ...applySignupAttribution(user),
+    ...profile.fields,
     name: user.name ?? "",
     phoneNumber,
   });
@@ -209,6 +215,15 @@ export const updateUser = async (req, res) => {
       });
     }
 
+    const profile = collectProfileFields(updateFields);
+    if (!profile.ok) {
+      return res.status(profile.status).send({
+        success: false,
+        message: profile.message,
+      });
+    }
+    Object.assign(updateFields, profile.fields);
+
     if (updateFields.phoneNumber) {
       const digits = digitsPhone(updateFields.phoneNumber);
       if (!digits) {
@@ -350,6 +365,15 @@ export const updateUserPreferences = async (req, res) => {
         }
       }
     }
+
+    const profile = collectProfileFields(body);
+    if (!profile.ok) {
+      return res.status(profile.status).send({
+        success: false,
+        message: profile.message,
+      });
+    }
+    Object.assign(updateFields, profile.fields);
 
     const updatedUser = await User.findByIdAndUpdate(
       id,

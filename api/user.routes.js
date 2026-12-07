@@ -61,6 +61,13 @@ userRouter.get("/:id", verifyToken, getUser);
  *                 type: string
  *               email:
  *                 type: string
+ *               homeAirport:
+ *                 type: string
+ *                 description: Optional 3-letter IATA code. Any other value returns 400.
+ *               japanInterest:
+ *                 type: boolean
+ *               dealsOptIn:
+ *                 type: boolean
  *     responses:
  *       200:
  *         description: User updated successfully
@@ -95,11 +102,19 @@ userRouter.put("/:id", verifyToken, updateUser);
  *                 type: boolean
  *               emailSource:
  *                 type: string
+ *               homeAirport:
+ *                 type: string
+ *                 description: Optional 3-letter IATA code. Any other value returns 400.
+ *               japanInterest:
+ *                 type: boolean
+ *               dealsOptIn:
+ *                 type: boolean
+ *                 description: Optional. Separate from emailMarketingConsent.
  *     responses:
  *       200:
  *         description: Preferences updated
  *       400:
- *         description: Invalid email
+ *         description: Invalid email, homeAirport, or boolean
  */
 userRouter.patch("/:id/preferences", verifyToken, updateUserPreferences);
 

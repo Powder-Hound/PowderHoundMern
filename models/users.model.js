@@ -91,6 +91,35 @@ const userSchema = new mongoose.Schema(
         message: (props) => `${props.value} is not a valid zip code!`,
       },
     },
+    // Optional IATA code. Empty when unset. Invalid values are rejected by the
+    // preferences/user update handlers and dropped on signup before save.
+    homeAirport: {
+      type: String,
+      required: false,
+      default: "",
+      set: (value) => {
+        if (value == null) return "";
+        if (typeof value !== "string") return value;
+        return value.trim().toUpperCase();
+      },
+      validate: {
+        validator(value) {
+          return value == null || value === "" || /^[A-Z]{3}$/.test(value);
+        },
+        message: "homeAirport must be a 3-letter IATA code",
+      },
+    },
+    // Unset stays unset so Kit japan_interest can be empty. false is 'no'.
+    japanInterest: {
+      type: Boolean,
+      required: false,
+    },
+    // Opt-in for the Kit want-deals tag. Separate from emailMarketingConsent.
+    dealsOptIn: {
+      type: Boolean,
+      required: false,
+      default: false,
+    },
 
     pushToken: {
       type: String,

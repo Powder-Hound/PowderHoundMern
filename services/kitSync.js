@@ -97,7 +97,7 @@ async function applyTags(client, subscriberId, tagNames) {
   }
   for (const id of current) {
     if (removable.has(id) && !desired.has(id)) {
-      await client.untagSubscriber(id, subscriberId);
+      await client.removeTagFromSubscriber(id, subscriberId);
     }
   }
 }

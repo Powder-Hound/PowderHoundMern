@@ -95,6 +95,39 @@ describe("existing users collection + /go persist fields", () => {
     assert.equal(user.notificationsActive.phone, true);
   });
 
+  it("stores optional airport and interest fields and rejects a bad airport", () => {
+    const user = new User({
+      phoneNumber: "17205550100",
+      phoneVerifySID: "VE_TEST_SID",
+      homeAirport: " den ",
+      japanInterest: true,
+      dealsOptIn: true,
+    });
+    assert.equal(user.validateSync(), undefined);
+    assert.equal(user.homeAirport, "DEN");
+    assert.equal(user.japanInterest, true);
+    assert.equal(user.dealsOptIn, true);
+    assert.equal(user.emailMarketingConsent, false);
+
+    const defaults = new User({
+      phoneNumber: "17205550102",
+      phoneVerifySID: "VE_TEST_SID",
+    });
+    assert.equal(defaults.validateSync(), undefined);
+    assert.equal(defaults.homeAirport, "");
+    assert.equal(defaults.japanInterest, undefined);
+    assert.equal(defaults.dealsOptIn, false);
+
+    const bad = new User({
+      phoneNumber: "17205550103",
+      phoneVerifySID: "VE_TEST_SID",
+      homeAirport: "DENVER",
+    });
+    const err = bad.validateSync();
+    assert.ok(err);
+    assert.equal(err.errors.homeAirport.name, "ValidatorError");
+  });
+
   it("rejects a bad zip instead of dropping the row", () => {
     const user = new User({
       phoneNumber: "17205550100",
