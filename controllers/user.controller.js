@@ -4,7 +4,9 @@ import argon2 from "argon2";
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
 import { digitsPhone } from "../utils/phone.js";
-import { applyEmailPreferenceFields } from "../utils/email.js";
+import { applyEmailPreferenceFields, normalizeEmail } from "../utils/email.js";
+import { queueKitSync } from "../services/kitSync.js";
+import { applySignupAttribution } from "../utils/kitProfile.js";
 dotenv.config();
 
 const SERVER_OWNED_USER_FIELDS = [
@@ -46,6 +48,7 @@ export const createUser = async (req, res) => {
 
   const newUser = new User({
     ...user,
+    ...applySignupAttribution(user),
     name: user.name ?? "",
     phoneNumber,
   });
@@ -66,6 +69,7 @@ export const createUser = async (req, res) => {
   try {
     const savedUser = await newUser.save();
     res.status(201).send({ user: savedUser, token });
+    queueKitSync(savedUser, "");
   } catch (error) {
     if (error?.code === 11000) {
       return res.status(409).send({
@@ -261,6 +265,7 @@ export const updateUser = async (req, res) => {
 
     console.log("User updated successfully:", updatedUser);
     res.status(200).send({ success: true, data: updatedUser });
+    queueKitSync(updatedUser, normalizeEmail(existingUser.email));
   } catch (error) {
     console.error("Update Error:", error);
     if (error?.name === "ValidationError") {
@@ -352,7 +357,9 @@ export const updateUserPreferences = async (req, res) => {
       { new: true, runValidators: true }
     );
 
-    return res.status(200).send({ success: true, data: updatedUser });
+    res.status(200).send({ success: true, data: updatedUser });
+    queueKitSync(updatedUser, normalizeEmail(existingUser.email));
+    return;
   } catch (error) {
     if (error?.name === "ValidationError") {
       return res.status(400).send({
@@ -381,6 +388,9 @@ export const deleteUser = async (req, res) => {
           .send({ success: false, message: "User not found" });
       }
       res.status(200).send({ success: true, data: deletedUser });
+      queueKitSync(deletedUser, normalizeEmail(deletedUser.email), {
+        deleted: true,
+      });
     } else {
       res.status(401).send({ success: false, message: "Unauthorized" });
     }
