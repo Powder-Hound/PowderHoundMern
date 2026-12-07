@@ -13,7 +13,15 @@ Environment:
 - `KIT_WELCOME_SEQUENCE_ID` — `3002500`. Used only when the flag above is `true`.
 - `KIT_BACKFILL_INTERVAL_MS` — optional gap between Kit calls during `--write` (default 250).
 
-`scripts/kitBackfill.js` is dry-run by default. It reads users with an email and prints counts. Dry-run makes no Kit calls.
+`POST /api/auth/signup` accepts these optional body keys. None are required. A missing or non-string value does not block signup:
+
+- `ref`
+- `utm_source`
+- `from`
+
+When none of those, and `emailSource`, names a known source (`go`, `linkedin`, `tiktok`, `instagram`, `x`, `facebook`, `calendar`, `optimizer`, `forecast-page`), the server stores `signupSource: "go"` because `/go` is the only signup UI. `emailSource` is not overwritten. `signupSource` is how a later backfill can tell the row came through create. Older rows without `signupSource` are not tagged `src-go`.
+
+`scripts/kitBackfill.js` is dry-run by default. It reads users with an email and prints counts. Dry-run makes no Kit calls. `want-deals` stays 0: the user model has no deals preference, so that tag is never applied.
 
 ```
 node scripts/kitBackfill.js

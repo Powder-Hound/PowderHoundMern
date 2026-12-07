@@ -1,4 +1,12 @@
 import mongoose from "mongoose";
+import { looseAttribution } from "../utils/kitProfile.js";
+
+const attributionPath = () => ({
+  type: String,
+  required: false,
+  default: "",
+  set: (value) => looseAttribution(value),
+});
 
 const userSchema = new mongoose.Schema(
   {
@@ -63,6 +71,14 @@ const userSchema = new mongoose.Schema(
       required: false,
       default: "",
     },
+    // Signup channel for Kit src-* tags. Written by POST /auth/signup.
+    // Empty on older rows: backfill cannot treat those as /go.
+    // Does not replace emailSource (where the address was entered).
+    signupSource: attributionPath(),
+    // Optional /go attribution. Accepted on create. Never required.
+    ref: attributionPath(),
+    utm_source: attributionPath(),
+    from: attributionPath(),
     zipCode: {
       type: String,
       required: false, // Optional field

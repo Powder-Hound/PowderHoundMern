@@ -112,7 +112,32 @@ describe("user writes queue kit sync after the response", () => {
     assert.equal(scheduled.length, 1);
     assert.equal(scheduled[0].previousEmail, "");
     assert.equal(scheduled[0].user.email, "pat@powalert.com");
+    assert.equal(scheduled[0].user.signupSource, "go");
     assert.equal(scheduled[0].deleted, false);
+
+    const attributed = resCapture();
+    await createUser(
+      {
+        body: {
+          phoneNumber: "7205550102",
+          phoneVerifySID: "VE_TEST",
+          name: "Pat",
+          email: "pat@powalert.com",
+          emailSource: "preferences",
+          ref: { ignored: true },
+          utm_source: "tiktok",
+          from: "y".repeat(80),
+        },
+      },
+      attributed
+    );
+    assert.equal(attributed.statusCode, 201);
+    assert.equal(attributed.body.user.emailSource, "preferences");
+    assert.equal(attributed.body.user.signupSource, "tiktok");
+    assert.equal(attributed.body.user.utm_source, "tiktok");
+    assert.equal(attributed.body.user.ref, "");
+    assert.equal(attributed.body.user.from.length, 64);
+    assert.notEqual(attributed.body.user.emailSource, "go");
   });
 
   it("preference and user updates queue a change, a clear, and not a consent unsubscribe", async () => {

@@ -13,6 +13,7 @@ import {
 import { runKitBackfill } from "../scripts/kitBackfill.js";
 import {
   KIT_TAG_IDS,
+  applySignupAttribution,
   formatBackfillReport,
   mapUserToKit,
   maskEmail,
@@ -256,16 +257,67 @@ describe("kit profile mapping", () => {
     assert.equal(profile.fields.home_airport, undefined);
   });
 
-  it("maps a stored utm ref onto ref and the runtime src tag, and ignores contest refCode", () => {
+  it("maps utm_source onto the src tag and ref onto the ref field, and ignores contest refCode", () => {
     const profile = mapUserToKit({
       emailSource: "preferences",
       utm_source: "linkedin",
+      ref: "summer",
       refCode: "Ab3Cd4Ef",
     });
-    assert.equal(profile.fields.source, "preferences");
-    assert.equal(profile.fields.ref, "linkedin");
+    assert.equal(profile.fields.source, "linkedin");
+    assert.equal(profile.fields.ref, "summer");
+    assert.equal(profile.fields.ref.includes("Ab3Cd4Ef"), false);
     assert.ok(profile.tagNames.includes("src-linkedin"));
     assert.equal(profile.tagNames.includes("src-go"), false);
+  });
+
+  it("stores go on create when no source was sent, without writing emailSource", () => {
+    const blank = applySignupAttribution({});
+    assert.equal(blank.signupSource, "go");
+    assert.equal(blank.ref, "");
+    assert.equal(blank.utm_source, "");
+    assert.equal(blank.from, "");
+    assert.equal(Object.hasOwn(blank, "emailSource"), false);
+
+    const linked = applySignupAttribution({
+      utm_source: "LinkedIn",
+      ref: "summer",
+      from: "optimizer",
+      emailSource: "preferences",
+    });
+    assert.equal(linked.signupSource, "linkedin");
+    assert.equal(linked.utm_source, "LinkedIn");
+    assert.equal(linked.ref, "summer");
+    assert.equal(linked.from, "optimizer");
+    assert.equal(Object.hasOwn(linked, "emailSource"), false);
+
+    const junk = applySignupAttribution({
+      ref: { campaign: "nope" },
+      from: `share-${"x".repeat(200)}`,
+      utm_source: ["tiktok"],
+    });
+    assert.equal(junk.ref, "");
+    assert.equal(junk.utm_source, "");
+    assert.equal(junk.from.length, 64);
+    assert.equal(junk.signupSource, "go");
+  });
+
+  it("tags src-go for a recorded signup and leaves historical rows untagged", () => {
+    const created = mapUserToKit({
+      signupSource: "go",
+      emailSource: "preferences",
+    });
+    assert.equal(created.fields.source, "go");
+    assert.ok(created.tagNames.includes("src-go"));
+
+    const historical = mapUserToKit({
+      emailSource: "preferences",
+      dealsInterest: true,
+    });
+    assert.equal(historical.fields.source, "preferences");
+    assert.equal(historical.tagNames.some((tag) => tag.startsWith("src-")), false);
+    assert.equal(historical.tagNames.includes("want-deals"), false);
+    assert.equal(historical.wantDeals, false);
   });
 
   it("sets unknown sources on the field and applies no src tag", () => {
@@ -283,10 +335,15 @@ describe("kit profile mapping", () => {
     assert.equal(profile.tagNames.includes("want-deals"), false);
   });
 
-  it("applies want-deals only for an explicit deals flag", () => {
-    const profile = mapUserToKit({ dealsInterest: true, emailSource: "go" });
-    assert.equal(profile.wantDeals, true);
-    assert.ok(profile.tagNames.includes("want-deals"));
+  it("never applies want-deals", () => {
+    const profile = mapUserToKit({
+      dealsInterest: true,
+      wantDeals: true,
+      emailSource: "go",
+      notificationsActive: { deals: true },
+    });
+    assert.equal(profile.wantDeals, false);
+    assert.equal(profile.tagNames.includes("want-deals"), false);
   });
 
   it("does not hardcode runtime src tag ids", () => {
@@ -653,20 +710,22 @@ describe("kit backfill dry-run", () => {
     assert.equal(summary.wouldUpsert, 3);
     assert.equal(summary.wouldSkip, 1);
     assert.equal(summary.wouldUnsubscribe, 0);
-    assert.equal(summary.wantDeals, 1);
+    assert.equal(summary.wantDeals, 0);
+    assert.equal(summary.noRecognisedSrc, 1);
     assert.equal(summary.passTags["pass-ikon"], 1);
     assert.equal(summary.passTags["pass-epic"], 2);
     assert.equal(summary.passTags["pass-mountain-collective"], 1);
     assert.equal(summary.passTags["pass-none"], 1);
     assert.equal(summary.srcTags["src-go"], 1);
     assert.equal(summary.srcTags["src-linkedin"], 1);
-    assert.equal(summary.srcTags.none, 1);
+    assert.equal(summary.srcTags.none, undefined);
     assert.equal(summary.sources.go, 1);
     assert.equal(summary.sources.linkedin, 1);
     assert.equal(summary.sources.newsletter, 1);
     const report = formatBackfillReport(summary);
     assert.match(report, /Kit backfill dry-run/);
-    assert.match(report, /want-deals: 1/);
+    assert.match(report, /want-deals: 0/);
+    assert.match(report, /no recognised src: 1/);
     assert.equal(maskEmail("pat@powalert.com"), "p***@p***.com");
   });
 

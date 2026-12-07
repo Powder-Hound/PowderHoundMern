@@ -6,6 +6,7 @@ import dotenv from "dotenv";
 import { digitsPhone } from "../utils/phone.js";
 import { applyEmailPreferenceFields, normalizeEmail } from "../utils/email.js";
 import { queueKitSync } from "../services/kitSync.js";
+import { applySignupAttribution } from "../utils/kitProfile.js";
 dotenv.config();
 
 const SERVER_OWNED_USER_FIELDS = [
@@ -47,6 +48,7 @@ export const createUser = async (req, res) => {
 
   const newUser = new User({
     ...user,
+    ...applySignupAttribution(user),
     name: user.name ?? "",
     phoneNumber,
   });

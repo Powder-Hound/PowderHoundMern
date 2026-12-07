@@ -1,9 +1,9 @@
 /**
  * Map a PowAlert user onto Kit custom fields and tags.
- * Reads the user document as stored. Does not add schema fields.
- * home_airport and japan_interest have no source on the user model and stay unset.
- * ref is set only when a document already carries a ref / utm value.
+ * home_airport and japan_interest have no source and stay unset.
+ * signupSource is written only by POST /auth/signup. emailSource is separate.
  * refCode is the contest code (unmerged #49), not /go attribution, and is ignored.
+ * want-deals is never applied: the user model has no deals preference.
  */
 
 import { isValidEmail, normalizeEmail } from "./email.js";
@@ -72,15 +72,52 @@ const SRC_BY_TOKEN = {
   "forecast-page": "src-forecast-page",
 };
 
-/**
- * No user field clearly means "email me deals".
- * DealSignup in the SPA does not call the API.
- * Checked only so a future or legacy boolean already stored on the row can apply want-deals.
- */
-const DEALS_SIGNAL_KEYS = ["dealsInterest", "wantDeals", "dealAlerts", "emailDeals"];
+export const ATTRIBUTION_MAX = 64;
+
+/** Coerce attribution to a short string. Objects become empty. Never throws. */
+export function looseAttribution(value, max = ATTRIBUTION_MAX) {
+  if (value == null) return "";
+  if (typeof value === "string") return value.trim().slice(0, max);
+  if (typeof value === "number" || typeof value === "boolean") {
+    return String(value).slice(0, max);
+  }
+  return "";
+}
 
 export function sourceValue(user = {}) {
-  return String(user.emailSource ?? "").trim().slice(0, 64);
+  return looseAttribution(user.emailSource);
+}
+
+/** Token stored on signupSource, without the src- prefix. Empty when unknown. */
+export function recognisedSourceToken(value) {
+  const tag = tokenToSrcTag(value);
+  if (!tag) return "";
+  return tag === "src-go" ? "go" : tag.slice(4);
+}
+
+/**
+ * POST /auth/signup attribution.
+ * Does not write emailSource. signupSource is "go" when the body names no known source,
+ * because /go is the only signup UI.
+ */
+export function applySignupAttribution(body = {}) {
+  const ref = looseAttribution(body.ref);
+  const utm_source = looseAttribution(body.utm_source ?? body.utmSource);
+  const from = looseAttribution(body.from);
+  const recognised = [utm_source, from, ref, looseAttribution(body.emailSource)]
+    .map((value) => recognisedSourceToken(value))
+    .find(Boolean);
+  return {
+    ref,
+    utm_source,
+    from,
+    signupSource: recognised || "go",
+  };
+}
+
+/** signupSource is set only in createUser, so a non-empty value proves that path. */
+export function cameThroughCreate(user = {}) {
+  return looseAttribution(user.signupSource) !== "";
 }
 
 export function homeZip(user = {}) {
@@ -129,23 +166,23 @@ export function homeMountain(user = {}, namesById = new Map()) {
   return names.join(", ");
 }
 
-/** /go does not persist utm or ref. Read them only when a row already has them. */
+/** Kit ref field. Contest refCode is not read. utm_source feeds source, not ref. */
 export function refFromUser(user = {}) {
-  const attribution = user.attribution;
-  const candidates = [
-    user.ref,
-    user.utm,
-    user.utmSource,
-    user.utm_source,
-    attribution && typeof attribution === "object" ? attribution.ref : "",
-    attribution && typeof attribution === "object" ? attribution.utm_source : "",
-    typeof attribution === "string" ? attribution : "",
-  ];
-  for (const value of candidates) {
-    const text = String(value ?? "").trim();
-    if (text) return text.slice(0, 64);
-  }
+  const ref = looseAttribution(user.ref);
+  if (ref) return ref;
+  const from = looseAttribution(user.from);
+  if (from && !tokenToSrcTag(from)) return from;
   return "";
+}
+
+export function kitSource(user = {}) {
+  const signup = looseAttribution(user.signupSource);
+  if (signup) return signup;
+  const recognised = [user.utm_source, user.utmSource, user.from, user.ref, user.emailSource]
+    .map((value) => recognisedSourceToken(value))
+    .find(Boolean);
+  if (recognised) return recognised;
+  return sourceValue(user);
 }
 
 export function tokenToSrcTag(value) {
@@ -158,16 +195,26 @@ export function tokenToSrcTag(value) {
 
 export function srcTagsFor(user = {}) {
   const tags = new Set();
-  const fromSource = tokenToSrcTag(sourceValue(user));
-  const fromRef = tokenToSrcTag(refFromUser(user));
-  if (fromSource) tags.add(fromSource);
-  if (fromRef) tags.add(fromRef);
+  for (const value of [
+    user.signupSource,
+    user.utm_source,
+    user.utmSource,
+    user.from,
+    user.ref,
+    user.emailSource,
+  ]) {
+    const tag = tokenToSrcTag(value);
+    if (tag) tags.add(tag);
+  }
+  // A stored signupSource proves POST /auth/signup. Historical rows have none,
+  // so they stay untagged when nothing else names a src-* tag.
+  if (tags.size === 0 && cameThroughCreate(user)) tags.add("src-go");
   return [...tags];
 }
 
-export function wantsDeals(user = {}) {
-  if (user?.notificationsActive?.deals === true) return true;
-  return DEALS_SIGNAL_KEYS.some((key) => user?.[key] === true);
+/** No deals preference exists on the user. The tag is never applied. */
+export function wantsDeals() {
+  return false;
 }
 
 export function mapUserToKit(user = {}, namesById = new Map()) {
@@ -180,7 +227,7 @@ export function mapUserToKit(user = {}, namesById = new Map()) {
     : "none";
   const mountain = homeMountain(user, namesById);
   if (mountain) fields.home_mountain = mountain;
-  const source = sourceValue(user);
+  const source = kitSource(user);
   if (source) fields.source = source;
   const ref = refFromUser(user);
   if (ref) fields.ref = ref;
@@ -190,8 +237,7 @@ export function mapUserToKit(user = {}, namesById = new Map()) {
     : ["pass-none"];
   tagNames.push(...srcTagsFor(user));
   tagNames.push("want-powder-brief");
-  const deals = wantsDeals(user);
-  if (deals) tagNames.push("want-deals");
+  const deals = wantsDeals();
 
   return {
     fields,
@@ -237,6 +283,7 @@ export function summarizeKitBackfill(users = []) {
     wouldSkip: 0,
     wouldUnsubscribe: 0,
     wantDeals: 0,
+    noRecognisedSrc: 0,
     passTags: {
       "pass-ikon": 0,
       "pass-epic": 0,
@@ -271,7 +318,7 @@ export function summarizeKitBackfill(users = []) {
       }
     }
     if (!profile.tagNames.some((tag) => tag.startsWith("src-"))) {
-      summary.srcTags.none = (summary.srcTags.none || 0) + 1;
+      summary.noRecognisedSrc += 1;
     }
     const sourceKey = profile.fields.source || "(empty)";
     summary.sources[sourceKey] = (summary.sources[sourceKey] || 0) + 1;
@@ -290,6 +337,7 @@ export function formatBackfillReport(summary, { write = false } = {}) {
     `would skip: ${summary.wouldSkip}`,
     `would unsubscribe: ${summary.wouldUnsubscribe}`,
     `want-deals: ${summary.wantDeals}`,
+    `no recognised src: ${summary.noRecognisedSrc}`,
     "pass tags:",
   ];
   for (const [tag, count] of Object.entries(summary.passTags)) {
@@ -309,6 +357,9 @@ export function formatBackfillReport(summary, { write = false } = {}) {
   }
   lines.push(
     "would unsubscribe stays 0 here: this pass only upserts current valid emails. Clearing an email unsubscribes on the live user path."
+  );
+  lines.push(
+    "no recognised src counts valid emails left without a src-* tag. Existing rows are not assumed to be /go unless signupSource shows they were created through POST /auth/signup."
   );
   return lines.join("\n");
 }
