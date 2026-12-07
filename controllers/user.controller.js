@@ -4,9 +4,13 @@ import argon2 from "argon2";
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
 import { digitsPhone } from "../utils/phone.js";
-import { applyEmailPreferenceFields, normalizeEmail } from "../utils/email.js";
+import { applyEmailPreferenceFields, isValidEmail, normalizeEmail } from "../utils/email.js";
 import { queueKitSync } from "../services/kitSync.js";
-import { applySignupAttribution, collectProfileFields } from "../utils/kitProfile.js";
+import {
+  applySignupAttribution,
+  collectProfileFields,
+  resolveDealsOptIn,
+} from "../utils/kitProfile.js";
 dotenv.config();
 
 const SERVER_OWNED_USER_FIELDS = [
@@ -47,6 +51,14 @@ export const createUser = async (req, res) => {
   }
 
   const profile = collectProfileFields(user, { dropInvalid: true });
+  const requestedDeals = Object.prototype.hasOwnProperty.call(profile.fields, "dealsOptIn")
+    ? profile.fields.dealsOptIn
+    : undefined;
+  const resolvedDeals = resolveDealsOptIn({
+    requested: requestedDeals,
+    email: user.email,
+  });
+  if (resolvedDeals.write) profile.fields.dealsOptIn = resolvedDeals.value;
   delete user.homeAirport;
   delete user.japanInterest;
   delete user.dealsOptIn;
@@ -180,7 +192,22 @@ const applyEmailUpdateOrError = ({ body, existing, updateFields }) => {
     return emailResult;
   }
   Object.assign(updateFields, emailResult.fields);
-  return { ok: true };
+  return { ok: true, email: emailResult.email };
+};
+
+const assignDealsOptIn = (updateFields, profileFields, email) => {
+  const requested = Object.prototype.hasOwnProperty.call(profileFields, "dealsOptIn")
+    ? profileFields.dealsOptIn
+    : undefined;
+  const emailCleared =
+    Object.prototype.hasOwnProperty.call(updateFields, "email") &&
+    !isValidEmail(updateFields.email);
+  const resolved = resolveDealsOptIn({
+    requested,
+    email,
+    emailCleared,
+  });
+  if (resolved.write) updateFields.dealsOptIn = resolved.value;
 };
 
 export const updateUser = async (req, res) => {
@@ -223,6 +250,7 @@ export const updateUser = async (req, res) => {
       });
     }
     Object.assign(updateFields, profile.fields);
+    assignDealsOptIn(updateFields, profile.fields, emailApplied.email);
 
     if (updateFields.phoneNumber) {
       const digits = digitsPhone(updateFields.phoneNumber);
@@ -374,6 +402,7 @@ export const updateUserPreferences = async (req, res) => {
       });
     }
     Object.assign(updateFields, profile.fields);
+    assignDealsOptIn(updateFields, profile.fields, emailApplied.email);
 
     const updatedUser = await User.findByIdAndUpdate(
       id,

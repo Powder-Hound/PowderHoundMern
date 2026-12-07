@@ -296,6 +296,166 @@ describe("user writes queue kit sync after the response", () => {
     assert.equal(fetched.body.data.emailMarketingConsent, true);
   });
 
+  it("does not keep dealsOptIn without a valid email, including on signup", async () => {
+    process.env.JWT_SECRET = process.env.JWT_SECRET || "test-secret";
+    scheduled.length = 0;
+    const created = resCapture();
+    await createUser(
+      {
+        body: {
+          phoneNumber: "7205550180",
+          phoneVerifySID: "VE_TEST",
+          name: "Pat",
+          dealsOptIn: true,
+          homeAirport: "",
+          japanInterest: false,
+        },
+      },
+      created
+    );
+    assert.equal(created.statusCode, 201);
+    assert.equal(created.body.user.dealsOptIn, false);
+    assert.equal(created.body.user.homeAirport, "");
+    assert.equal(created.body.user.japanInterest, false);
+    assert.equal(scheduled.at(-1).user.dealsOptIn, false);
+
+    const blank = resCapture();
+    await createUser(
+      {
+        body: {
+          phoneNumber: "7205550181",
+          phoneVerifySID: "VE_TEST",
+          name: "Pat",
+          email: "   ",
+          dealsOptIn: true,
+        },
+      },
+      blank
+    );
+    assert.equal(blank.statusCode, 201);
+    assert.equal(blank.body.user.dealsOptIn, false);
+  });
+
+  it("accepts explicit false clears and drops deals when the email is cleared", async () => {
+    const id = "64b000000000000000000066";
+    store.set(
+      id,
+      new FakeUser({
+        _id: id,
+        email: "",
+        dealsOptIn: false,
+        homeAirport: "DEN",
+        japanInterest: true,
+        emailMarketingConsent: true,
+        name: "Pat",
+        phoneNumber: "17205550166",
+        phoneVerifySID: "VE",
+      })
+    );
+    scheduled.length = 0;
+
+    const noEmail = resCapture();
+    await updateUser(
+      {
+        params: { id },
+        permissions: "admin",
+        body: { dealsOptIn: true },
+      },
+      noEmail
+    );
+    assert.equal(noEmail.statusCode, 200);
+    assert.equal(noEmail.body.data.dealsOptIn, false);
+    assert.equal(store.get(id).dealsOptIn, false);
+
+    const prefs = resCapture();
+    await updateUserPreferences(
+      {
+        params: { id },
+        permissions: "admin",
+        body: {
+          email: "pat@powalert.com",
+          dealsOptIn: false,
+          homeAirport: "",
+          japanInterest: false,
+        },
+      },
+      prefs
+    );
+    assert.equal(prefs.statusCode, 200);
+    assert.equal(prefs.body.data.email, "pat@powalert.com");
+    assert.equal(prefs.body.data.dealsOptIn, false);
+    assert.equal(prefs.body.data.homeAirport, "");
+    assert.equal(prefs.body.data.japanInterest, false);
+    assert.equal(prefs.body.data.emailMarketingConsent, true);
+
+    const optedIn = resCapture();
+    await updateUserPreferences(
+      {
+        params: { id },
+        permissions: "admin",
+        body: { dealsOptIn: true },
+      },
+      optedIn
+    );
+    assert.equal(optedIn.statusCode, 200);
+    assert.equal(optedIn.body.data.dealsOptIn, true);
+
+    const cleared = resCapture();
+    await updateUserPreferences(
+      {
+        params: { id },
+        permissions: "admin",
+        body: { email: "" },
+      },
+      cleared
+    );
+    assert.equal(cleared.statusCode, 200);
+    assert.equal(cleared.body.data.email, "");
+    assert.equal(cleared.body.data.dealsOptIn, false);
+    assert.equal(scheduled.at(-1).previousEmail, "pat@powalert.com");
+    assert.equal(scheduled.at(-1).user.email, "");
+    assert.equal(scheduled.at(-1).user.dealsOptIn, false);
+
+    store.set(
+      id,
+      new FakeUser({
+        _id: id,
+        email: "pat@powalert.com",
+        dealsOptIn: true,
+        homeAirport: "SFO",
+        japanInterest: true,
+        emailMarketingConsent: true,
+        name: "Pat",
+      })
+    );
+    const putClear = resCapture();
+    await updateUser(
+      {
+        params: { id },
+        permissions: "admin",
+        body: { email: "" },
+      },
+      putClear
+    );
+    assert.equal(putClear.statusCode, 200);
+    assert.equal(putClear.body.data.email, "");
+    assert.equal(putClear.body.data.dealsOptIn, false);
+
+    const putFields = resCapture();
+    await updateUser(
+      {
+        params: { id },
+        permissions: "admin",
+        body: { dealsOptIn: false, homeAirport: "", japanInterest: false },
+      },
+      putFields
+    );
+    assert.equal(putFields.statusCode, 200);
+    assert.equal(putFields.body.data.dealsOptIn, false);
+    assert.equal(putFields.body.data.homeAirport, "");
+    assert.equal(putFields.body.data.japanInterest, false);
+  });
+
   it("preference and user updates queue a change, a clear, and not a consent unsubscribe", async () => {
     scheduled.length = 0;
     const id = "64b000000000000000000099";

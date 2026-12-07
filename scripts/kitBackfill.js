@@ -4,6 +4,7 @@
  * Dry-run by default. Reads users with an email and prints counts.
  * Dry-run makes no Kit calls.
  * Counts include home_airport set, japan_interest true, and want-deals.
+ * want-deals counts only users with a valid email.
  *
  * --write performs the upserts. They are rate-limited, idempotent, and
  * resumable via the kitBackfillCursors collection.

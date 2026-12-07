@@ -25,7 +25,7 @@ When none of those, and `emailSource`, names a known source (`go`, `linkedin`, `
 
 - `homeAirport` — 3-letter IATA code. Trimmed and uppercased. Must match `^[A-Z]{3}$`. Preferences and user update return 400 for any other value. Signup drops an invalid value and still returns 201.
 - `japanInterest` — boolean. Omitted when unset. Kit `japan_interest` is `yes`, `no`, or empty.
-- `dealsOptIn` — boolean. Defaults to false when unset. Kit tag `want-deals` (26974811) is applied when true and removed with the v4 remove-tag call when false.
+- `dealsOptIn` — boolean. Defaults to false when unset. Stored and tagged only when the user has a valid email; `true` with no valid email is stored as false. Clearing the email sets it false and removes Kit tag `want-deals` (26974811). The address is still unsubscribed in Kit.
 
 `emailMarketingConsent` is unchanged and is not a deals opt-in. Kit `home_airport` (field id 1459874) is `homeAirport`. Kit `japan_interest` (field id 1459877) is the yes/no value above. The welcome sequence stays off.
 

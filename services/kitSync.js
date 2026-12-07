@@ -155,6 +155,7 @@ async function perform(event, options) {
     if (!isValidEmail(plan.email)) return { ok: true, plan, skipped: "invalid" };
     const existing = await client.findSubscriberByEmail(plan.email);
     if (!existing?.id) return { ok: true, plan, missing: true };
+    await client.removeTagFromSubscriber(KIT_TAG_IDS["want-deals"], existing.id);
     await client.unsubscribeSubscriber(existing.id);
     return { ok: true, plan, subscriberId: existing.id };
   }

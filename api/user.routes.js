@@ -68,6 +68,7 @@ userRouter.get("/:id", verifyToken, getUser);
  *                 type: boolean
  *               dealsOptIn:
  *                 type: boolean
+ *                 description: Optional. True is stored only with a valid email. homeAirport "" clears the airport. japanInterest false is stored as false.
  *     responses:
  *       200:
  *         description: User updated successfully
@@ -109,7 +110,7 @@ userRouter.put("/:id", verifyToken, updateUser);
  *                 type: boolean
  *               dealsOptIn:
  *                 type: boolean
- *                 description: Optional. Separate from emailMarketingConsent.
+ *                 description: Optional. Separate from emailMarketingConsent. True is stored only with a valid email. Clearing email sets this false. homeAirport "" clears the field.
  *     responses:
  *       200:
  *         description: Preferences updated

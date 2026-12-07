@@ -3,8 +3,8 @@
  * signupSource is written only by POST /auth/signup. emailSource is separate.
  * refCode is the contest code (unmerged #49), not /go attribution, and is ignored.
  * home_airport and japan_interest come from the optional user fields.
- * want-deals is applied only when dealsOptIn is true.
- * emailMarketingConsent is not read.
+ * want-deals is applied only when dealsOptIn is true and the email is valid.
+ * Clearing the email stores dealsOptIn false. emailMarketingConsent is not read.
  */
 
 import { isValidEmail, normalizeEmail } from "./email.js";
@@ -298,9 +298,22 @@ export function japanInterestField(user = {}) {
   return "";
 }
 
-/** Tag want-deals only when dealsOptIn is exactly true. Consent is ignored. */
+/** Tag want-deals only when dealsOptIn is true and the address is a valid email. */
 export function wantsDeals(user = {}) {
-  return user?.dealsOptIn === true;
+  return user?.dealsOptIn === true && isValidEmail(user?.email);
+}
+
+/**
+ * Persist dealsOptIn only alongside a valid email.
+ * An explicit true with no valid email is stored as false.
+ * Clearing the email forces false even when the key was omitted.
+ * Never throws.
+ */
+export function resolveDealsOptIn({ requested, email, emailCleared = false } = {}) {
+  if (emailCleared) return { write: true, value: false };
+  if (requested !== true && requested !== false) return { write: false };
+  if (requested === true && !isValidEmail(email)) return { write: true, value: false };
+  return { write: true, value: requested };
 }
 
 export function mapUserToKit(user = {}, namesById = new Map()) {
@@ -415,7 +428,9 @@ export function summarizeKitBackfill(users = []) {
     summary.sources[sourceKey] = (summary.sources[sourceKey] || 0) + 1;
     if (profile.fields.home_airport) summary.homeAirportSet += 1;
     if (profile.fields.japan_interest === "yes") summary.japanInterestTrue += 1;
-    if (profile.wantDeals) summary.wantDeals += 1;
+    // want-deals counts only a valid email. wantsDeals() is false without one,
+    // and rows with no address are skipped before this line.
+    if (isValidEmail(email) && profile.wantDeals) summary.wantDeals += 1;
   }
 
   return summary;

@@ -22,6 +22,7 @@ import {
   maskEmail,
   normalizeHomeAirport,
   planKitAction,
+  resolveDealsOptIn,
   summarizeKitBackfill,
 } from "../utils/kitProfile.js";
 
@@ -358,15 +359,52 @@ describe("kit profile mapping", () => {
     assert.equal(legacy.tagNames.includes("want-deals"), false);
 
     const optedIn = mapUserToKit({
+      email: "pat@powalert.com",
       dealsOptIn: true,
       emailMarketingConsent: false,
     });
     assert.equal(optedIn.wantDeals, true);
     assert.ok(optedIn.tagNames.includes("want-deals"));
 
-    const optedOut = mapUserToKit({ dealsOptIn: false });
+    const noEmail = mapUserToKit({ dealsOptIn: true, emailMarketingConsent: true });
+    assert.equal(noEmail.wantDeals, false);
+    assert.equal(noEmail.tagNames.includes("want-deals"), false);
+
+    const badEmail = mapUserToKit({ email: "not-an-email", dealsOptIn: true });
+    assert.equal(badEmail.wantDeals, false);
+    assert.equal(badEmail.tagNames.includes("want-deals"), false);
+
+    const optedOut = mapUserToKit({
+      email: "pat@powalert.com",
+      dealsOptIn: false,
+    });
     assert.equal(optedOut.wantDeals, false);
     assert.equal(optedOut.tagNames.includes("want-deals"), false);
+
+    assert.deepEqual(resolveDealsOptIn({ requested: true, email: "" }), {
+      write: true,
+      value: false,
+    });
+    assert.deepEqual(resolveDealsOptIn({ requested: true, email: "not-an-email" }), {
+      write: true,
+      value: false,
+    });
+    assert.deepEqual(
+      resolveDealsOptIn({ requested: true, email: "pat@powalert.com" }),
+      { write: true, value: true }
+    );
+    assert.deepEqual(
+      resolveDealsOptIn({ requested: true, email: "pat@powalert.com", emailCleared: true }),
+      { write: true, value: false }
+    );
+    assert.deepEqual(resolveDealsOptIn({ email: "pat@powalert.com", emailCleared: true }), {
+      write: true,
+      value: false,
+    });
+    assert.deepEqual(resolveDealsOptIn({ requested: false, email: "pat@powalert.com" }), {
+      write: true,
+      value: false,
+    });
 
     const unset = mapUserToKit({});
     assert.equal(unset.wantDeals, false);
@@ -723,6 +761,46 @@ describe("kit sync http", () => {
       calls.some((call) => call.method === "POST" && call.pathname === "/v4/subscribers"),
       false
     );
+    const removedAt = calls.findIndex(
+      (call) =>
+        call.method === "DELETE" &&
+        call.pathname === "/v4/tags/26974811/subscribers/7"
+    );
+    const unsubscribedAt = calls.findIndex(
+      (call) => call.pathname === "/v4/subscribers/7/unsubscribe"
+    );
+    assert.ok(removedAt >= 0);
+    assert.ok(unsubscribedAt > removedAt);
+    assert.equal(calls.some((call) => call.pathname.includes("/sequences")), false);
+    assert.equal(calls.some((call) => call.pathname.includes("/broadcasts")), false);
+  });
+
+  it("does not tag want-deals when dealsOptIn is true and the email is missing", async () => {
+    process.env.KIT_API_KEY = KEY;
+    delete process.env.KIT_WELCOME_SEQUENCE_ENABLED;
+    const calls = installHappyKit();
+    const missing = await syncUserToKit(
+      {
+        user: { ...baseUser, email: "", dealsOptIn: true },
+        previousEmail: "",
+        userId: baseUser._id,
+      },
+      syncOptions()
+    );
+    assert.equal(missing.ok, true);
+    assert.equal(missing.plan.type, "noop");
+    assert.equal(calls.length, 0);
+
+    const invalid = await syncUserToKit(
+      {
+        user: { ...baseUser, email: "not-an-email", dealsOptIn: true },
+        previousEmail: "",
+        userId: baseUser._id,
+      },
+      syncOptions()
+    );
+    assert.equal(invalid.plan.type, "skip");
+    assert.equal(calls.some((call) => String(call.pathname).includes("26974811")), false);
     assert.equal(calls.some((call) => call.pathname.includes("/sequences")), false);
   });
 
@@ -898,6 +976,14 @@ describe("kit backfill dry-run", () => {
         skiPass: { Epic: true, MC: true },
       },
     },
+    {
+      _id: "64b000000000000000000005",
+      name: "NoMail",
+      email: "",
+      dealsOptIn: true,
+      japanInterest: true,
+      homeAirport: "DEN",
+    },
   ];
 
   it("counts passes, sources, deals, and invalid emails", () => {
@@ -905,11 +991,21 @@ describe("kit backfill dry-run", () => {
     assert.equal(summary.totalWithEmail, 4);
     assert.equal(summary.invalidEmails, 1);
     assert.equal(summary.wouldUpsert, 3);
-    assert.equal(summary.wouldSkip, 1);
+    assert.equal(summary.wouldSkip, 2);
     assert.equal(summary.wouldUnsubscribe, 0);
     assert.equal(summary.homeAirportSet, 2);
     assert.equal(summary.japanInterestTrue, 1);
     assert.equal(summary.wantDeals, 1);
+    const unaddressed = summarizeKitBackfill([
+      { email: "", dealsOptIn: true },
+      { dealsOptIn: true },
+      { email: "not-an-email", dealsOptIn: true },
+    ]);
+    assert.equal(unaddressed.wantDeals, 0);
+    assert.equal(
+      summarizeKitBackfill([{ email: "dee@powalert.com", dealsOptIn: true }]).wantDeals,
+      1
+    );
     assert.equal(summary.noRecognisedSrc, 1);
     assert.equal(summary.passTags["pass-ikon"], 1);
     assert.equal(summary.passTags["pass-epic"], 2);
