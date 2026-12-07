@@ -5,6 +5,20 @@ import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
 import { digitsPhone } from "../utils/phone.js";
 import { applyEmailPreferenceFields } from "../utils/email.js";
+import { resolveResortIdList } from "../utils/resortDedupe.js";
+
+export function aliasResortPreference(user) {
+  if (!user?.resortPreference || !Array.isArray(user.resortPreference.resorts)) {
+    return user;
+  }
+  return {
+    ...user,
+    resortPreference: {
+      ...user.resortPreference,
+      resorts: resolveResortIdList(user.resortPreference.resorts),
+    },
+  };
+}
 dotenv.config();
 
 const SERVER_OWNED_USER_FIELDS = [
@@ -44,9 +58,10 @@ export const createUser = async (req, res) => {
     });
   }
 
+  const aliased = aliasResortPreference(user);
   const newUser = new User({
-    ...user,
-    name: user.name ?? "",
+    ...aliased,
+    name: aliased.name ?? "",
     phoneNumber,
   });
 
@@ -145,7 +160,10 @@ export const getUser = async (req, res) => {
           .status(404)
           .send({ success: false, message: "User not found" });
       }
-      res.status(200).send({ success: true, data: userInDB });
+      res.status(200).send({
+        success: true,
+        data: aliasResortPreference(userInDB.toObject()),
+      });
     } else {
       res.status(401).send({ success: false, message: "Unauthorized" });
     }
@@ -228,10 +246,9 @@ export const updateUser = async (req, res) => {
       }
 
       try {
-        updateFields.resortPreference.resorts =
-          updateFields.resortPreference.resorts.map(
-            (resortId) => new mongoose.Types.ObjectId(String(resortId))
-          );
+        updateFields.resortPreference.resorts = resolveResortIdList(
+          updateFields.resortPreference.resorts
+        ).map((resortId) => new mongoose.Types.ObjectId(String(resortId)));
       } catch {
         return res.status(400).send({
           success: false,
@@ -333,10 +350,9 @@ export const updateUserPreferences = async (req, res) => {
             .send({ success: false, message: "Resorts must be an array" });
         }
         try {
-          updateFields.resortPreference.resorts =
-            updateFields.resortPreference.resorts.map(
-              (resortId) => new mongoose.Types.ObjectId(String(resortId))
-            );
+          updateFields.resortPreference.resorts = resolveResortIdList(
+            updateFields.resortPreference.resorts
+          ).map((resortId) => new mongoose.Types.ObjectId(String(resortId)));
         } catch {
           return res.status(400).send({
             success: false,

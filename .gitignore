@@ -135,3 +135,6 @@ dist
 # Test directory
 __tests__/
 test/
+
+# Resort dedupe backups can contain user documents
+backups/

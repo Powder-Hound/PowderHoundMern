@@ -10,6 +10,7 @@ import {
   STORM_ALERTS_LOCKED_MESSAGE,
   isPowderAlertCronEnabled,
 } from "../utils/stormAlertGate.js";
+import { resolveResortIdList } from "../utils/resortDedupe.js";
 
 // Function to get all weather data
 export const getAllWeatherData = async (req, res) => {
@@ -91,7 +92,9 @@ export const findListOfWeatherData = async (req, res) => {
       ids = ids.split(",").map((id) => id.trim());
     }
 
-    const objectIds = ids.map((id) => new mongoose.Types.ObjectId(id));
+    const objectIds = resolveResortIdList(ids).map(
+      (id) => new mongoose.Types.ObjectId(id)
+    );
     const query = { resortId: { $in: objectIds } };
 
     const weatherData = await ResortWeatherData.find(query);

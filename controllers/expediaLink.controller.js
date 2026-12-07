@@ -1,4 +1,5 @@
 import { ExpediaLink } from "../models/expediaLink.model.js";
+import { resolveResortId } from "../utils/resortDedupe.js";
 
 // Get all Expedia links
 export const getAllExpediaLinks = async (req, res) => {
@@ -16,7 +17,7 @@ export const getAllExpediaLinks = async (req, res) => {
 // Get Expedia links for a specific resort
 export const getExpediaLinksByResort = async (req, res) => {
   try {
-    const { resortId } = req.params;
+    const resortId = resolveResortId(req.params.resortId);
     const expediaLink = await ExpediaLink.findOne({ resortId }).populate(
       "resortId",
       "resortName"
@@ -37,7 +38,8 @@ export const getExpediaLinksByResort = async (req, res) => {
 // Add new Expedia links for a resort
 export const addExpediaLinks = async (req, res) => {
   try {
-    const { resortId, links } = req.body;
+    const resortId = resolveResortId(req.body.resortId);
+    const { links } = req.body;
 
     if (!resortId || !links || !Array.isArray(links)) {
       return res.status(400).send({ message: "Invalid data format" });
@@ -58,7 +60,7 @@ export const addExpediaLinks = async (req, res) => {
 // Update Expedia links for a resort
 export const updateExpediaLinks = async (req, res) => {
   try {
-    const { resortId } = req.params;
+    const resortId = resolveResortId(req.params.resortId);
     const { links } = req.body;
 
     if (!Array.isArray(links)) {
@@ -83,7 +85,13 @@ export const updateExpediaLinks = async (req, res) => {
 // Delete Expedia links for a resort
 export const deleteExpediaLinks = async (req, res) => {
   try {
-    const { resortId } = req.params;
+    const requested = String(req.params.resortId);
+    const resortId = resolveResortId(requested);
+    if (resortId !== requested) {
+      return res.status(409).send({
+        message: `Resort ${requested} is an alias of ${resortId}. Its links were not deleted.`,
+      });
+    }
 
     const deletedExpediaLink = await ExpediaLink.findOneAndDelete({ resortId });
 

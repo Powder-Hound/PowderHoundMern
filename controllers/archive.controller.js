@@ -4,9 +4,10 @@ import { listForecastSnapshots } from "../services/forecastSnapshotArchive.js";
 import { sanitizeForecastError } from "../utils/forecastIngestSummary.js";
 import { isIsoDate } from "../utils/forecastSnapshotDocs.js";
 import { OBS_SOURCE } from "../utils/obsActuals.js";
+import { resolveResortId } from "../utils/resortDedupe.js";
 
 export function parseArchiveForecastQuery(query) {
-  const resortId = query?.resortId;
+  const resortId = resolveResortId(query?.resortId);
   const from = query?.from;
   const to = query?.to;
 
@@ -67,7 +68,7 @@ const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const OBJECT_ID = /^[a-fA-F0-9]{24}$/;
 
 export function buildObsArchiveFilter(query = {}) {
-  const resortId = String(query.resortId || "").trim();
+  const resortId = resolveResortId(String(query.resortId || "").trim());
   if (!resortId) return { error: "resortId is required" };
   if (!OBJECT_ID.test(resortId)) return { error: "resortId must be a resort id" };
 

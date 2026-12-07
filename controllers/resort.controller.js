@@ -1,4 +1,9 @@
 import { Resort } from "../models/resorts.model.js";
+import {
+  harvestHiddenResortIds,
+  resolveResortId,
+  resolveResortIdList,
+} from "../utils/resortDedupe.js";
 
 export const createResort = async (req, res) => {
   if (req.permissions === "admin") {
@@ -20,7 +25,9 @@ export const createResort = async (req, res) => {
 
 export const getResort = async (req, res) => {
   try {
-    const resort = await Resort.findById(req.params.id).populate("expediaLink");
+    const resort = await Resort.findById(resolveResortId(req.params.id)).populate(
+      "expediaLink"
+    );
     if (resort) {
       res.status(200).send({ success: true, data: resort });
     } else {
@@ -92,9 +99,9 @@ export const findListOfResorts = async (req, res) => {
   }
 
   try {
-    const resorts = await Resort.find({ _id: { $in: ids } }).populate(
-      "expediaLink"
-    );
+    const resorts = await Resort.find({
+      _id: { $in: resolveResortIdList(ids) },
+    }).populate("expediaLink");
     res.status(200).send({ success: true, data: resorts });
   } catch (error) {
     res.status(500).send({ success: false, message: error.message || error });
@@ -113,10 +120,13 @@ const HARVEST_RESORT_FIELDS = {
 
 export const getHarvestResorts = async (req, res) => {
   try {
+    const hidden = harvestHiddenResortIds();
     const resorts = await Resort.find({}, HARVEST_RESORT_FIELDS).lean();
+    // Off unless RESORT_DEDUPE_HIDE=true, which is set only after --write.
+    const data = resorts.filter((resort) => !hidden.has(String(resort._id)));
     return res.status(200).send({
       success: true,
-      data: resorts,
+      data,
     });
   } catch (error) {
     res.status(500).send({
@@ -129,11 +139,12 @@ export const getHarvestResorts = async (req, res) => {
 
 export const getAllResorts = async (req, res) => {
   try {
+    const hidden = harvestHiddenResortIds();
     const resorts = await Resort.find({}).populate("expediaLink");
     return res.status(200).send({
       success: true,
       resorts: {
-        data: resorts,
+        data: resorts.filter((resort) => !hidden.has(String(resort._id))),
       },
     });
   } catch (error) {
@@ -149,7 +160,7 @@ export const updateResort = async (req, res) => {
   if (req.permissions === "admin") {
     try {
       const updatedResort = await Resort.findByIdAndUpdate(
-        req.params.id,
+        resolveResortId(req.params.id),
         req.body,
         { new: true }
       ).populate("expediaLink");
@@ -173,7 +184,15 @@ export const updateResort = async (req, res) => {
 export const deleteResort = async (req, res) => {
   if (req.permissions === "admin") {
     try {
-      const deletedResort = await Resort.findByIdAndDelete(req.params.id);
+      const requested = String(req.params.id);
+      const resolved = resolveResortId(requested);
+      if (resolved !== requested) {
+        return res.status(409).send({
+          success: false,
+          message: `Resort ${requested} is an alias of ${resolved} and was not deleted.`,
+        });
+      }
+      const deletedResort = await Resort.findByIdAndDelete(requested);
       if (deletedResort) {
         res.status(200).send({ success: true, data: deletedResort });
       } else {
