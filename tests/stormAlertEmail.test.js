@@ -81,6 +81,16 @@ describe("storm email subject", () => {
     assert.equal(email.subject, "Alta and 2 more hit the stick");
   });
 
+  it("spells out one more when exactly one other hill hit", () => {
+    const sample = altaAndTwoMore();
+    const email = composeStormEmail({
+      triggered: sample.triggered.slice(0, 2),
+      monitoring: [],
+    });
+    assert.equal(email.subject, "Alta and one more hit the stick");
+    assert.equal(email.subject.includes("1 more"), false);
+  });
+
   it("does not count still-watching hills in the subject", () => {
     const sample = altaAndTwoMore();
     const email = composeStormEmail({
@@ -128,16 +138,41 @@ describe("storm email body", () => {
     assert.match(html, /\[DRAFT: mailing address, Colin to supply\]/);
   });
 
-  it("uses signal red once, only on the lead hill's inch figure", () => {
+  it("uses signal red only on the lead hill's inch figure", () => {
     const email = composeStormEmail(altaAndTwoMore());
     const html = renderStormEmailHtml(email);
-    assert.equal((html.match(/#C4452D/g) || []).length, 1);
-    assert.match(html, /<span style="color:#C4452D">14&quot;<\/span>/);
+    const preview = formatStormEmailLine(email.triggered[0], { includeReason: false });
+    const outsideStyle = html.replace(/<style[\s\S]*?<\/style>/, "");
+    assert.equal(preview, 'Alta: 14" peak, 22" over the storm, starts Dec 16-17 (9 days out).');
+    assert.equal((outsideStyle.match(/#C4452D/g) || []).length, 1);
+    assert.match(html, /<span class="pow-peak" style="color:#C4452D">14&quot;<\/span>/);
     assert.match(html, /22&quot;/);
-    assert.doesNotMatch(html, /<span style="color:#C4452D">(?:22|13|12|19|9|8|11)&quot;/);
+    assert.doesNotMatch(html, /<span[^>]*>22&quot;/);
+    assert.match(html, /display:none;max-height:0;overflow:hidden;mso-hide:all/);
+    assert.match(html, /&zwnj;&nbsp;/);
+    assert.equal(email.text.includes("mso-hide"), false);
+    assert.equal(email.text.includes("\u200c"), false);
+    assert.match(email.text, /Alta: 14" peak, 22" over the storm, starts Dec 16-17 \(9 days out\)\. New storm\./);
+    assert.match(html, /<body[^>]*bgcolor="#F2EDE4"/);
+    assert.match(html, /<!--\[if mso\]>/);
+    assert.match(html, /width="560"/);
+    assert.match(html, /width="100%"[^>]*max-width:560px/);
+    assert.match(html, /name="color-scheme" content="light"/);
+    assert.match(html, /name="supported-color-schemes" content="light"/);
+    assert.match(html, /:root \{ color-scheme: light; \}/);
+    assert.match(html, /@media \(prefers-color-scheme: dark\)/);
+    assert.match(html, /\[data-ogsc\]/);
+    assert.match(html, /\[data-ogsb\]/);
+    assert.match(html, /font-size:16px/);
+    assert.match(html, /display:inline-block;min-height:44px;line-height:44px/);
+    assert.match(html, /text-decoration:underline/);
+    assert.doesNotMatch(html, /font-size:14px/);
+    assert.doesNotMatch(html, /mailto:/);
+    for (const tag of html.match(/<(?:table|td|body)\b[^>]*>/gi) || []) {
+      assert.match(tag, /bgcolor="#F2EDE4"/, tag);
+    }
     assert.match(html, /#F2EDE4/);
     assert.match(html, /#161410/);
-    assert.match(html, /max-width:560px/);
     assert.match(html, /<table\b/);
     assert.match(html, /Georgia,'Times New Roman',Times,serif/);
     assert.doesNotMatch(html, /<img\b/i);
@@ -145,6 +180,7 @@ describe("storm email body", () => {
     assert.doesNotMatch(html, /@font-face/i);
     assert.doesNotMatch(html, /fonts\.googleapis|fonts\.gstatic/i);
     assert.doesNotMatch(html, /width=["']1["']/i);
+    assert.equal(html.includes("Nothing has changed"), false);
   });
 });
 
@@ -168,12 +204,16 @@ describe("storm email send", () => {
     assert.equal(sent[0].text, email.text);
     assert.equal(sent[0].text.includes("<span"), false);
     assert.equal(typeof sent[0].html, "string");
-    assert.equal((sent[0].html.match(/#C4452D/g) || []).length, 1);
+    const outsideStyle = sent[0].html.replace(/<style[\s\S]*?<\/style>/, "");
+    assert.equal((outsideStyle.match(/#C4452D/g) || []).length, 1);
+    assert.equal(sent[0].text, email.text);
+    assert.equal(sent[0].text.includes("mso-hide"), false);
     assert.equal(sent[0].headers["List-Unsubscribe-Post"], "List-Unsubscribe=One-Click");
     assert.match(
       sent[0].headers["List-Unsubscribe"],
-      /^<https:\/\/powalert\.com\/api\/email\/unsubscribe\/[^>]+>, <mailto:unsubscribe@powalert\.com\?subject=unsubscribe>$/
+      /^<https:\/\/powalert\.com\/api\/email\/unsubscribe\/[^>]+>$/
     );
+    assert.equal(sent[0].headers["List-Unsubscribe"].includes("mailto:"), false);
     assert.equal(sent[0].trackingSettings.openTracking.enable, false);
     assert.equal(sent[0].trackingSettings.clickTracking.enable, false);
     assert.equal(sent[0].trackingSettings.clickTracking.enableText, false);
@@ -278,7 +318,11 @@ describe("one-click storm unsubscribe", () => {
     const app = express();
     app.use(
       "/api/email/unsubscribe",
-      createStormUnsubscribeRouter({ secret: SECRET, updateOne })
+      createStormUnsubscribeRouter({
+        secret: SECRET,
+        updateOne,
+        findUser: async (id) => (String(id) === user._id ? user : null),
+      })
     );
     const server = await listen(app);
     try {
@@ -300,10 +344,10 @@ describe("one-click storm unsubscribe", () => {
       const gotBody = await got.text();
       assert.equal(got.status, 200);
       assert.match(got.headers.get("content-type"), /text\/html/);
-      assert.match(gotBody, /Nothing has changed/);
+      assert.equal(gotBody.includes("Nothing has changed"), false);
+      assert.equal(gotBody.includes("Done. No more storm emails"), false);
       assert.match(gotBody, /<form method="post"/);
       assert.doesNotMatch(gotBody, /<script/i);
-      assert.equal(gotBody.includes("Storm emails are off"), false);
       assert.deepEqual(user, before);
       assert.equal(updates.length, 0);
 
@@ -324,7 +368,8 @@ describe("one-click storm unsubscribe", () => {
       });
       const postedBody = await posted.text();
       assert.equal(posted.status, 200);
-      assert.match(postedBody, /Storm emails are off/);
+      assert.match(postedBody, /Done\. No more storm emails\. Texts stay on\./);
+      assert.equal(postedBody.includes("Nothing has changed"), false);
       assert.equal(user.notificationsActive.email, false);
       assert.equal(user.notificationsActive.phone, true);
       assert.equal(user.notificationsActive.pushNotification, true);
@@ -348,8 +393,10 @@ describe("one-click storm unsubscribe", () => {
       assert.equal(updates.length, 2);
 
       const afterGet = await fetch(url);
+      const afterBody = await afterGet.text();
       assert.equal(afterGet.status, 200);
-      assert.equal((await afterGet.text()).includes("Nothing has changed"), true);
+      assert.match(afterBody, /Done\. No more storm emails\. Texts stay on\./);
+      assert.equal(afterBody.includes("Nothing has changed"), false);
       assert.equal(user.notificationsActive.phone, true);
       assert.equal(updates.length, 2);
     } finally {

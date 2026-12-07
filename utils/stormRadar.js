@@ -358,7 +358,7 @@ function pushLine(storm) {
   return `${smsLine(storm)} (${lead}d)`;
 }
 
-export function formatStormEmailLine(storm) {
+export function formatStormEmailLine(storm, options = {}) {
   const peak = roundInches(storm.peakInches);
   const total = roundInches(storm.totalInches);
   const lead = Number(storm.leadDays);
@@ -373,7 +373,7 @@ export function formatStormEmailLine(storm) {
   const when = leadText
     ? `, starts ${formatStormDate(storm.start, storm.end)} (${leadText})`
     : `, starts ${formatStormDate(storm.start, storm.end)}`;
-  const reason = reasonSentence(storm.reason);
+  const reason = options.includeReason === false ? "" : reasonSentence(storm.reason);
   return `${storm.resortName}: ${peak}" peak${totalBit}${when}.${reason ? ` ${reason}` : ""}`;
 }
 
@@ -384,7 +384,9 @@ export const STORM_EMAIL_ADDRESS_PLACEHOLDER = "[DRAFT: mailing address, Colin t
 
 /**
  * Named hill is the first triggered resort after the usual peak sort.
- * One hill: "Alta hit the stick". Several: "Alta and 2 more hit the stick".
+ * One hill: "Alta hit the stick".
+ * One other: "Alta and one more hit the stick".
+ * Two or more others: "Alta and 2 more hit the stick".
  */
 export function stormEmailSubject(triggered = []) {
   if (!triggered.length) return "";
@@ -393,7 +395,9 @@ export function stormEmailSubject(triggered = []) {
     .trim();
   if (!lead) return "";
   if (triggered.length === 1) return `${lead} hit the stick`;
-  return `${lead} and ${triggered.length - 1} more hit the stick`;
+  const extra = triggered.length - 1;
+  if (extra === 1) return `${lead} and one more hit the stick`;
+  return `${lead} and ${extra} more hit the stick`;
 }
 
 function stormEmailText(triggered, monitoring) {

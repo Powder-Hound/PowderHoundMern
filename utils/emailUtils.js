@@ -12,8 +12,7 @@ import {
 
 export const STORM_EMAIL_UNSUBSCRIBE_SECRET_ENV = "STORM_EMAIL_UNSUBSCRIBE_SECRET";
 export const STORM_EMAIL_PUBLIC_BASE_ENV = "STORM_EMAIL_PUBLIC_BASE_URL";
-export const STORM_EMAIL_UNSUBSCRIBE_MAILTO =
-  "mailto:unsubscribe@powalert.com?subject=unsubscribe";
+export const STORM_EMAIL_DONE_LINE = "Done. No more storm emails. Texts stay on.";
 
 const PAPER = "#F2EDE4";
 const INK = "#161410";
@@ -67,6 +66,8 @@ function escapeHtml(value) {
     .replaceAll("'", "&#39;");
 }
 
+const LINK_STYLE = `color:${INK};text-decoration:underline;display:inline-block;min-height:44px;line-height:44px;`;
+
 function emailLineHtml(storm, signal) {
   const plain = formatStormEmailLine(storm);
   if (!signal) return escapeHtml(plain);
@@ -77,7 +78,7 @@ function emailLineHtml(storm, signal) {
   const figureAt = at + 2;
   return (
     escapeHtml(plain.slice(0, figureAt)) +
-    `<span style="color:${SIGNAL}">${escapeHtml(plain.slice(figureAt, figureAt + peak.length))}</span>` +
+    `<span class="pow-peak" style="color:${SIGNAL}">${escapeHtml(plain.slice(figureAt, figureAt + peak.length))}</span>` +
     escapeHtml(plain.slice(figureAt + peak.length))
   );
 }
@@ -87,14 +88,14 @@ function linkedLine(line, url) {
   if (at < 0) return escapeHtml(line);
   return (
     escapeHtml(line.slice(0, at)) +
-    `<a href="${url}" style="color:${INK};text-decoration:underline;">${escapeHtml(url)}</a>` +
+    `<a class="pow-link" href="${url}" style="${LINK_STYLE}">${escapeHtml(url)}</a>` +
     escapeHtml(line.slice(at + url.length))
   );
 }
 
 function paragraph(inner, { footer = false } = {}) {
   const padding = footer ? "16px 0 0 0" : "0 0 14px 0";
-  const size = footer ? "14px" : "18px";
+  const size = footer ? "16px" : "18px";
   return `<p style="margin:0;padding:${padding};font-family:${FONT};font-size:${size};line-height:1.5;color:${INK};">${inner}</p>`;
 }
 
@@ -127,20 +128,49 @@ export function renderStormEmailHtml(email) {
   );
   chunks.push(paragraph(escapeHtml(STORM_EMAIL_ADDRESS_PLACEHOLDER), { footer: true }));
 
+  const preview = triggered.length
+    ? formatStormEmailLine(triggered[0], { includeReason: false })
+    : "";
+  const preheader = preview
+    ? `<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">${escapeHtml(preview)}</div>
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">${"&zwnj;&nbsp;".repeat(120)}</div>`
+    : "";
+
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
 <title>${escapeHtml(subject)}</title>
+<style>
+:root { color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  body, table, td, p { background-color: ${PAPER} !important; color: ${INK} !important; }
+  a, .pow-link { color: ${INK} !important; }
+  .pow-peak { color: ${SIGNAL} !important; }
+}
+[data-ogsc], [data-ogsc] body, [data-ogsc] table, [data-ogsc] td, [data-ogsc] p,
+[data-ogsb], [data-ogsb] body, [data-ogsb] table, [data-ogsb] td, [data-ogsb] p {
+  background-color: ${PAPER} !important;
+  color: ${INK} !important;
+}
+[data-ogsc] a, [data-ogsc] .pow-link, [data-ogsb] a, [data-ogsb] .pow-link { color: ${INK} !important; }
+[data-ogsc] .pow-peak, [data-ogsb] .pow-peak { color: ${SIGNAL} !important; }
+</style>
 </head>
-<body style="margin:0;padding:0;background-color:${PAPER};">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:${PAPER};margin:0;padding:0;">
+<body bgcolor="${PAPER}" style="margin:0;padding:0;background-color:${PAPER};">
+${preheader}
+<!--[if mso]>
+<table role="presentation" align="center" width="560" cellpadding="0" cellspacing="0" border="0" bgcolor="${PAPER}"><tr><td width="560" bgcolor="${PAPER}">
+<![endif]-->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${PAPER}" style="background-color:${PAPER};margin:0;padding:0;">
 <tr>
-<td align="center" style="padding:24px 20px;background-color:${PAPER};">
-<table role="presentation" width="560" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:560px;">
+<td align="center" bgcolor="${PAPER}" style="padding:24px 20px;background-color:${PAPER};">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${PAPER}" style="width:100%;max-width:560px;background-color:${PAPER};">
 <tr>
-<td align="left" style="padding:8px 4px 12px 4px;font-family:${FONT};font-size:18px;line-height:1.5;color:${INK};">
+<td align="left" bgcolor="${PAPER}" style="padding:8px 4px 12px 4px;font-family:${FONT};font-size:18px;line-height:1.5;color:${INK};background-color:${PAPER};">
 ${chunks.join("\n")}
 </td>
 </tr>
@@ -148,6 +178,9 @@ ${chunks.join("\n")}
 </td>
 </tr>
 </table>
+<!--[if mso]>
+</td></tr></table>
+<![endif]-->
 </body>
 </html>`;
 }
@@ -201,7 +234,7 @@ export function stormListUnsubscribeHeaders({ userId, secret, env = process.env 
   const token = signStormUnsubscribeToken(userId, secret);
   const url = stormUnsubscribeUrl(token, env);
   return {
-    "List-Unsubscribe": `<${url}>, <${STORM_EMAIL_UNSUBSCRIBE_MAILTO}>`,
+    "List-Unsubscribe": `<${url}>`,
     "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
   };
 }
@@ -214,7 +247,7 @@ export function renderUnsubscribeConfirmPage(actionPath) {
 <title>Storm emails</title>
 </head>
 <body>
-<p>Nothing has changed.</p>
+<p>Stop storm emails? Texts stay on.</p>
 <form method="post" action="${escapeHtml(actionPath)}">
 <button type="submit">Stop storm emails</button>
 </form>
@@ -230,7 +263,7 @@ export function renderUnsubscribeDonePage() {
 <title>Storm emails</title>
 </head>
 <body>
-<p>Storm emails are off.</p>
+<p>${STORM_EMAIL_DONE_LINE}</p>
 </body>
 </html>`;
 }

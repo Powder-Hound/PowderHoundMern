@@ -60,6 +60,15 @@ export function altaAndTwoMore() {
   };
 }
 
+/** Alta plus exactly one other hill that hit the stick. */
+export function altaAndOneMore() {
+  const sample = altaAndTwoMore();
+  return {
+    triggered: sample.triggered.slice(0, 2),
+    monitoring: [sample.monitoring[0]],
+  };
+}
+
 export function altaOnly() {
   const sample = altaAndTwoMore();
   return {

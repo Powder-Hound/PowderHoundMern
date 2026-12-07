@@ -21,6 +21,17 @@ export async function disableStormEmail(userId, { updateOne } = {}) {
   return { matchedCount: Number(result?.matchedCount ?? 0) };
 }
 
+async function stormEmailAlreadyOff(userId, findUser) {
+  const read =
+    findUser ||
+    (async (id) => {
+      if (!/^[a-f0-9]{24}$/i.test(String(id))) return null;
+      return User.findById(id).select("notificationsActive").lean();
+    });
+  const user = await read(userId);
+  return user?.notificationsActive?.email === false;
+}
+
 function secretFrom(deps) {
   if (deps && Object.hasOwn(deps, "secret")) return String(deps.secret || "").trim();
   return String(process.env[STORM_EMAIL_UNSUBSCRIBE_SECRET_ENV] || "").trim();
@@ -41,8 +52,12 @@ export function createStormUnsubscribeHandlers(deps = {}) {
       const token = String(req.params?.token || "");
       const verified = verifyStormUnsubscribeToken(token, secret);
       if (!verified) return reject(res, 400);
-      const action = `/api/email/unsubscribe/${encodeURIComponent(token)}`;
+      const alreadyOff = await stormEmailAlreadyOff(verified.userId, deps.findUser);
       res.set("Cache-Control", "no-store");
+      if (alreadyOff) {
+        return res.status(200).type("html").send(renderUnsubscribeDonePage());
+      }
+      const action = `/api/email/unsubscribe/${encodeURIComponent(token)}`;
       return res.status(200).type("html").send(renderUnsubscribeConfirmPage(action));
     } catch (error) {
       console.error("storm unsubscribe GET failed:", error.message);
