@@ -18,6 +18,7 @@
 const MS_DAY = 24 * 60 * 60 * 1000;
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const DASHBOARD_URL = "https://powalert.com/dashboard";
+const SETTINGS_URL = "https://powalert.com/settings";
 
 export const DEFAULT_STICK_INCHES = 12;
 export const NEW_STORM_MIN_LEAD = 1;
@@ -376,6 +377,52 @@ export function formatStormEmailLine(storm) {
   return `${storm.resortName}: ${peak}" peak${totalBit}${when}.${reason ? ` ${reason}` : ""}`;
 }
 
+export const STILL_WATCHING_LABEL = "Still watching:";
+export const STORM_EMAIL_FORECAST_LINE = `See the forecast: ${DASHBOARD_URL}`;
+export const STORM_EMAIL_STOP_LINE = `Stop storm emails: ${SETTINGS_URL}`;
+export const STORM_EMAIL_ADDRESS_PLACEHOLDER = "[DRAFT: mailing address, Colin to supply]";
+
+/**
+ * Named hill is the first triggered resort after the usual peak sort.
+ * One hill: "Alta hit the stick". Several: "Alta and 2 more hit the stick".
+ */
+export function stormEmailSubject(triggered = []) {
+  if (!triggered.length) return "";
+  const lead = String(triggered[0].resortName ?? "")
+    .replace(/[\r\n]+/g, " ")
+    .trim();
+  if (!lead) return "";
+  if (triggered.length === 1) return `${lead} hit the stick`;
+  return `${lead} and ${triggered.length - 1} more hit the stick`;
+}
+
+function stormEmailText(triggered, monitoring) {
+  const blocks = [];
+  if (triggered.length) {
+    blocks.push(triggered.map((storm) => formatStormEmailLine(storm)).join("\n"));
+  }
+  if (monitoring.length) {
+    blocks.push(
+      [STILL_WATCHING_LABEL, ...monitoring.map((storm) => formatStormEmailLine(storm))].join("\n")
+    );
+  }
+  if (!blocks.length) return "";
+  blocks.push(STORM_EMAIL_FORECAST_LINE, STORM_EMAIL_STOP_LINE, STORM_EMAIL_ADDRESS_PLACEHOLDER);
+  return blocks.join("\n\n");
+}
+
+/** Ranked email copy. Does not build SMS or push. */
+export function composeStormEmail({ triggered = [], monitoring = [] } = {}) {
+  const rankedTriggered = sortByPeak([...triggered]);
+  const rankedMonitoring = sortByPeak([...monitoring]);
+  return {
+    subject: stormEmailSubject(rankedTriggered),
+    text: stormEmailText(rankedTriggered, rankedMonitoring),
+    triggered: rankedTriggered,
+    monitoring: rankedMonitoring,
+  };
+}
+
 function renderCapped(triggered, monitoring, cap, lineFn, includeOpen) {
   const tagged = [
     ...triggered.map((storm) => ({ storm, section: "new" })),
@@ -400,28 +447,15 @@ function renderCapped(triggered, monitoring, cap, lineFn, includeOpen) {
 export function buildStormMessages({ triggered = [], monitoring = [] } = {}) {
   const rankedTriggered = sortByPeak([...triggered]);
   const rankedMonitoring = sortByPeak([...monitoring]);
-  const emailBlocks = [];
-  if (rankedTriggered.length || rankedMonitoring.length) {
-    if (rankedTriggered.length) {
-      emailBlocks.push("New PowAlerts!", "", ...rankedTriggered.map(formatStormEmailLine));
-    }
-    if (rankedMonitoring.length) {
-      emailBlocks.push(
-        "",
-        "Other PowAlerts You're Monitoring",
-        "",
-        ...rankedMonitoring.map(formatStormEmailLine)
-      );
-    }
-    emailBlocks.push("", `Open -> ${DASHBOARD_URL}`);
-  }
 
   return {
     sms: renderCapped(rankedTriggered, rankedMonitoring, SMS_RESORT_CAP, smsLine, true),
-    email: emailBlocks.join("\n"),
+    email: stormEmailText(rankedTriggered, rankedMonitoring),
+    emailSubject: stormEmailSubject(rankedTriggered),
     pushTitle: rankedTriggered.length ? "New PowAlerts!" : "",
     pushBody: renderCapped(rankedTriggered, rankedMonitoring, PUSH_RESORT_CAP, pushLine, true),
   };
 }
 
 export const POWDER_DASHBOARD_URL = DASHBOARD_URL;
+export const POWDER_SETTINGS_URL = SETTINGS_URL;

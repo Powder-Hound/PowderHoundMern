@@ -18,6 +18,7 @@ import adminRouter from "./api/admin.routes.js";
 import healthRouter from "./api/health.routes.js";
 import archiveRouter from "./api/archive.routes.js";
 import dealsRouter from "./api/deals.routes.js";
+import stormUnsubscribeRouter from "./api/stormUnsubscribe.routes.js";
 import { serveAdminHtml } from "./controllers/admin.controller.js";
 import startVisualCrossingCron from "./cron/visualCrossingCron.js";
 import startObsArchiveCron from "./cron/obsArchiveCron.js";
@@ -66,6 +67,7 @@ app.use("/api/admin", adminRouter);
 app.use("/api/health", healthRouter);
 app.use("/api/archive", archiveRouter);
 app.use("/api/deals", dealsRouter);
+app.use("/api/email/unsubscribe", stormUnsubscribeRouter);
 app.get("/admin", serveAdminHtml);
 app.use("/admin", express.static(publicDir));
 
