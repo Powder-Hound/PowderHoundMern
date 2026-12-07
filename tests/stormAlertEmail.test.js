@@ -183,13 +183,16 @@ describe("storm email body", () => {
     assert.match(html, /font-size:18px;font-weight:400/);
     assert.match(html, /font-size:15px;font-weight:500;letter-spacing:0\.005em/);
     assert.match(html, /border-bottom:1px solid #5C574E/);
-    assert.ok(html.indexOf("mso-hide:all") < html.indexOf(">PowAlert<"));
+    assert.ok(html.indexOf("mso-hide:all") < html.indexOf('alt="PowAlert"'));
+    assert.match(html, /width="120" height="45"/);
+    assert.match(html, /https:\/\/powalert\.com\/email\/wordmark-120@2x\.png/);
     assert.match(
       html,
       /'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif/
     );
     assert.equal(html.includes("Georgia"), false);
-    assert.doesNotMatch(html, /<img\b/i);
+    assert.match(html, /<img[^>]*alt="PowAlert"/);
+    assert.doesNotMatch(html, /background-image|background:\s*url/i);
     assert.doesNotMatch(html, /<link\b/i);
     assert.doesNotMatch(html, /@font-face/i);
     assert.doesNotMatch(html, /fonts\.googleapis|fonts\.gstatic/i);
@@ -215,12 +218,14 @@ describe("storm email send", () => {
     assert.equal(sent.length, 1);
     assert.equal(sent[0].to, "pat@powalert.com");
     assert.equal(sent[0].subject, "Alta and 2 more hit the stick");
-    assert.equal(sent[0].text, email.text);
+    assert.equal(sent[0].text, `PowAlert\n\n${email.text}`);
     assert.equal(sent[0].text.includes("<span"), false);
+    assert.match(sent[0].text, /14" peak/);
     assert.equal(typeof sent[0].html, "string");
     const outsideStyle = sent[0].html.replace(/<style[\s\S]*?<\/style>/, "");
-    assert.equal((outsideStyle.match(/#C4452D/g) || []).length, 1);
-    assert.equal(sent[0].text, email.text);
+    assert.equal((outsideStyle.match(/#C4452D/g) || []).length, 0);
+    assert.match(sent[0].html, /alt="Alta, 14 inches"/);
+    assert.match(sent[0].html, /width="560" height="248"/);
     assert.equal(sent[0].text.includes("mso-hide"), false);
     assert.equal(sent[0].headers["List-Unsubscribe-Post"], "List-Unsubscribe=One-Click");
     assert.match(
@@ -246,7 +251,7 @@ describe("storm email send", () => {
     assert.equal(sent[0].subject, "Alta hit the stick");
     assert.equal(sent[0].text.includes("STILL WATCHING"), false);
     assert.equal(sent[0].html.includes("STILL WATCHING"), false);
-    assert.match(sent[0].html, />PowAlert</);
+    assert.match(sent[0].html, /alt="PowAlert"/);
   });
 
   it("skips a blank or invalid address and logs it masked", async () => {

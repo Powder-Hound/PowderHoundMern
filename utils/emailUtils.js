@@ -12,6 +12,7 @@ import {
 
 export const STORM_EMAIL_UNSUBSCRIBE_SECRET_ENV = "STORM_EMAIL_UNSUBSCRIBE_SECRET";
 export const STORM_EMAIL_PUBLIC_BASE_ENV = "STORM_EMAIL_PUBLIC_BASE_URL";
+export const STORM_EMAIL_API_BASE_ENV = "STORM_EMAIL_API_BASE_URL";
 export const STORM_EMAIL_DONE_LINE = "Done. No more storm emails. Texts stay on.";
 
 const PAPER = "#F2EDE4";
@@ -115,6 +116,33 @@ function watchingLabel() {
   return `<p class="pow-label" style="margin:0;padding:24px 0 14px 0;font-family:${FONT};font-size:12px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:${LABEL};">${escapeHtml(STILL_WATCHING_LABEL)}</p>`;
 }
 
+function cardBlock(src, storm) {
+  const inches = roundInches(storm.peakInches);
+  const alt = `${storm.resortName}, ${inches} inches`;
+  return `<p style="margin:0;padding:0 0 16px 0;"><img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" width="560" height="248" style="display:block;border:0;outline:none;text-decoration:none;width:100%;max-width:560px;height:auto;background-color:${PAPER};" /></p>`;
+}
+
+function bedBlock(storm, { flushBottom = false } = {}) {
+  const padding = flushBottom ? "0" : "0 0 18px 0";
+  const href = escapeHtml(storm.bedUrl);
+  const label = `Bed near ${storm.resortName}`;
+  return `<p style="margin:0;padding:${padding};"><table role="presentation" cellpadding="0" cellspacing="0" border="0" bgcolor="${PAPER}" style="margin:0;padding:0;background-color:${PAPER};"><tr><td bgcolor="${INK}" align="center" valign="middle" style="background-color:${INK};padding:0;"><a href="${href}" class="pow-btn" style="display:inline-block;min-height:44px;line-height:44px;padding:0 22px;font-family:${FONT};font-size:16px;font-weight:500;color:${PAPER};text-decoration:none;background-color:${INK};">${escapeHtml(label)}</a></td></tr></table></p>`;
+}
+
+export function stormEmailPlainText({ text, triggered = [] } = {}) {
+  let body = String(text ?? "");
+  for (const storm of triggered) {
+    if (!storm?.bedUrl) continue;
+    const line = formatStormEmailLine(storm);
+    const bed = `Bed near ${storm.resortName}: ${storm.bedUrl}`;
+    if (body.includes(line) && !body.includes(bed)) {
+      body = body.replace(line, `${line}\n${bed}`);
+    }
+  }
+  if (!body.startsWith("PowAlert\n")) body = `PowAlert\n\n${body}`;
+  return body;
+}
+
 /**
  * Table layout for the storm email. Signal red is applied once, on the
  * lead hill's peak inch figure. No images, web fonts, or tracking pixels.
@@ -128,8 +156,17 @@ export function renderStormEmailHtml(email) {
   const chunks = [];
 
   triggered.forEach((storm, index) => {
-    const lastBeforeLabel = monitoring.length > 0 && index === triggered.length - 1;
-    chunks.push(factParagraph(emailLineHtml(storm, index === 0), { flushBottom: lastBeforeLabel }));
+    const last = index === triggered.length - 1;
+    const hasBed = Boolean(storm.bedUrl);
+    if (index === 0 && email?.cardUrl) chunks.push(cardBlock(email.cardUrl, storm));
+    chunks.push(
+      factParagraph(emailLineHtml(storm, index === 0 && !email?.cardUrl), {
+        flushBottom: last && !hasBed && monitoring.length > 0,
+      })
+    );
+    if (hasBed) {
+      chunks.push(bedBlock(storm, { flushBottom: last && monitoring.length > 0 }));
+    }
   });
 
   if (monitoring.length) {
@@ -146,6 +183,7 @@ export function renderStormEmailHtml(email) {
   const preview = triggered.length
     ? formatStormEmailLine(triggered[0], { includeReason: false })
     : "";
+  const wordmarkSrc = email?.wordmarkUrl || stormWordmarkUrl();
   const preheader = preview
     ? `<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">${escapeHtml(preview)}</div>
 <div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">${"&zwnj;&nbsp;".repeat(120)}</div>`
@@ -164,6 +202,7 @@ export function renderStormEmailHtml(email) {
 @media (prefers-color-scheme: dark) {
   body, table, td, p { background-color: ${PAPER} !important; color: ${INK} !important; }
   a, .pow-link, .pow-hill, .pow-wordmark { color: ${INK} !important; }
+  .pow-btn { color: ${PAPER} !important; background-color: ${INK} !important; }
   .pow-wordmark { border-bottom-color: ${LABEL} !important; }
   .pow-label { color: ${LABEL} !important; }
   .pow-peak { color: ${SIGNAL} !important; }
@@ -175,6 +214,7 @@ export function renderStormEmailHtml(email) {
 }
 [data-ogsc] a, [data-ogsc] .pow-link, [data-ogsc] .pow-hill, [data-ogsc] .pow-wordmark,
 [data-ogsb] a, [data-ogsb] .pow-link, [data-ogsb] .pow-hill, [data-ogsb] .pow-wordmark { color: ${INK} !important; }
+[data-ogsc] .pow-btn, [data-ogsb] .pow-btn { color: ${PAPER} !important; background-color: ${INK} !important; }
 [data-ogsc] .pow-wordmark, [data-ogsb] .pow-wordmark { border-bottom-color: ${LABEL} !important; }
 [data-ogsc] .pow-label, [data-ogsb] .pow-label { color: ${LABEL} !important; }
 [data-ogsc] .pow-peak, [data-ogsb] .pow-peak { color: ${SIGNAL} !important; }
@@ -190,7 +230,14 @@ ${preheader}
 <td align="center" bgcolor="${PAPER}" style="padding:24px 20px;background-color:${PAPER};">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${PAPER}" style="width:100%;max-width:560px;background-color:${PAPER};">
 <tr>
-<td class="pow-wordmark" align="left" bgcolor="${PAPER}" style="padding:0 4px 8px 4px;font-family:${FONT};font-size:15px;font-weight:500;letter-spacing:0.005em;color:${INK};background-color:${PAPER};border-bottom:1px solid ${LABEL};">PowAlert</td>
+<td class="pow-wordmark" align="left" valign="bottom" bgcolor="${PAPER}" style="padding:0 4px 8px 4px;font-family:${FONT};font-size:15px;font-weight:500;letter-spacing:0.005em;color:${INK};background-color:${PAPER};border-bottom:1px solid ${LABEL};">
+<!--[if !mso]><!-->
+<img src="${escapeHtml(wordmarkSrc)}" alt="PowAlert" width="120" height="45" style="display:block;border:0;outline:none;text-decoration:none;width:120px;height:45px;background-color:${PAPER};" />
+<!--<![endif]-->
+<!--[if mso]>
+PowAlert
+<![endif]-->
+</td>
 </tr>
 <tr>
 <td height="16" bgcolor="${PAPER}" style="height:16px;padding:0;line-height:16px;font-size:16px;background-color:${PAPER};">&nbsp;</td>
@@ -214,6 +261,36 @@ ${chunks.join("\n")}
 export function stormEmailPublicBase(env = process.env) {
   const configured = String(env?.[STORM_EMAIL_PUBLIC_BASE_ENV] || "").trim();
   return (configured || "https://powalert.com").replace(/\/$/, "");
+}
+
+/**
+ * Origin for /api/email/card.png and /api/email/unsubscribe.
+ * STORM_EMAIL_API_BASE_URL wins. Otherwise the public base
+ * (STORM_EMAIL_PUBLIC_BASE_URL, or https://powalert.com).
+ * /api/email/* on powalert.com answers only after the Client Netlify
+ * rewrite of /api/email/* to the Render API. Until that rewrite ships,
+ * set STORM_EMAIL_API_BASE_URL to the Render origin. Colin sets Render env.
+ * The wordmark stays on the public site at /email/wordmark-120@2x.png.
+ */
+export function stormEmailApiBase(env = process.env) {
+  const configured = String(env?.[STORM_EMAIL_API_BASE_ENV] || "").trim();
+  if (configured) return configured.replace(/\/$/, "");
+  return stormEmailPublicBase(env);
+}
+
+export function stormWordmarkUrl(env = process.env) {
+  return `${stormEmailPublicBase(env)}/email/wordmark-120@2x.png`;
+}
+
+export function stormCardUrl(params, env = process.env) {
+  const query = new URLSearchParams({
+    hill: params.hill,
+    in: String(params.inches),
+    start: params.start,
+    end: params.end,
+    stick: String(params.stick),
+  });
+  return `${stormEmailApiBase(env)}/api/email/card.png?${query.toString()}`;
 }
 
 export function signStormUnsubscribeToken(userId, secret) {
@@ -253,7 +330,7 @@ export function verifyStormUnsubscribeToken(token, secret) {
 }
 
 export function stormUnsubscribeUrl(token, env = process.env) {
-  return `${stormEmailPublicBase(env)}/api/email/unsubscribe/${token}`;
+  return `${stormEmailApiBase(env)}/api/email/unsubscribe/${token}`;
 }
 
 export function stormListUnsubscribeHeaders({ userId, secret, env = process.env } = {}) {

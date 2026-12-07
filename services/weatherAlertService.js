@@ -197,6 +197,8 @@ export const fetchVisualCrossingAlerts = async () => {
             userId: user._id,
             triggered: plan.triggered,
             monitoring: plan.monitoring,
+            stickInches: stickInches(user),
+            lookupTravel: true,
           });
         } catch (error) {
           console.warn(`⚠️ Email failed for ${user.email}: ${error.message}`);

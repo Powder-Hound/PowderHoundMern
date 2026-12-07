@@ -5,10 +5,14 @@ import { isValidEmail, normalizeEmail } from "./email.js";
 import {
   renderStormEmailHtml,
   splitAggregatedEmailMessages,
+  stormCardUrl,
+  stormEmailPlainText,
   stormListUnsubscribeHeaders,
   STORM_EMAIL_UNSUBSCRIBE_SECRET_ENV,
 } from "./emailUtils.js";
-import { composeStormEmail } from "./stormRadar.js";
+import { composeStormEmail, roundInches, utcDay } from "./stormRadar.js";
+import { parseStormCardQuery, renderStormCardCached } from "./stormCard.js";
+import { cleanBedUrl, travelLinksForTriggered } from "./stormTravel.js";
 
 dotenv.config({ path: path.resolve(process.cwd(), ".env") });
 
@@ -72,6 +76,17 @@ export const sendEmail = async (to, subject, message, options = {}) => {
  * Storm alert only. Subject, HTML, and List-Unsubscribe come from the
  * email copy builder. Pass `client` in tests so sgMail.send is never called.
  */
+function isoDay(value) {
+  const day = utcDay(value);
+  return day ? day.toISOString().slice(0, 10) : "";
+}
+
+function stickForCard(value) {
+  const n = Number(value);
+  if (Number.isInteger(n) && n >= 1 && n <= 99) return n;
+  return 12;
+}
+
 export async function deliverStormAlertEmail({
   to,
   userId,
@@ -79,6 +94,11 @@ export async function deliverStormAlertEmail({
   monitoring = [],
   env = process.env,
   client,
+  stickInches: stickValue,
+  travelLinks,
+  lookupTravel = false,
+  renderCard = renderStormCardCached,
+  now = new Date(),
 } = {}) {
   const email = composeStormEmail({ triggered, monitoring });
   if (!isValidEmail(normalizeEmail(to))) {
@@ -96,13 +116,55 @@ export async function deliverStormAlertEmail({
     throw new Error("storm email requires a user id");
   }
 
+  let links = Array.isArray(travelLinks) ? travelLinks : null;
+  if (!links && lookupTravel) {
+    try {
+      links = await travelLinksForTriggered(email.triggered);
+    } catch (error) {
+      console.warn("storm email travel lookup skipped");
+      links = [];
+    }
+  }
+  if (!links) links = [];
+
+  const withBeds = email.triggered.map((storm, index) => ({
+    ...storm,
+    bedUrl: cleanBedUrl(links[index] || ""),
+  }));
+  const stick = stickForCard(stickValue);
+  let cardUrl = null;
+  const lead = withBeds[0];
+  if (lead) {
+    const parsed = parseStormCardQuery({
+      hill: lead.resortName,
+      in: roundInches(lead.peakInches),
+      start: isoDay(lead.start),
+      end: isoDay(lead.end || lead.start),
+      stick,
+    });
+    if (parsed.ok) {
+      try {
+        await renderCard(parsed.params, now);
+        cardUrl = stormCardUrl(parsed.params, env);
+      } catch (error) {
+        console.warn("storm card omitted");
+        cardUrl = null;
+      }
+    }
+  }
+
+  const text = stormEmailPlainText({ text: email.text, triggered: withBeds });
   const headers = stormListUnsubscribeHeaders({
     userId: String(userId),
     secret,
     env,
   });
-  const html = renderStormEmailHtml(email);
-  const segments = splitAggregatedEmailMessages([email.text]);
+  const html = renderStormEmailHtml({
+    ...email,
+    triggered: withBeds,
+    cardUrl,
+  });
+  const segments = splitAggregatedEmailMessages([text]);
   const results = [];
   for (const segment of segments) {
     results.push(
