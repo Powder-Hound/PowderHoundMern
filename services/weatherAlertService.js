@@ -3,10 +3,9 @@ import { User } from "../models/users.model.js";
 import { ResortWeatherData } from "../models/resortWeatherData.model.js";
 import { Notification } from "../models/notification.model.js";
 import { sendTextMessage } from "../utils/twilioService.js";
-import { sendEmail } from "../utils/sendgridService.js";
+import { deliverStormAlertEmail } from "../utils/sendgridService.js";
 import { AggregatedNotification } from "../models/aggregatedNotification.model.js";
 import { splitAggregatedMessages } from "../utils/smsUtils.js";
-import { splitAggregatedEmailMessages } from "../utils/emailUtils.js";
 import { sendPushNotification } from "../services/pushNotificationService.js";
 import { isPowderAlertCronEnabled } from "../utils/stormAlertGate.js";
 import { StormAlertState } from "../models/stormAlertState.model.js";
@@ -189,14 +188,20 @@ export const fetchVisualCrossingAlerts = async () => {
         }
       }
 
+      // Email only. Subject, HTML, and List-Unsubscribe are built in
+      // deliverStormAlertEmail. The SMS block above is unchanged.
       if (user.notificationsActive.email) {
-        const emailSegments = splitAggregatedEmailMessages([copy.email]);
-        for (const segment of emailSegments) {
-          try {
-            await sendEmail(user.email, copy.pushTitle || "New PowAlerts!", segment);
-          } catch (error) {
-            console.warn(`⚠️ Email failed for ${user.email} segment: ${error.message}`);
-          }
+        try {
+          await deliverStormAlertEmail({
+            to: user.email,
+            userId: user._id,
+            triggered: plan.triggered,
+            monitoring: plan.monitoring,
+            stickInches: stickInches(user),
+            lookupTravel: true,
+          });
+        } catch (error) {
+          console.warn(`⚠️ Email failed for ${user.email}: ${error.message}`);
         }
       }
 

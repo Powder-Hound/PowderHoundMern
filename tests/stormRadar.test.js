@@ -480,11 +480,13 @@ describe("two-section radar copy", () => {
       "Open -> https://powalert.com/dashboard",
     ].join("\n");
     const expectedEmail = [
-      "New PowAlerts!",
-      "",
       'Alta: 18" peak, 32" over the storm, starts Dec 16-17 (15 days out). New storm.',
       "",
-      "Open -> https://powalert.com/dashboard",
+      "See the forecast: https://powalert.com/dashboard",
+      "",
+      "Stop storm emails: https://powalert.com/settings",
+      "",
+      "[DRAFT: mailing address, Colin to supply]",
     ].join("\n");
     const expectedPush = [
       "New PowAlerts!",
@@ -498,10 +500,14 @@ describe("two-section radar copy", () => {
 
     assert.equal(copy.sms, expectedSms);
     assert.equal(copy.email, expectedEmail);
+    assert.equal(copy.emailSubject, "Alta hit the stick");
     assert.equal(copy.pushTitle, "New PowAlerts!");
     assert.equal(copy.pushBody, expectedPush);
     assert.equal(copy.sms.includes("Other PowAlerts"), false);
     assert.equal(copy.email.includes("Other PowAlerts"), false);
+    assert.equal(copy.email.includes("Still watching"), false);
+    assert.equal(copy.email.includes("New PowAlerts!"), false);
+    assert.equal(copy.email.includes("Open ->"), false);
     assert.equal(isGsm7(copy.sms), true);
     for (const channel of [copy.sms, copy.email, copy.pushBody]) {
       for (const snippet of LODGING_SNIPPETS) {
@@ -523,15 +529,16 @@ describe("two-section radar copy", () => {
       "Open -> https://powalert.com/dashboard",
     ].join("\n");
     const expectedEmail = [
-      "New PowAlerts!",
-      "",
       'Breck: 16" peak, starts Dec 16 (14 days out). New storm.',
       "",
-      "Other PowAlerts You're Monitoring",
-      "",
+      "STILL WATCHING",
       'Alta: 18" peak, starts Dec 16 (14 days out).',
       "",
-      "Open -> https://powalert.com/dashboard",
+      "See the forecast: https://powalert.com/dashboard",
+      "",
+      "Stop storm emails: https://powalert.com/settings",
+      "",
+      "[DRAFT: mailing address, Colin to supply]",
     ].join("\n");
     const expectedPush = [
       "New PowAlerts!",
@@ -547,6 +554,7 @@ describe("two-section radar copy", () => {
 
     assert.equal(copy.sms, expectedSms);
     assert.equal(copy.email, expectedEmail);
+    assert.equal(copy.emailSubject, "Breck hit the stick");
     assert.equal(copy.pushBody, expectedPush);
     assert.equal(isGsm7(copy.sms), true);
     assert.equal((copy.sms.match(/Open -> /g) || []).length, 1);
