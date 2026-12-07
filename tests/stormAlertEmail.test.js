@@ -117,8 +117,9 @@ describe("storm email body", () => {
   it("hides Still watching when that list is empty", () => {
     const email = composeStormEmail(altaOnly());
     const html = renderStormEmailHtml(email);
-    assert.equal(email.text.includes("Still watching"), false);
-    assert.equal(html.includes("Still watching"), false);
+    assert.equal(email.text.includes("STILL WATCHING"), false);
+    assert.equal(html.includes("STILL WATCHING"), false);
+    assert.equal(html.includes("PowAlert"), true);
     assert.match(email.text, /See the forecast: https:\/\/powalert\.com\/dashboard/);
     assert.equal(email.text.includes("Open ->"), false);
     assert.equal(email.text.includes("New PowAlerts!"), false);
@@ -132,8 +133,12 @@ describe("storm email body", () => {
       triggeredBlock.split("\n"),
       email.triggered.map((storm) => formatStormEmailLine(storm))
     );
-    assert.match(email.text, /Still watching:\nSolitude: 9" peak, starts Dec 20 \(13 days out\)\./);
-    assert.match(html, /Still watching:/);
+    assert.match(email.text, /STILL WATCHING\nSolitude: 9" peak, starts Dec 20 \(13 days out\)\./);
+    assert.equal(email.text.includes("Still watching:"), false);
+    assert.equal(email.text.includes("PowAlert"), false);
+    assert.match(html, />STILL WATCHING</);
+    assert.match(html, /font-size:12px;font-weight:500;letter-spacing:0\.1em;text-transform:uppercase;color:#5C574E/);
+    assert.match(html, /padding:24px 0 14px 0/);
     assert.match(email.text, /\[DRAFT: mailing address, Colin to supply\]/);
     assert.match(html, /\[DRAFT: mailing address, Colin to supply\]/);
   });
@@ -174,7 +179,16 @@ describe("storm email body", () => {
     assert.match(html, /#F2EDE4/);
     assert.match(html, /#161410/);
     assert.match(html, /<table\b/);
-    assert.match(html, /Georgia,'Times New Roman',Times,serif/);
+    assert.match(html, /<span class="pow-hill" style="font-weight:700;color:#161410;">Alta<\/span>/);
+    assert.match(html, /font-size:18px;font-weight:400/);
+    assert.match(html, /font-size:15px;font-weight:500;letter-spacing:0\.005em/);
+    assert.match(html, /border-bottom:1px solid #5C574E/);
+    assert.ok(html.indexOf("mso-hide:all") < html.indexOf(">PowAlert<"));
+    assert.match(
+      html,
+      /'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif/
+    );
+    assert.equal(html.includes("Georgia"), false);
     assert.doesNotMatch(html, /<img\b/i);
     assert.doesNotMatch(html, /<link\b/i);
     assert.doesNotMatch(html, /@font-face/i);
@@ -230,8 +244,9 @@ describe("storm email send", () => {
     });
     assert.equal(result.skipped, false);
     assert.equal(sent[0].subject, "Alta hit the stick");
-    assert.equal(sent[0].text.includes("Still watching"), false);
-    assert.equal(sent[0].html.includes("Still watching"), false);
+    assert.equal(sent[0].text.includes("STILL WATCHING"), false);
+    assert.equal(sent[0].html.includes("STILL WATCHING"), false);
+    assert.match(sent[0].html, />PowAlert</);
   });
 
   it("skips a blank or invalid address and logs it masked", async () => {

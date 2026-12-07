@@ -8,20 +8,15 @@ import { resolve } from "node:path";
 import puppeteer from "puppeteer";
 import { renderStormEmailHtml } from "../utils/emailUtils.js";
 import { composeStormEmail } from "../utils/stormRadar.js";
-import {
-  altaAndOneMore,
-  altaAndTwoMore,
-  altaOnly,
-} from "../tests/fixtures/stormEmailSamples.js";
+import { altaAndOneMore, altaAndTwoMore } from "../tests/fixtures/stormEmailSamples.js";
 
 const outDir = resolve(process.argv[2] || "/opt/cursor/artifacts");
 const samples = [
-  ["storm_email_alta_and_2_more", altaAndTwoMore()],
-  ["storm_email_one_hill", altaOnly()],
-  ["storm_email_alta_and_one_more", altaAndOneMore()],
+  ["storm_email_craft_alta_and_2_more", altaAndTwoMore()],
+  ["storm_email_craft_alta_and_one_more", altaAndOneMore()],
 ];
 const widths = [600, 375];
-const modes = ["light", "dark", "invert"];
+const modes = ["light", "invert"];
 
 mkdirSync(outDir, { recursive: true });
 

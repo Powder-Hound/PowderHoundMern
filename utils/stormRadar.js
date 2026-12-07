@@ -377,7 +377,7 @@ export function formatStormEmailLine(storm, options = {}) {
   return `${storm.resortName}: ${peak}" peak${totalBit}${when}.${reason ? ` ${reason}` : ""}`;
 }
 
-export const STILL_WATCHING_LABEL = "Still watching:";
+export const STILL_WATCHING_LABEL = "STILL WATCHING";
 export const STORM_EMAIL_FORECAST_LINE = `See the forecast: ${DASHBOARD_URL}`;
 export const STORM_EMAIL_STOP_LINE = `Stop storm emails: ${SETTINGS_URL}`;
 export const STORM_EMAIL_ADDRESS_PLACEHOLDER = "[DRAFT: mailing address, Colin to supply]";

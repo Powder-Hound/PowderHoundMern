@@ -17,7 +17,9 @@ export const STORM_EMAIL_DONE_LINE = "Done. No more storm emails. Texts stay on.
 const PAPER = "#F2EDE4";
 const INK = "#161410";
 const SIGNAL = "#C4452D";
-const FONT = "Georgia,'Times New Roman',Times,serif";
+const LABEL = "#5C574E";
+const FONT =
+  "'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif";
 
 /**
  * Splits an array of email alert messages into segments that are each below the character limit.
@@ -68,19 +70,26 @@ function escapeHtml(value) {
 
 const LINK_STYLE = `color:${INK};text-decoration:underline;display:inline-block;min-height:44px;line-height:44px;`;
 
-function emailLineHtml(storm, signal) {
-  const plain = formatStormEmailLine(storm);
-  if (!signal) return escapeHtml(plain);
+function colorRest(text, storm, signal) {
+  if (!signal) return escapeHtml(text);
   const peak = `${roundInches(storm.peakInches)}"`;
   const marker = `: ${peak}`;
-  const at = plain.indexOf(marker);
-  if (at < 0) return escapeHtml(plain);
+  const at = text.indexOf(marker);
+  if (at < 0) return escapeHtml(text);
   const figureAt = at + 2;
   return (
-    escapeHtml(plain.slice(0, figureAt)) +
-    `<span class="pow-peak" style="color:${SIGNAL}">${escapeHtml(plain.slice(figureAt, figureAt + peak.length))}</span>` +
-    escapeHtml(plain.slice(figureAt + peak.length))
+    escapeHtml(text.slice(0, figureAt)) +
+    `<span class="pow-peak" style="color:${SIGNAL}">${escapeHtml(text.slice(figureAt, figureAt + peak.length))}</span>` +
+    escapeHtml(text.slice(figureAt + peak.length))
   );
+}
+
+function emailLineHtml(storm, signal) {
+  const plain = formatStormEmailLine(storm);
+  const name = String(storm.resortName ?? "");
+  const nameHtml = `<span class="pow-hill" style="font-weight:700;color:${INK};">${escapeHtml(name)}</span>`;
+  const rest = name && plain.startsWith(name) ? plain.slice(name.length) : plain;
+  return nameHtml + colorRest(rest, storm, signal);
 }
 
 function linkedLine(line, url) {
@@ -93,10 +102,17 @@ function linkedLine(line, url) {
   );
 }
 
-function paragraph(inner, { footer = false } = {}) {
-  const padding = footer ? "16px 0 0 0" : "0 0 14px 0";
-  const size = footer ? "16px" : "18px";
-  return `<p style="margin:0;padding:${padding};font-family:${FONT};font-size:${size};line-height:1.5;color:${INK};">${inner}</p>`;
+function factParagraph(inner, { flushBottom = false } = {}) {
+  const padding = flushBottom ? "0" : "0 0 14px 0";
+  return `<p style="margin:0;padding:${padding};font-family:${FONT};font-size:18px;font-weight:400;line-height:1.5;color:${INK};">${inner}</p>`;
+}
+
+function footerParagraph(inner) {
+  return `<p style="margin:0;padding:16px 0 0 0;font-family:${FONT};font-size:16px;font-weight:400;line-height:1.5;color:${INK};">${inner}</p>`;
+}
+
+function watchingLabel() {
+  return `<p class="pow-label" style="margin:0;padding:24px 0 14px 0;font-family:${FONT};font-size:12px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:${LABEL};">${escapeHtml(STILL_WATCHING_LABEL)}</p>`;
 }
 
 /**
@@ -112,21 +128,20 @@ export function renderStormEmailHtml(email) {
   const chunks = [];
 
   triggered.forEach((storm, index) => {
-    chunks.push(paragraph(emailLineHtml(storm, index === 0)));
+    const lastBeforeLabel = monitoring.length > 0 && index === triggered.length - 1;
+    chunks.push(factParagraph(emailLineHtml(storm, index === 0), { flushBottom: lastBeforeLabel }));
   });
 
   if (monitoring.length) {
-    chunks.push(paragraph(escapeHtml(STILL_WATCHING_LABEL)));
-    for (const storm of monitoring) {
-      chunks.push(paragraph(emailLineHtml(storm, false)));
-    }
+    chunks.push(watchingLabel());
+    monitoring.forEach((storm) => {
+      chunks.push(factParagraph(emailLineHtml(storm, false)));
+    });
   }
 
-  chunks.push(paragraph(linkedLine(STORM_EMAIL_FORECAST_LINE, POWDER_DASHBOARD_URL)));
-  chunks.push(
-    paragraph(linkedLine(STORM_EMAIL_STOP_LINE, POWDER_SETTINGS_URL), { footer: true })
-  );
-  chunks.push(paragraph(escapeHtml(STORM_EMAIL_ADDRESS_PLACEHOLDER), { footer: true }));
+  chunks.push(factParagraph(linkedLine(STORM_EMAIL_FORECAST_LINE, POWDER_DASHBOARD_URL)));
+  chunks.push(footerParagraph(linkedLine(STORM_EMAIL_STOP_LINE, POWDER_SETTINGS_URL)));
+  chunks.push(footerParagraph(escapeHtml(STORM_EMAIL_ADDRESS_PLACEHOLDER)));
 
   const preview = triggered.length
     ? formatStormEmailLine(triggered[0], { includeReason: false })
@@ -148,7 +163,9 @@ export function renderStormEmailHtml(email) {
 :root { color-scheme: light; }
 @media (prefers-color-scheme: dark) {
   body, table, td, p { background-color: ${PAPER} !important; color: ${INK} !important; }
-  a, .pow-link { color: ${INK} !important; }
+  a, .pow-link, .pow-hill, .pow-wordmark { color: ${INK} !important; }
+  .pow-wordmark { border-bottom-color: ${LABEL} !important; }
+  .pow-label { color: ${LABEL} !important; }
   .pow-peak { color: ${SIGNAL} !important; }
 }
 [data-ogsc], [data-ogsc] body, [data-ogsc] table, [data-ogsc] td, [data-ogsc] p,
@@ -156,7 +173,10 @@ export function renderStormEmailHtml(email) {
   background-color: ${PAPER} !important;
   color: ${INK} !important;
 }
-[data-ogsc] a, [data-ogsc] .pow-link, [data-ogsb] a, [data-ogsb] .pow-link { color: ${INK} !important; }
+[data-ogsc] a, [data-ogsc] .pow-link, [data-ogsc] .pow-hill, [data-ogsc] .pow-wordmark,
+[data-ogsb] a, [data-ogsb] .pow-link, [data-ogsb] .pow-hill, [data-ogsb] .pow-wordmark { color: ${INK} !important; }
+[data-ogsc] .pow-wordmark, [data-ogsb] .pow-wordmark { border-bottom-color: ${LABEL} !important; }
+[data-ogsc] .pow-label, [data-ogsb] .pow-label { color: ${LABEL} !important; }
 [data-ogsc] .pow-peak, [data-ogsb] .pow-peak { color: ${SIGNAL} !important; }
 </style>
 </head>
@@ -170,7 +190,13 @@ ${preheader}
 <td align="center" bgcolor="${PAPER}" style="padding:24px 20px;background-color:${PAPER};">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${PAPER}" style="width:100%;max-width:560px;background-color:${PAPER};">
 <tr>
-<td align="left" bgcolor="${PAPER}" style="padding:8px 4px 12px 4px;font-family:${FONT};font-size:18px;line-height:1.5;color:${INK};background-color:${PAPER};">
+<td class="pow-wordmark" align="left" bgcolor="${PAPER}" style="padding:0 4px 8px 4px;font-family:${FONT};font-size:15px;font-weight:500;letter-spacing:0.005em;color:${INK};background-color:${PAPER};border-bottom:1px solid ${LABEL};">PowAlert</td>
+</tr>
+<tr>
+<td height="16" bgcolor="${PAPER}" style="height:16px;padding:0;line-height:16px;font-size:16px;background-color:${PAPER};">&nbsp;</td>
+</tr>
+<tr>
+<td align="left" bgcolor="${PAPER}" style="padding:0 4px 12px 4px;font-family:${FONT};font-size:18px;font-weight:400;line-height:1.5;color:${INK};background-color:${PAPER};">
 ${chunks.join("\n")}
 </td>
 </tr>

@@ -531,7 +531,7 @@ describe("two-section radar copy", () => {
     const expectedEmail = [
       'Breck: 16" peak, starts Dec 16 (14 days out). New storm.',
       "",
-      "Still watching:",
+      "STILL WATCHING",
       'Alta: 18" peak, starts Dec 16 (14 days out).',
       "",
       "See the forecast: https://powalert.com/dashboard",
