@@ -1,5 +1,6 @@
 import "./stormEmailTestEnv.js";
 import assert from "node:assert/strict";
+import { inflateSync } from "node:zlib";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -15,6 +16,7 @@ import {
 import { deliverStormAlertEmail } from "../utils/sendgridService.js";
 import {
   parseStormCardQuery,
+  renderStormCardPng,
   resetStormCardCache,
   stormCardRenderCount,
 } from "../utils/stormCard.js";
@@ -170,6 +172,84 @@ describe("storm email graphics and travel link", () => {
   });
 });
 
+function cardInkPadding(png) {
+  let off = 8;
+  const chunks = [];
+  let width = 0;
+  let height = 0;
+  let colorType = 2;
+  while (off < png.length) {
+    const len = png.readUInt32BE(off);
+    off += 4;
+    const type = png.subarray(off, off + 4).toString("ascii");
+    off += 4;
+    const data = png.subarray(off, off + len);
+    off += len + 4;
+    if (type === "IHDR") {
+      width = data.readUInt32BE(0);
+      height = data.readUInt32BE(4);
+      colorType = data[9];
+    }
+    if (type === "IDAT") chunks.push(data);
+    if (type === "IEND") break;
+  }
+  const bpp = colorType === 6 ? 4 : 3;
+  const raw = inflateSync(Buffer.concat(chunks));
+  const stride = width * bpp;
+  let cursor = 0;
+  let prev = Buffer.alloc(stride);
+  const rows = [];
+  for (let y = 0; y < height; y++) {
+    const filter = raw[cursor++];
+    const row = Buffer.alloc(stride);
+    for (let i = 0; i < stride; i++) {
+      const left = i >= bpp ? row[i - bpp] : 0;
+      const up = prev[i];
+      const upLeft = i >= bpp ? prev[i - bpp] : 0;
+      let value = raw[cursor++];
+      if (filter === 1) value = (value + left) & 255;
+      else if (filter === 2) value = (value + up) & 255;
+      else if (filter === 3) value = (value + ((left + up) >> 1)) & 255;
+      else if (filter === 4) {
+        const estimate = left + up - upLeft;
+        const pa = Math.abs(estimate - left);
+        const pb = Math.abs(estimate - up);
+        const pc = Math.abs(estimate - upLeft);
+        const predictor = pa <= pb && pa <= pc ? left : pb <= pc ? up : upLeft;
+        value = (value + predictor) & 255;
+      }
+      row[i] = value;
+    }
+    prev = row;
+    rows.push(row);
+  }
+  const pixel = (x, y) => {
+    const index = x * bpp;
+    return [rows[y][index], rows[y][index + 1], rows[y][index + 2]];
+  };
+  const paper = (r, g, b) => Math.abs(r - 242) + Math.abs(g - 237) + Math.abs(b - 228) < 36;
+  const border = (r, g, b) => Math.abs(r - 92) + Math.abs(g - 87) + Math.abs(b - 78) < 40;
+  let innerTop = 0;
+  while (innerTop < height && border(...pixel(width >> 1, innerTop))) innerTop += 1;
+  let innerBottom = height - 1;
+  while (innerBottom > 0 && border(...pixel(width >> 1, innerBottom))) innerBottom -= 1;
+  const content = [];
+  for (let y = innerTop; y <= innerBottom; y++) {
+    let ink = 0;
+    for (let x = innerTop + 8; x < width - innerTop - 8; x++) {
+      const [r, g, b] = pixel(x, y);
+      if (!paper(r, g, b) && !border(r, g, b)) ink += 1;
+    }
+    if (ink > 12) content.push(y);
+  }
+  return {
+    width,
+    height,
+    top: content[0] - innerTop,
+    bottom: innerBottom - content[content.length - 1],
+  };
+}
+
 describe("storm card route", () => {
   it("returns a PNG for valid params, 400 for bad params, and caches the PNG", async () => {
     resetStormCardCache();
@@ -206,6 +286,21 @@ describe("storm card route", () => {
         server.close((err) => (err ? reject(err) : resolve()));
       });
     }
+  });
+
+  it("keeps the first and last ink the same distance from the inner border", async () => {
+    const png = await renderStormCardPng(
+      { hill: "Alta", inches: 14, stick: 12, start: "2026-12-16", end: "2026-12-17" },
+      new Date("2026-12-07T12:00:00.000Z")
+    );
+    const gaps = cardInkPadding(png);
+    assert.equal(gaps.width, 1120);
+    assert.equal(gaps.height, 496);
+    assert.ok(
+      Math.abs(gaps.top - gaps.bottom) <= 4,
+      `top ${gaps.top}px, bottom ${gaps.bottom}px`
+    );
+    console.log(`CARD PADDING top ${gaps.top}px bottom ${gaps.bottom}px`);
   });
 
   it("uses the API base for the card src when that env is set", () => {

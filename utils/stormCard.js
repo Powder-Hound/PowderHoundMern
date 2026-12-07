@@ -166,57 +166,64 @@ export async function renderStormCardPng(params, now = new Date()) {
           {
             display: "flex",
             flexDirection: "column",
+            justifyContent: "space-between",
+            height: "100%",
+            width: "100%",
+            boxSizing: "border-box",
             paddingTop: PAD,
             paddingBottom: PAD,
             paddingLeft: 64,
             paddingRight: 64,
           },
           [
-            el(
-              {
-                fontFamily: "Newsreader",
-                fontWeight: 500,
-                fontSize: hillSize,
-                lineHeight: 1,
-                letterSpacing: "-0.02em",
-                color: INK,
-              },
-              params.hill
-            ),
-            el(
-              {
-                fontFamily: "Newsreader",
-                fontWeight: 500,
-              fontSize: 104,
-              lineHeight: 1,
-              letterSpacing: "-0.03em",
-              color: SIGNAL,
-              marginTop: 10,
-              },
-              `${params.inches}"`
-            ),
-            el(
-              {
-                fontFamily: "IBM Plex Sans",
-                fontWeight: 400,
-              fontSize: 44,
-              lineHeight: 1.05,
-              color: INK,
-              marginTop: 20,
-              },
-              windowLine
-            ),
-            el(
-              {
-                fontFamily: "IBM Plex Sans",
-                fontWeight: 400,
-              fontSize: 44,
-              lineHeight: 1.05,
-              color: LABEL,
-              marginTop: 6,
-              },
-              `Your stick is ${params.stick}"`
-            ),
+            el({ display: "flex", flexDirection: "column" }, [
+              el(
+                {
+                  fontFamily: "Newsreader",
+                  fontWeight: 500,
+                  fontSize: hillSize,
+                  lineHeight: 1,
+                  letterSpacing: "-0.02em",
+                  color: INK,
+                },
+                params.hill
+              ),
+              el(
+                {
+                  fontFamily: "Newsreader",
+                  fontWeight: 500,
+                  fontSize: 128,
+                  lineHeight: 1,
+                  letterSpacing: "-0.03em",
+                  color: SIGNAL,
+                  marginTop: 12,
+                },
+                `${params.inches}"`
+              ),
+            ]),
+            el({ display: "flex", flexDirection: "column" }, [
+              el(
+                {
+                  fontFamily: "IBM Plex Sans",
+                  fontWeight: 400,
+                  fontSize: 52,
+                  lineHeight: 1.1,
+                  color: INK,
+                },
+                windowLine
+              ),
+              el(
+                {
+                  fontFamily: "IBM Plex Sans",
+                  fontWeight: 400,
+                  fontSize: 52,
+                  lineHeight: 1.1,
+                  color: LABEL,
+                  marginTop: 8,
+                },
+                `Your stick is ${params.stick}"`
+              ),
+            ]),
           ]
         ),
       ]
