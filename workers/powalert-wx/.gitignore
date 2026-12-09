@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.cache/
+cache/
+data/
+work/
+*.grib
+*.grib2
+*.idx
+*.index
+.env
+*.receipt.json

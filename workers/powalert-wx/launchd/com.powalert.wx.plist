@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  LaunchDaemon template for a headless Apple Silicon Mac Mini.
+  Replace every REPLACE_USER. Times are the Mini's local clock.
+  Set that clock to America/Denver so these hours are Mountain Time.
+  Install steps are in SETUP-MAC-MINI.md.
+
+  Why these local hours (after each 00z source is actually up):
+    21:15  HRRR 00z. f48 was on AWS at 01:46Z on 28 Nov 2026.
+           21:15 MST = 04:15Z. 21:15 MDT = 03:15Z.
+    21:45  NBM 00z. f072 was on AWS at 01:08Z.
+           21:45 MST = 04:45Z. 21:45 MDT = 03:45Z.
+    01:15  GEFS 00z. f384 was on AWS at 06:04Z.
+           01:15 MST = 08:15Z. 01:15 MDT = 07:15Z.
+    05:30  ECMWF ENS 00z. Open-data indexes were Last-Modified 07:40Z.
+           05:30 MST = 12:30Z. 05:30 MDT = 11:30Z.
+    06:30  Catch-up. run-due is idempotent: it archives any of the last
+           3 days of 00z that are not yet status ok, then syncs and prunes.
+
+  Each fire runs the same program. run-due only fetches a model whose UTC
+  ready time has passed, so the 21:15 fire does not pull ECMWF early.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.powalert.wx</string>
+  <key>UserName</key>
+  <string>REPLACE_USER</string>
+  <key>GroupName</key>
+  <string>staff</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/REPLACE_USER/powalert/PowderHoundMern/workers/powalert-wx/bin/run-due.sh</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>/Users/REPLACE_USER/powalert/PowderHoundMern/workers/powalert-wx</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HOME</key>
+    <string>/Users/REPLACE_USER</string>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+  </dict>
+  <key>StartCalendarInterval</key>
+  <array>
+    <dict>
+      <key>Hour</key>
+      <integer>21</integer>
+      <key>Minute</key>
+      <integer>15</integer>
+    </dict>
+    <dict>
+      <key>Hour</key>
+      <integer>21</integer>
+      <key>Minute</key>
+      <integer>45</integer>
+    </dict>
+    <dict>
+      <key>Hour</key>
+      <integer>1</integer>
+      <key>Minute</key>
+      <integer>15</integer>
+    </dict>
+    <dict>
+      <key>Hour</key>
+      <integer>5</integer>
+      <key>Minute</key>
+      <integer>30</integer>
+    </dict>
+    <dict>
+      <key>Hour</key>
+      <integer>6</integer>
+      <key>Minute</key>
+      <integer>30</integer>
+    </dict>
+  </array>
+  <key>RunAtLoad</key>
+  <false/>
+  <key>AbandonProcessGroup</key>
+  <false/>
+  <key>ProcessType</key>
+  <string>Background</string>
+  <key>Nice</key>
+  <integer>5</integer>
+  <key>StandardOutPath</key>
+  <string>/Users/REPLACE_USER/Library/Logs/powalert-wx/wx.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/REPLACE_USER/Library/Logs/powalert-wx/wx.err.log</string>
+</dict>
+</plist>
