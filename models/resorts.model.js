@@ -26,12 +26,14 @@ const resortSchema = new Schema({
   },
 });
 
-// Create a virtual property 'expediaLink' to populate ExpediaLink data
+// Populate every Expedia link document for the resort. Responses collapse this
+// to one object (or null) in sanitizeResortPayload so a duplicate cannot
+// double-render and a bare slug is not returned.
 resortSchema.virtual("expediaLink", {
-  ref: "ExpediaLink", // The model to use
-  localField: "_id", // Find expedia links where 'resortId' equals '_id'
-  foreignField: "resortId", // The field in ExpediaLink that relates to Resort
-  justOne: true, // Return a single document rather than an array
+  ref: "ExpediaLink",
+  localField: "_id",
+  foreignField: "resortId",
+  justOne: false,
 });
 
 // Ensure virtual fields are included when converting documents to objects/JSON
