@@ -28,6 +28,18 @@ export const ACTIVE_ALERT_USERS_FILTER = {
   ],
 };
 
+/**
+ * resorts is an array of Resort ObjectIds, so index 0 exists only when
+ * the user follows at least one resort. Empty and missing arrays do not match.
+ */
+export const FOLLOWED_RESORT_FILTER = {
+  "resortPreference.resorts.0": { $exists: true },
+};
+
+export const ACTIVE_ALERT_USERS_WITH_RESORTS_FILTER = {
+  $and: [ACTIVE_ALERT_USERS_FILTER, FOLLOWED_RESORT_FILTER],
+};
+
 export const TOTAL_USERS_FILTER = {};
 
 const WRITE_STAGES = new Set(["$out", "$merge"]);
@@ -119,6 +131,7 @@ export function buildDefinitions(now) {
   const definitions = {
     "totals.users": `${populationSentence()} Filter: {}. ${readSentence()}`,
     activeAlertUsers: `${populationSentence()} Filter: ${JSON.stringify(ACTIVE_ALERT_USERS_FILTER)}. This is the user query in services/weatherAlertService.js fetchVisualCrossingAlerts, which treats a match as a user with active notifications. A user is counted when at least one of notificationsActive.phone, notificationsActive.email, or notificationsActive.pushNotification is true. Missing or false flags do not match. A newly constructed user defaults phone to true and email and push to false. The filter does not require resortPreference.resorts to be non-empty; the sender later skips a user when that array is missing, and that skip is not part of this count. alertThreshold is a snowfall preference, not an on/off switch. Sent alerts are documents in notifications, per-storm memory is stormAlertStates, and bundled copies are aggregated notifications. None of those collections are queried. There is no Alert subscription collection. ${readSentence()}`,
+    activeAlertUsersWithResorts: `${populationSentence()} Filter: ${JSON.stringify(ACTIVE_ALERT_USERS_WITH_RESORTS_FILTER)}. resortPreference.resorts is an array of Resort ObjectIds, not subdocuments. "resortPreference.resorts.0" exists only when that array holds at least one id; an empty or missing array does not match. This ANDs the activeAlertUsers $or with that check. notificationsActive.phone defaults to true, so activeAlertUsers is close to the total and this stricter number is the better proxy for users who chose alerts. ${readSentence()}`,
   };
 
   for (const [key, days] of NEW_USER_WINDOWS) {
@@ -161,24 +174,28 @@ export async function collectUserStats({ model, now = new Date() } = {}) {
   const filters = {
     users: TOTAL_USERS_FILTER,
     active: ACTIVE_ALERT_USERS_FILTER,
+    activeWithResorts: ACTIVE_ALERT_USERS_WITH_RESORTS_FILTER,
   };
   for (const [key, days] of NEW_USER_WINDOWS) {
     filters[key] = newUsersFilter(at, days);
   }
 
-  const [users, last1d, last7d, last30d, activeAlertUsers] = await Promise.all([
-    countDocumentsRead(model, filters.users),
-    countDocumentsRead(model, filters.last1d),
-    countDocumentsRead(model, filters.last7d),
-    countDocumentsRead(model, filters.last30d),
-    countDocumentsRead(model, filters.active),
-  ]);
+  const [users, last1d, last7d, last30d, activeAlertUsers, activeAlertUsersWithResorts] =
+    await Promise.all([
+      countDocumentsRead(model, filters.users),
+      countDocumentsRead(model, filters.last1d),
+      countDocumentsRead(model, filters.last7d),
+      countDocumentsRead(model, filters.last30d),
+      countDocumentsRead(model, filters.active),
+      countDocumentsRead(model, filters.activeWithResorts),
+    ]);
 
   return {
     generatedAt: at.toISOString(),
     totals: { users },
     newUsers: { last1d, last7d, last30d },
     activeAlertUsers,
+    activeAlertUsersWithResorts,
     definitions: buildDefinitions(at),
   };
 }

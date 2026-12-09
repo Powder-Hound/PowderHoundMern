@@ -13,6 +13,7 @@ import {
 } from "../api/stats.routes.js";
 import {
   ACTIVE_ALERT_USERS_FILTER,
+  ACTIVE_ALERT_USERS_WITH_RESORTS_FILTER,
   SECONDS_PER_DAY,
   bearerMatches,
   buildDefinitions,
@@ -240,6 +241,16 @@ describe("user stats window math", () => {
       /notificationsActive\.phone":true/
     );
     assert.match(definitions.activeAlertUsers, /no Alert subscription collection/);
+    assert.equal(
+      definitions.activeAlertUsersWithResorts.includes(
+        JSON.stringify(ACTIVE_ALERT_USERS_WITH_RESORTS_FILTER)
+      ),
+      true
+    );
+    assert.match(
+      definitions.activeAlertUsersWithResorts,
+      /phone defaults to true, so activeAlertUsers is close to the total and this stricter number is the better proxy for users who chose alerts/
+    );
   });
 });
 
@@ -247,6 +258,7 @@ describe("collectUserStats is count-only", () => {
   it("counts with secondaryPreferred and returns counts without PII", async () => {
     const now = new Date("2026-12-09T12:00:00.900Z");
     const model = fakeModel((filter) => {
+      if (filter.$and) return 5;
       if (filter.$or) return 4;
       if (filter._id) {
         const seconds = filter._id.$gte.getTimestamp().getTime() / 1000;
@@ -262,13 +274,23 @@ describe("collectUserStats is count-only", () => {
     assert.deepEqual(stats.totals, { users: 10 });
     assert.deepEqual(stats.newUsers, { last1d: 1, last7d: 2, last30d: 3 });
     assert.equal(stats.activeAlertUsers, 4);
+    assert.equal(stats.activeAlertUsersWithResorts, 5);
     assert.equal(stats.generatedAt, now.toISOString());
-    assert.equal(model.calls.length, 5);
+    assert.equal(model.calls.length, 6);
     for (const call of model.calls) {
       assert.equal(call.readPreference, "secondaryPreferred");
     }
     const active = model.calls.find((call) => call.filter.$or);
     assert.deepEqual(active.filter, ACTIVE_ALERT_USERS_FILTER);
+    const withResorts = model.calls.find((call) => call.filter.$and);
+    assert.deepEqual(withResorts.filter, ACTIVE_ALERT_USERS_WITH_RESORTS_FILTER);
+    assert.deepEqual(withResorts.filter, {
+      $and: [
+        ACTIVE_ALERT_USERS_FILTER,
+        { "resortPreference.resorts.0": { $exists: true } },
+      ],
+    });
+    assert.equal(withResorts.readPreference, "secondaryPreferred");
 
     const text = JSON.stringify(stats);
     assert.equal(text.includes("phoneNumber"), false);
@@ -343,7 +365,9 @@ describe("GET /api/internal/stats/users", () => {
         store: createMemoryStore(),
         now: () => now,
         collect: async () => collectUserStats({
-          model: fakeModel((filter) => (filter.$or ? 2 : filter._id ? 1 : 9)),
+          model: fakeModel((filter) =>
+            filter.$and ? 3 : filter.$or ? 2 : filter._id ? 1 : 9
+          ),
           now,
         }),
       })
@@ -366,9 +390,14 @@ describe("GET /api/internal/stats/users", () => {
       assert.equal(body.newUsers.last7d, 1);
       assert.equal(body.newUsers.last30d, 1);
       assert.equal(body.activeAlertUsers, 2);
+      assert.equal(body.activeAlertUsersWithResorts, 3);
       assert.equal(body.generatedAt, now.toISOString());
       assert.equal(typeof body.definitions["totals.users"], "string");
       assert.equal(typeof body.definitions.activeAlertUsers, "string");
+      assert.match(
+        body.definitions.activeAlertUsersWithResorts,
+        /"resortPreference\.resorts\.0":\{"\$exists":true\}/
+      );
     } finally {
       await new Promise((resolve) => server.close(resolve));
     }
