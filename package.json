@@ -5,6 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test": "node --experimental-test-module-mocks --test tests/*.test.js",
+    "stats:users": "node scripts/user-stats.js",
     "start": "nodemon index.js"
   },
   "type": "module",
