@@ -152,13 +152,19 @@ export function createKitClient({
       await request("POST", `/tags/${tagId}/subscribers/${subscriberId}`);
     },
 
-    async untagSubscriber(tagId, subscriberId) {
+    // Kit v4 remove tag from subscriber:
+    // DELETE /v4/tags/{tag_id}/subscribers/{id}
+    async removeTagFromSubscriber(tagId, subscriberId) {
       try {
         await request("DELETE", `/tags/${tagId}/subscribers/${subscriberId}`);
       } catch (error) {
         if (error?.status === 404) return;
         throw error;
       }
+    },
+
+    untagSubscriber(tagId, subscriberId) {
+      return this.removeTagFromSubscriber(tagId, subscriberId);
     },
 
     async enrollSequence(sequenceId, subscriberId) {

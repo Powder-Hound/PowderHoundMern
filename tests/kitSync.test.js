@@ -12,12 +12,17 @@ import {
 } from "../services/kitSync.js";
 import { runKitBackfill } from "../scripts/kitBackfill.js";
 import {
+  KIT_CUSTOM_FIELD_IDS,
   KIT_TAG_IDS,
+  MANAGED_REMOVABLE_TAGS,
   applySignupAttribution,
+  collectProfileFields,
   formatBackfillReport,
   mapUserToKit,
   maskEmail,
+  normalizeHomeAirport,
   planKitAction,
+  resolveDealsOptIn,
   summarizeKitBackfill,
 } from "../utils/kitProfile.js";
 
@@ -100,6 +105,7 @@ function installHappyKit({
   existing = null,
   createdId = 10,
   linkedinId = 424242,
+  existingTagIds = [],
 } = {}) {
   return installFetch(async (call, init) => {
     const { method, pathname, search } = call;
@@ -131,7 +137,9 @@ function installHappyKit({
       return jsonResponse(200, { subscribers: rows });
     }
     if (method === "GET" && /\/v4\/subscribers\/\d+\/tags$/.test(pathname)) {
-      return jsonResponse(200, { tags: [] });
+      return jsonResponse(200, {
+        tags: existingTagIds.map((id) => ({ id, name: `tag-${id}` })),
+      });
     }
     if (method === "POST" && pathname === "/v4/subscribers") {
       return jsonResponse(201, {
@@ -158,6 +166,9 @@ function installHappyKit({
     }
     if (method === "POST" && pathname.startsWith("/v4/tags/")) {
       return jsonResponse(200, { subscriber: subscriber(createdId, "tagged@powalert.com") });
+    }
+    if (method === "DELETE" && pathname.startsWith("/v4/tags/")) {
+      return new Response(null, { status: 204 });
     }
     if (method === "POST" && pathname.startsWith("/v4/sequences/")) {
       return jsonResponse(201, { subscriber: subscriber(createdId, "seq@powalert.com") });
@@ -213,8 +224,8 @@ describe("kit profile mapping", () => {
     assert.equal(profile.fields.pass, "Ikon, Epic");
     assert.equal(profile.fields.home_mountain, "Alta, Snowbird");
     assert.equal(profile.fields.source, "go");
-    assert.equal(profile.fields.home_airport, undefined);
-    assert.equal(profile.fields.japan_interest, undefined);
+    assert.equal(profile.fields.home_airport, "");
+    assert.equal(profile.fields.japan_interest, "");
     assert.equal(profile.fields.ref, undefined);
     assert.equal(profile.firstName, "Pat");
     assert.deepEqual(profile.tagNames, [
@@ -254,7 +265,8 @@ describe("kit profile mapping", () => {
       resortPreference: { skiPass: { Epic: true } },
     });
     assert.equal(profile.fields.zip, "80301");
-    assert.equal(profile.fields.home_airport, undefined);
+    assert.equal(profile.fields.home_airport, "");
+    assert.equal(profile.fields.japan_interest, "");
   });
 
   it("maps utm_source onto the src tag and ref onto the ref field, and ignores contest refCode", () => {
@@ -335,15 +347,144 @@ describe("kit profile mapping", () => {
     assert.equal(profile.tagNames.includes("want-deals"), false);
   });
 
-  it("never applies want-deals", () => {
-    const profile = mapUserToKit({
+  it("applies want-deals only from dealsOptIn", () => {
+    const legacy = mapUserToKit({
       dealsInterest: true,
       wantDeals: true,
+      emailMarketingConsent: true,
       emailSource: "go",
       notificationsActive: { deals: true },
     });
-    assert.equal(profile.wantDeals, false);
-    assert.equal(profile.tagNames.includes("want-deals"), false);
+    assert.equal(legacy.wantDeals, false);
+    assert.equal(legacy.tagNames.includes("want-deals"), false);
+
+    const optedIn = mapUserToKit({
+      email: "pat@powalert.com",
+      dealsOptIn: true,
+      emailMarketingConsent: false,
+    });
+    assert.equal(optedIn.wantDeals, true);
+    assert.ok(optedIn.tagNames.includes("want-deals"));
+
+    const noEmail = mapUserToKit({ dealsOptIn: true, emailMarketingConsent: true });
+    assert.equal(noEmail.wantDeals, false);
+    assert.equal(noEmail.tagNames.includes("want-deals"), false);
+
+    const badEmail = mapUserToKit({ email: "not-an-email", dealsOptIn: true });
+    assert.equal(badEmail.wantDeals, false);
+    assert.equal(badEmail.tagNames.includes("want-deals"), false);
+
+    const optedOut = mapUserToKit({
+      email: "pat@powalert.com",
+      dealsOptIn: false,
+    });
+    assert.equal(optedOut.wantDeals, false);
+    assert.equal(optedOut.tagNames.includes("want-deals"), false);
+
+    assert.deepEqual(resolveDealsOptIn({ requested: true, email: "" }), {
+      write: true,
+      value: false,
+    });
+    assert.deepEqual(resolveDealsOptIn({ requested: true, email: "not-an-email" }), {
+      write: true,
+      value: false,
+    });
+    assert.deepEqual(
+      resolveDealsOptIn({ requested: true, email: "pat@powalert.com" }),
+      { write: true, value: true }
+    );
+    assert.deepEqual(
+      resolveDealsOptIn({ requested: true, email: "pat@powalert.com", emailCleared: true }),
+      { write: true, value: false }
+    );
+    assert.deepEqual(resolveDealsOptIn({ email: "pat@powalert.com", emailCleared: true }), {
+      write: true,
+      value: false,
+    });
+    assert.deepEqual(resolveDealsOptIn({ requested: false, email: "pat@powalert.com" }), {
+      write: true,
+      value: false,
+    });
+
+    const unset = mapUserToKit({});
+    assert.equal(unset.wantDeals, false);
+    assert.equal(unset.tagNames.includes("want-deals"), false);
+  });
+
+  it("maps homeAirport and japanInterest onto Kit fields", () => {
+    const set = mapUserToKit({
+      homeAirport: " nrt ",
+      japanInterest: true,
+      dealsOptIn: true,
+    });
+    assert.equal(set.fields.home_airport, "NRT");
+    assert.equal(set.fields.japan_interest, "yes");
+    assert.equal(KIT_CUSTOM_FIELD_IDS.home_airport, 1459874);
+    assert.equal(KIT_CUSTOM_FIELD_IDS.japan_interest, 1459877);
+    assert.equal(KIT_TAG_IDS["want-deals"], 26974811);
+    assert.ok(MANAGED_REMOVABLE_TAGS.includes("want-deals"));
+
+    const no = mapUserToKit({ japanInterest: false, homeAirport: "" });
+    assert.equal(no.fields.home_airport, "");
+    assert.equal(no.fields.japan_interest, "no");
+
+    const unset = mapUserToKit({});
+    assert.equal(unset.fields.home_airport, "");
+    assert.equal(unset.fields.japan_interest, "");
+
+    const junk = mapUserToKit({ homeAirport: "denver" });
+    assert.equal(junk.fields.home_airport, "");
+  });
+
+  it("normalizes an IATA code and rejects everything else", () => {
+    assert.deepEqual(normalizeHomeAirport(" den "), { ok: true, value: "DEN" });
+    assert.deepEqual(normalizeHomeAirport("sfo"), { ok: true, value: "SFO" });
+    assert.deepEqual(normalizeHomeAirport("   "), { ok: true, value: "" });
+    assert.deepEqual(normalizeHomeAirport(null), { ok: true, value: "" });
+    assert.deepEqual(normalizeHomeAirport(undefined), { ok: true, value: "" });
+    assert.equal(normalizeHomeAirport("DENVER").ok, false);
+    assert.equal(normalizeHomeAirport("AB").ok, false);
+    assert.equal(normalizeHomeAirport("A1B").ok, false);
+    assert.equal(normalizeHomeAirport(123).ok, false);
+
+    const strict = collectProfileFields({
+      homeAirport: "nope",
+      japanInterest: "yes",
+      dealsOptIn: 1,
+    });
+    assert.equal(strict.ok, false);
+    assert.equal(strict.status, 400);
+    assert.match(strict.message, /homeAirport/);
+
+    const badJapan = collectProfileFields({ japanInterest: "yes" });
+    assert.equal(badJapan.ok, false);
+    assert.equal(badJapan.status, 400);
+    assert.match(badJapan.message, /japanInterest/);
+
+    const badDeals = collectProfileFields({ dealsOptIn: "true" });
+    assert.equal(badDeals.ok, false);
+    assert.equal(badDeals.status, 400);
+    assert.match(badDeals.message, /dealsOptIn/);
+
+    const dropped = collectProfileFields(
+      { homeAirport: "DENVER", japanInterest: "yes", dealsOptIn: "true" },
+      { dropInvalid: true }
+    );
+    assert.equal(dropped.ok, true);
+    assert.equal(dropped.fields.homeAirport, "");
+    assert.equal(Object.hasOwn(dropped.fields, "japanInterest"), false);
+    assert.equal(Object.hasOwn(dropped.fields, "dealsOptIn"), false);
+
+    const kept = collectProfileFields({
+      homeAirport: " lax ",
+      japanInterest: false,
+      dealsOptIn: true,
+    });
+    assert.deepEqual(kept.fields, {
+      homeAirport: "LAX",
+      japanInterest: false,
+      dealsOptIn: true,
+    });
   });
 
   it("does not hardcode runtime src tag ids", () => {
@@ -406,8 +547,8 @@ describe("kit sync http", () => {
     assert.equal(create.body.fields.zip, "80202");
     assert.equal(create.body.fields.home_mountain, "Alta, Snowbird");
     assert.equal(create.body.fields.source, "go");
-    assert.equal(create.body.fields.home_airport, undefined);
-    assert.equal(create.body.fields.japan_interest, undefined);
+    assert.equal(create.body.fields.home_airport, "");
+    assert.equal(create.body.fields.japan_interest, "");
     assert.equal(create.headers["X-Kit-Api-Key"], KEY);
     const tagged = calls
       .filter((call) => call.method === "POST" && call.pathname.startsWith("/v4/tags/"))
@@ -421,6 +562,87 @@ describe("kit sync http", () => {
     assert.equal(calls.some((call) => call.pathname.includes("/sequences")), false);
     assert.equal(calls.some((call) => call.pathname.includes("/forms")), false);
     assert.equal(welcomeSequenceEnabled(), false);
+  });
+
+  it("adds want-deals and removes it with the v4 delete when dealsOptIn flips", async () => {
+    process.env.KIT_API_KEY = KEY;
+    delete process.env.KIT_WELCOME_SEQUENCE_ENABLED;
+    const addCalls = installHappyKit();
+    await syncUserToKit(
+      {
+        user: {
+          ...baseUser,
+          homeAirport: "den",
+          japanInterest: true,
+          dealsOptIn: true,
+          emailMarketingConsent: false,
+        },
+        previousEmail: "",
+        userId: baseUser._id,
+      },
+      syncOptions()
+    );
+    const create = addCalls.find(
+      (call) => call.method === "POST" && call.pathname === "/v4/subscribers"
+    );
+    assert.equal(create.body.fields.home_airport, "DEN");
+    assert.equal(create.body.fields.japan_interest, "yes");
+    assert.ok(
+      addCalls.some(
+        (call) =>
+          call.method === "POST" &&
+          call.pathname === "/v4/tags/26974811/subscribers/10"
+      )
+    );
+    assert.equal(
+      addCalls.some((call) => call.method === "DELETE"),
+      false
+    );
+    assert.equal(addCalls.some((call) => call.pathname.includes("/sequences")), false);
+    assert.equal(addCalls.some((call) => call.pathname.includes("/broadcasts")), false);
+
+    const removeCalls = installHappyKit({
+      existingTagIds: [KIT_TAG_IDS["want-deals"], KIT_TAG_IDS["pass-ikon"]],
+    });
+    await syncUserToKit(
+      {
+        user: {
+          ...baseUser,
+          homeAirport: "",
+          japanInterest: false,
+          dealsOptIn: false,
+        },
+        previousEmail: "",
+        userId: baseUser._id,
+      },
+      syncOptions()
+    );
+    assert.ok(
+      removeCalls.some(
+        (call) =>
+          call.method === "DELETE" &&
+          call.pathname === "/v4/tags/26974811/subscribers/10"
+      )
+    );
+    assert.equal(
+      removeCalls.some(
+        (call) => call.method === "POST" && call.pathname.includes("/26974811/")
+      ),
+      false
+    );
+    assert.equal(
+      removeCalls.some(
+        (call) =>
+          call.method === "DELETE" && call.pathname.includes("/26974793/")
+      ),
+      false
+    );
+    const cleared = removeCalls.find(
+      (call) => call.method === "POST" && call.pathname === "/v4/subscribers"
+    );
+    assert.equal(cleared.body.fields.home_airport, "");
+    assert.equal(cleared.body.fields.japan_interest, "no");
+    assert.equal(removeCalls.some((call) => call.pathname.includes("/sequences")), false);
   });
 
   it("makes no sequence call when the welcome flag is off", async () => {
@@ -539,6 +761,46 @@ describe("kit sync http", () => {
       calls.some((call) => call.method === "POST" && call.pathname === "/v4/subscribers"),
       false
     );
+    const removedAt = calls.findIndex(
+      (call) =>
+        call.method === "DELETE" &&
+        call.pathname === "/v4/tags/26974811/subscribers/7"
+    );
+    const unsubscribedAt = calls.findIndex(
+      (call) => call.pathname === "/v4/subscribers/7/unsubscribe"
+    );
+    assert.ok(removedAt >= 0);
+    assert.ok(unsubscribedAt > removedAt);
+    assert.equal(calls.some((call) => call.pathname.includes("/sequences")), false);
+    assert.equal(calls.some((call) => call.pathname.includes("/broadcasts")), false);
+  });
+
+  it("does not tag want-deals when dealsOptIn is true and the email is missing", async () => {
+    process.env.KIT_API_KEY = KEY;
+    delete process.env.KIT_WELCOME_SEQUENCE_ENABLED;
+    const calls = installHappyKit();
+    const missing = await syncUserToKit(
+      {
+        user: { ...baseUser, email: "", dealsOptIn: true },
+        previousEmail: "",
+        userId: baseUser._id,
+      },
+      syncOptions()
+    );
+    assert.equal(missing.ok, true);
+    assert.equal(missing.plan.type, "noop");
+    assert.equal(calls.length, 0);
+
+    const invalid = await syncUserToKit(
+      {
+        user: { ...baseUser, email: "not-an-email", dealsOptIn: true },
+        previousEmail: "",
+        userId: baseUser._id,
+      },
+      syncOptions()
+    );
+    assert.equal(invalid.plan.type, "skip");
+    assert.equal(calls.some((call) => String(call.pathname).includes("26974811")), false);
     assert.equal(calls.some((call) => call.pathname.includes("/sequences")), false);
   });
 
@@ -676,13 +938,20 @@ describe("kit sync http", () => {
 
 describe("kit backfill dry-run", () => {
   const users = [
-    baseUser,
+    {
+      ...baseUser,
+      homeAirport: " den ",
+      japanInterest: false,
+      dealsOptIn: false,
+    },
     {
       _id: "64b000000000000000000002",
       name: "Sam",
       email: "sam@powalert.com",
       emailSource: "linkedin",
       utm_source: "summer",
+      homeAirport: "TOKYO",
+      japanInterest: true,
       resortPreference: { skiPass: {}, resorts: [] },
     },
     {
@@ -690,6 +959,9 @@ describe("kit backfill dry-run", () => {
       name: "Bad",
       email: "not-an-email",
       emailSource: "go",
+      homeAirport: "DEN",
+      japanInterest: true,
+      dealsOptIn: true,
     },
     {
       _id: "64b000000000000000000004",
@@ -697,9 +969,20 @@ describe("kit backfill dry-run", () => {
       email: "dee@powalert.com",
       emailSource: "newsletter",
       dealsInterest: true,
+      homeAirport: "HND",
+      japanInterest: false,
+      dealsOptIn: true,
       resortPreference: {
         skiPass: { Epic: true, MC: true },
       },
+    },
+    {
+      _id: "64b000000000000000000005",
+      name: "NoMail",
+      email: "",
+      dealsOptIn: true,
+      japanInterest: true,
+      homeAirport: "DEN",
     },
   ];
 
@@ -708,9 +991,21 @@ describe("kit backfill dry-run", () => {
     assert.equal(summary.totalWithEmail, 4);
     assert.equal(summary.invalidEmails, 1);
     assert.equal(summary.wouldUpsert, 3);
-    assert.equal(summary.wouldSkip, 1);
+    assert.equal(summary.wouldSkip, 2);
     assert.equal(summary.wouldUnsubscribe, 0);
-    assert.equal(summary.wantDeals, 0);
+    assert.equal(summary.homeAirportSet, 2);
+    assert.equal(summary.japanInterestTrue, 1);
+    assert.equal(summary.wantDeals, 1);
+    const unaddressed = summarizeKitBackfill([
+      { email: "", dealsOptIn: true },
+      { dealsOptIn: true },
+      { email: "not-an-email", dealsOptIn: true },
+    ]);
+    assert.equal(unaddressed.wantDeals, 0);
+    assert.equal(
+      summarizeKitBackfill([{ email: "dee@powalert.com", dealsOptIn: true }]).wantDeals,
+      1
+    );
     assert.equal(summary.noRecognisedSrc, 1);
     assert.equal(summary.passTags["pass-ikon"], 1);
     assert.equal(summary.passTags["pass-epic"], 2);
@@ -724,7 +1019,9 @@ describe("kit backfill dry-run", () => {
     assert.equal(summary.sources.newsletter, 1);
     const report = formatBackfillReport(summary);
     assert.match(report, /Kit backfill dry-run/);
-    assert.match(report, /want-deals: 0/);
+    assert.match(report, /home_airport set: 2/);
+    assert.match(report, /japan_interest true: 1/);
+    assert.match(report, /want-deals: 1/);
     assert.match(report, /no recognised src: 1/);
     assert.equal(maskEmail("pat@powalert.com"), "p***@p***.com");
   });

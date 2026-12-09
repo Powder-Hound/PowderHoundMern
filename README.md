@@ -21,7 +21,15 @@ Environment:
 
 When none of those, and `emailSource`, names a known source (`go`, `linkedin`, `tiktok`, `instagram`, `x`, `facebook`, `calendar`, `optimizer`, `forecast-page`), the server stores `signupSource: "go"` because `/go` is the only signup UI. `emailSource` is not overwritten. `signupSource` is how a later backfill can tell the row came through create. Older rows without `signupSource` are not tagged `src-go`.
 
-`scripts/kitBackfill.js` is dry-run by default. It reads users with an email and prints counts. Dry-run makes no Kit calls. `want-deals` stays 0: the user model has no deals preference, so that tag is never applied.
+`POST /api/auth/signup`, `PUT /api/users/:id`, and `PATCH /api/users/:id/preferences` also accept these optional keys. `GET /api/users/:id` returns them on the user:
+
+- `homeAirport` — 3-letter IATA code. Trimmed and uppercased. Must match `^[A-Z]{3}$`. Preferences and user update return 400 for any other value. Signup drops an invalid value and still returns 201.
+- `japanInterest` — boolean. Omitted when unset. Kit `japan_interest` is `yes`, `no`, or empty.
+- `dealsOptIn` — boolean. Defaults to false when unset. Stored and tagged only when the user has a valid email; `true` with no valid email is stored as false. Clearing the email sets it false and removes Kit tag `want-deals` (26974811). The address is still unsubscribed in Kit.
+
+`emailMarketingConsent` is unchanged and is not a deals opt-in. Kit `home_airport` (field id 1459874) is `homeAirport`. Kit `japan_interest` (field id 1459877) is the yes/no value above. The welcome sequence stays off.
+
+`scripts/kitBackfill.js` is dry-run by default. It reads users with an email and prints counts, including `home_airport set`, `japan_interest true`, and `want-deals`. Dry-run makes no Kit calls.
 
 ```
 node scripts/kitBackfill.js

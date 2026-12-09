@@ -1,9 +1,10 @@
 /**
  * Map a PowAlert user onto Kit custom fields and tags.
- * home_airport and japan_interest have no source and stay unset.
  * signupSource is written only by POST /auth/signup. emailSource is separate.
  * refCode is the contest code (unmerged #49), not /go attribution, and is ignored.
- * want-deals is never applied: the user model has no deals preference.
+ * home_airport and japan_interest come from the optional user fields.
+ * want-deals is applied only when dealsOptIn is true and the email is valid.
+ * Clearing the email stores dealsOptIn false. emailMarketingConsent is not read.
  */
 
 import { isValidEmail, normalizeEmail } from "./email.js";
@@ -17,6 +18,12 @@ export const KIT_TAG_IDS = {
   "src-go": 26974800,
   "want-powder-brief": 26974810,
   "want-deals": 26974811,
+};
+
+/** Kit custom field ids. Payloads use the field key, not the id. */
+export const KIT_CUSTOM_FIELD_IDS = {
+  home_airport: 1459874,
+  japan_interest: 1459877,
 };
 
 /** Resolved at runtime from GET /v4/tags. Ids are not hardcoded. */
@@ -39,6 +46,7 @@ export const MANAGED_REMOVABLE_TAGS = [
   "pass-none",
   "src-go",
   ...RUNTIME_SRC_TAG_NAMES,
+  "want-deals",
 ];
 
 const PASS_LABEL = {
@@ -212,9 +220,100 @@ export function srcTagsFor(user = {}) {
   return [...tags];
 }
 
-/** No deals preference exists on the user. The tag is never applied. */
-export function wantsDeals() {
-  return false;
+const IATA_CODE = /^[A-Z]{3}$/;
+
+/**
+ * Trim and uppercase, then accept only /^[A-Z]{3}$/.
+ * Empty and null are a clear. Anything else is invalid.
+ */
+export function normalizeHomeAirport(value) {
+  if (value == null) return { ok: true, value: "" };
+  if (typeof value !== "string") return { ok: false, value: "" };
+  const normalized = value.trim().toUpperCase();
+  if (normalized === "") return { ok: true, value: "" };
+  if (!IATA_CODE.test(normalized)) return { ok: false, value: "" };
+  return { ok: true, value: normalized };
+}
+
+/** Real booleans only. "true" / 1 / "yes" are rejected so they are not cast. */
+export function readOptionalBoolean(value) {
+  if (typeof value === "boolean") return { ok: true, value };
+  return { ok: false };
+}
+
+/**
+ * Pull homeAirport, japanInterest, and dealsOptIn off a request body.
+ * dropInvalid is the signup path: bad airport becomes "" and bad booleans are omitted.
+ * The strict path returns 400 and writes nothing.
+ */
+export function collectProfileFields(body = {}, { dropInvalid = false } = {}) {
+  const fields = {};
+  const source = body && typeof body === "object" ? body : {};
+
+  if (Object.prototype.hasOwnProperty.call(source, "homeAirport")) {
+    const airport = normalizeHomeAirport(source.homeAirport);
+    if (!airport.ok) {
+      if (!dropInvalid) {
+        return {
+          ok: false,
+          status: 400,
+          message: "homeAirport must be a 3-letter IATA code",
+        };
+      }
+      fields.homeAirport = "";
+    } else {
+      fields.homeAirport = airport.value;
+    }
+  }
+
+  for (const key of ["japanInterest", "dealsOptIn"]) {
+    if (!Object.prototype.hasOwnProperty.call(source, key)) continue;
+    const parsed = readOptionalBoolean(source[key]);
+    if (!parsed.ok) {
+      if (!dropInvalid) {
+        return {
+          ok: false,
+          status: 400,
+          message: `${key} must be a boolean`,
+        };
+      }
+      continue;
+    }
+    fields[key] = parsed.value;
+  }
+
+  return { ok: true, fields };
+}
+
+export function homeAirportField(user = {}) {
+  if (user.homeAirport == null || user.homeAirport === "") return "";
+  const parsed = normalizeHomeAirport(user.homeAirport);
+  return parsed.ok ? parsed.value : "";
+}
+
+/** 'yes' / 'no' / '' when the boolean was never set. */
+export function japanInterestField(user = {}) {
+  if (user.japanInterest === true) return "yes";
+  if (user.japanInterest === false) return "no";
+  return "";
+}
+
+/** Tag want-deals only when dealsOptIn is true and the address is a valid email. */
+export function wantsDeals(user = {}) {
+  return user?.dealsOptIn === true && isValidEmail(user?.email);
+}
+
+/**
+ * Persist dealsOptIn only alongside a valid email.
+ * An explicit true with no valid email is stored as false.
+ * Clearing the email forces false even when the key was omitted.
+ * Never throws.
+ */
+export function resolveDealsOptIn({ requested, email, emailCleared = false } = {}) {
+  if (emailCleared) return { write: true, value: false };
+  if (requested !== true && requested !== false) return { write: false };
+  if (requested === true && !isValidEmail(email)) return { write: true, value: false };
+  return { write: true, value: requested };
 }
 
 export function mapUserToKit(user = {}, namesById = new Map()) {
@@ -231,13 +330,16 @@ export function mapUserToKit(user = {}, namesById = new Map()) {
   if (source) fields.source = source;
   const ref = refFromUser(user);
   if (ref) fields.ref = ref;
+  fields.home_airport = homeAirportField(user);
+  fields.japan_interest = japanInterestField(user);
 
   const tagNames = passes.length
     ? passes.map((key) => PASS_TAG[key])
     : ["pass-none"];
   tagNames.push(...srcTagsFor(user));
   tagNames.push("want-powder-brief");
-  const deals = wantsDeals();
+  const deals = wantsDeals(user);
+  if (deals) tagNames.push("want-deals");
 
   return {
     fields,
@@ -283,6 +385,8 @@ export function summarizeKitBackfill(users = []) {
     wouldSkip: 0,
     wouldUnsubscribe: 0,
     wantDeals: 0,
+    homeAirportSet: 0,
+    japanInterestTrue: 0,
     noRecognisedSrc: 0,
     passTags: {
       "pass-ikon": 0,
@@ -322,7 +426,11 @@ export function summarizeKitBackfill(users = []) {
     }
     const sourceKey = profile.fields.source || "(empty)";
     summary.sources[sourceKey] = (summary.sources[sourceKey] || 0) + 1;
-    if (profile.wantDeals) summary.wantDeals += 1;
+    if (profile.fields.home_airport) summary.homeAirportSet += 1;
+    if (profile.fields.japan_interest === "yes") summary.japanInterestTrue += 1;
+    // want-deals counts only a valid email. wantsDeals() is false without one,
+    // and rows with no address are skipped before this line.
+    if (isValidEmail(email) && profile.wantDeals) summary.wantDeals += 1;
   }
 
   return summary;
@@ -336,6 +444,8 @@ export function formatBackfillReport(summary, { write = false } = {}) {
     `would upsert: ${summary.wouldUpsert}`,
     `would skip: ${summary.wouldSkip}`,
     `would unsubscribe: ${summary.wouldUnsubscribe}`,
+    `home_airport set: ${summary.homeAirportSet ?? 0}`,
+    `japan_interest true: ${summary.japanInterestTrue ?? 0}`,
     `want-deals: ${summary.wantDeals}`,
     `no recognised src: ${summary.noRecognisedSrc}`,
     "pass tags:",

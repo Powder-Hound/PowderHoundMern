@@ -46,6 +46,14 @@ const authRouter = express.Router();
  *                 type: string
  *               email:
  *                 type: string
+ *               homeAirport:
+ *                 type: string
+ *                 description: Optional 3-letter IATA code. Invalid values are dropped and do not fail signup.
+ *               japanInterest:
+ *                 type: boolean
+ *               dealsOptIn:
+ *                 type: boolean
+ *                 description: Optional. Defaults to false. Separate from emailMarketingConsent.
  *     responses:
  *       201:
  *         description: User created successfully
