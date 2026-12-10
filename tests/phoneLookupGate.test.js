@@ -129,6 +129,25 @@ describe("validatePhoneNumber handler (mocked Lookup, no SMS)", () => {
     assert.equal(res.body.lookupErrorStatus, 404);
   });
 
+  it("stops waiting when Lookup exceeds the budget and still allows send", async () => {
+    const handler = createValidatePhoneNumber(
+      () => new Promise(() => {}),
+      30
+    );
+    const res = mockRes();
+    const started = Date.now();
+
+    await handler({ body: { phoneNumber: "7205550100" } }, res);
+
+    assert.ok(Date.now() - started < 500);
+    assert.equal(res.statusCode, 200);
+    assert.equal(res.body.valid, true);
+    assert.equal(res.body.phoneNumber, "+17205550100");
+    assert.equal(res.body.lookupValid, false);
+    assert.equal(res.body.lookupErrorCode, "lookup_timeout");
+    assert.match(res.body.warning, /unavailable/i);
+  });
+
   it("does not call Lookup for a non-US-shaped number", async () => {
     let called = false;
     const handler = createValidatePhoneNumber(async () => {
