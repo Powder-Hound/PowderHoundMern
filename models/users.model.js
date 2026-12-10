@@ -117,6 +117,9 @@ const userSchema = new mongoose.Schema(
         Epic: { type: Boolean, default: false },
         Indy: { type: Boolean, default: false },
         MountainCollective: { type: Boolean, default: false },
+        // Explicit "no season pass". Not a pass product: CRM pass filters stay
+        // Epic/Ikon/Indy/MountainCollective, and storm SMS reads followed resort ids.
+        NoPass: { type: Boolean, default: false },
       },
       resorts: [
         {
