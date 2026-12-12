@@ -12,6 +12,7 @@ The pilot catalog and pending lodging seed cover 14 resorts, including Loveland 
 | `CHASE_ENGINE_ENABLED` | off | Exact value `true` adds the Chase context endpoint when the trip planner is enabled. |
 | `DUFFEL_MODE` | off | `mock` serves fixture stays. `test` requires a server-side `duffel_test_` token and serves a 503 stub. |
 | `LODGING_LINKS_LIVE` | off | Exact value `true` allows approved planner URLs. |
+| `CHASE_AFFILIATE_LIVE` | off | Exact value `true` enables approved Chase handoffs under the planner and Chase gates. |
 | `VITE_TRIP_PLANNER` | off | Controls the planner UI in the client. |
 | `VITE_TRIP_PLANNER_FIXTURES` | off | Client value `1` replays bundled backend plans. |
 | `VITE_TRIP_PLANNER_MOCK_STAYS` | off | Client value `1` shows sandbox stays when the server or fixture offers them. |
@@ -98,3 +99,34 @@ The isolated publication function takes a qualifying notification or storm-state
 Existing `/go?from=share&hill=…` share arrivals, `/go?resort=…&storm=…` or `day=…` storm arrivals, and dashboard resort entries have enough context to support a future server-issued `alertRef` handoff when an eligible storm is known. Their current parameters provide selection hints. The Phase 1 client does not issue or consume Chase references. Forecast signup links with `passes` and `hills`, optimizer preference handoffs, and plain `/go` arrivals have no storm capability. A known pilot resort can seed the picker.
 
 The current storm SMS formatter links to the generic `https://powalert.com/dashboard` URL. A context-free SMS arrival that continues to GO falls back to the normal view or storm picker. Exact SMS one-click attribution is **UNKNOWN**. SMS delivery and copy are unchanged.
+
+## Chase partner approvals and attribution
+
+`CHASE_AFFILIATE_LIVE` defaults off. The redirect also requires `TRIP_PLANNER_ENABLED` and `CHASE_ENGINE_ENABLED`, with `LODGING_LINKS_LIVE` additionally required for lodging. Each flag requires the exact value `true`. Signing requires `CHASE_AFFILIATE_SIGNING_KEY` (a random 32-byte key encoded as 64 lowercase hexadecimal characters) and `CHASE_AFFILIATE_ENVIRONMENT` (a deployment identifier). Use separate signing keys and environment identifiers for each deployment. Rotating the key invalidates all outstanding handles.
+
+Phase 1 approvals still use the resort slug and the existing approval command. The optional `chase` approval on a lodging row has its own exact destination and revision. Gear and referral approvals use `chaseAffiliateOffers`. No partner configuration ships with the backend. Run the Chase lodging validation offline with an approval file under your control.
+
+```sh
+node scripts/approve-trip-lodging.js --resort snowbird --approved-by Colin \
+  --chase-approval /path/to/approval.json
+```
+
+Supply `partner`, `network`, `placement`, `market`, `environment`, a positive integer `revision`, private `evidence` documenting the approval and parameter policy, and a future ISO timestamp `expiresAt`. Also supply the exact minted `url`, its exact `allowedHosts`, explicit `redirectAllowed: true`, and the approved `retentionDays` for the click collection. Use `subIdMode: "aggregate"` for an exact URL handoff without a sub-ID. Use `subIdMode: "query"` with `subIdField` only when the partner has documented the exact parameter. Keep approvals inert when redirect permission is unknown. The same local `--apply --uri` option writes the Chase scope separately from Phase 1. Each applied revision must increase and rotates the opaque offer ID. Retire or revoke the approval to prevent redemption. Production promotion and index setup require separately authorized operations. Before activation create the declared offer lookup indexes and the `chaseAffiliateClicks.expiresAt` TTL index.
+
+`mintAffiliateAction` is the server-side boundary for a future first-party review. It binds an approved offer to its deployment, market, placement and revision for up to five minutes. `GET /api/trips/chase/out/:action` requires same-origin, user-activated document navigation using Fetch Metadata headers. It rechecks the current approval and exact HTTPS host, records a minimal click, and returns a noncacheable 302 with a no-referrer policy. Invalid or expired handles, stale or revoked approvals, fixture and seed records, and storage failures return 404. The client can keep using direct resort checks. A query-mode destination receives only the generated `pa2_` sub-ID in the approved field, with the original URL otherwise preserved. Partner redirects, query parameters, account-level permissions and payout terms remain **UNKNOWN** pending written approval. Before activation, configure access logs to omit the redirect capability path.
+
+### Import partner commissions
+
+Normalize an approved manual export to UTF-8 CSV with this header.
+
+```csv
+partner,network,event_id,order_id,sub_id,currency,status,amount_minor
+```
+
+Use the configured partner and network keys, the transaction or adjustment ID for `event_id`, and an uppercase three-letter currency code. Use integer minor units in that currency and a status of `pending`, `completed`, `reversed` or `paid`. The importer makes reversals negative and reports net completed and paid amounts after reversals per currency, with pending separate. Normalize overlapping status snapshots to a single current contribution per transaction before import so the report does not count the same commission twice. Distinct adjustments need distinct event IDs. With no event ID, deduplication falls back to order ID plus status, or click sub-ID plus status when no order ID is available.
+
+```sh
+node scripts/import-chase-commissions.js --file /path/to/report.csv
+```
+
+Dry run validates the report and computes totals without opening Mongo or looking up clicks. Add `--apply --uri mongodb://127.0.0.1:27017/powalert_local` for local persist and reconciliation. Apply joins by documented sub-ID, partner and network within click retention. Missing and unmatched sub-IDs are stored with quarantine states and contribute to aggregate totals only. Re-importing the same event leaves its stored attribution and amount intact. A different row with the same event identity raises a conflict. Totals printed by the CLI describe the supplied report.

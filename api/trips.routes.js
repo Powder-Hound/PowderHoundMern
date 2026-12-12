@@ -10,6 +10,8 @@ import { assertNoLiveDuffelToken, isSyntheticGuest, MockDuffelStaysAdapter,
   StayError, TestDuffelStaysAdapter } from '../services/trips/duffel.js';
 import { publicLodgingLinks } from '../services/trips/lodging.js';
 import { readLodgingRows } from '../models/tripLodgingLink.model.js';
+import { chaseAffiliateStore } from '../models/chaseAffiliate.model.js';
+import { affiliateEnabled, resolveAffiliateAction } from '../services/trips/chase/affiliate.js';
 import { buildChasePlan } from '../services/trips/chase/plan.js';
 import { planTrip } from '../services/trips/planner.js';
 import { chaseStormStore } from '../models/chaseStorm.model.js';
@@ -157,6 +159,7 @@ const crewCreateRules = [...planRules, ...chasePlanRules, (req, res, next) => {
 
 export function mountTripPlanner(app, env, {
   now = Date.now, loadLodging = readLodgingRows, stormStore = chaseStormStore, crewStore = chaseCrewStore,
+  affiliateStore = chaseAffiliateStore,
 } = {}) {
   assertNoLiveDuffelToken(env);
 
@@ -185,6 +188,26 @@ export function mountTripPlanner(app, env, {
     now, store: crewStore, createRules: crewCreateRules, buildPlan, limiter: createTripLimiter,
   });
   if (env.TRIP_PLANNER_ENABLED !== 'true') return;
+
+  const denyAffiliate = (_req, res) => res.status(404).end();
+  app.get('/api/trips/chase/out/:action', (req, res, next) => {
+    res.set('Cache-Control', 'no-store').set('Referrer-Policy', 'no-referrer');
+    if (!affiliateEnabled(env) || (req.params.action.startsWith('l.') && env.LODGING_LINKS_LIVE !== 'true') ||
+        req.method !== 'GET' || req.get('Sec-Fetch-User') !== '?1' ||
+        req.get('Sec-Fetch-Mode') !== 'navigate' || req.get('Sec-Fetch-Dest') !== 'document' ||
+        req.get('Sec-Fetch-Site') !== 'same-origin' || req.get('Purpose') || req.get('Sec-Purpose')) {
+      return denyAffiliate(req, res);
+    }
+    return next();
+  }, createTripLimiter(now), async (req, res) => {
+    try {
+      const location = await resolveAffiliateAction(req.params.action, { env, store: affiliateStore, now });
+      if (location) return res.status(302).set('Location', location).end();
+    } catch {
+      // Keep partner details out of errors and fail closed when attribution storage is unavailable.
+    }
+    return denyAffiliate(req, res);
+  });
 
   const mode = env.DUFFEL_MODE;
   const adapter = mode === 'mock' ? new MockDuffelStaysAdapter({ now }) :
