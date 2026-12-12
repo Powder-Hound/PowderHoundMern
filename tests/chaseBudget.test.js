@@ -240,6 +240,8 @@ test('Chase has exactly one network call inside the explicit Responses adapter',
     if (!/\.[cm]?js$/.test(file)) continue;
     inspect(parse(await readFile(new URL(file, directory), 'utf8'), { sourceType: 'module' }), file);
   }
+  const sweep = new URL('../scripts/run-chase-pregen.js', import.meta.url);
+  inspect(parse(await readFile(sweep, 'utf8'), { sourceType: 'module' }), 'run-chase-pregen.js');
   assert.equal(adapterCalls, 1);
 });
 

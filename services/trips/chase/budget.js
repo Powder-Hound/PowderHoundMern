@@ -126,7 +126,7 @@ export function createChaseBudget({ store, orgId, projectId, env = process.env,
 
   async function reserve(request) {
     const { jobId, stormKey, actorKey, ipHash, model, tier, inputTokens,
-      extraMicros = 0, kind, approved, speculative, probeId } = request;
+      extraMicros = 0, kind, approved, speculative, probeId, maxReserveMicros, batchId } = request;
     const config = readBudgetEnv(env);
     if (!allowedMode(config, request)) return denied('disabled');
     if (![jobId, stormKey, actorKey, model, tier].every(identifier) ||
@@ -150,6 +150,9 @@ export function createChaseBudget({ store, orgId, projectId, env = process.env,
       inputTokens: rate.maxInputTokens, cachedTokens: 0, outputTokens: 600, extraMicros,
     });
     if (!estimatedMicros) return denied('invalid_estimate');
+    if (maxReserveMicros !== undefined && (!whole(maxReserveMicros) || estimatedMicros > maxReserveMicros)) {
+      return denied('sweep_cap');
+    }
 
     const poolId = counter('pool');
     const monthId = counter('month', month);
@@ -161,7 +164,7 @@ export function createChaseBudget({ store, orgId, projectId, env = process.env,
     if (kind === 'pregen') spendCaps.push([counter('pregen', month), limits.pregen, 'pregen']);
     const job = {
       ...(settings.circuitOpen && { probeId }),
-      jobId, kind, approved: approved === true, speculative: speculative === true || kind === 'pregen',
+      jobId, kind, ...(batchId && { batchId }), approved: approved === true, speculative: speculative === true || kind === 'pregen',
       model, tier, rate, estimatedMicros, status: 'reserved', reservedAt: at.toISOString(),
       spendIds: spendCaps.map(([id]) => id), month, day, extraMicros, inputTokens, maxOutputTokens: 600,
     };
@@ -234,7 +237,9 @@ export function createChaseBudget({ store, orgId, projectId, env = process.env,
     return atomic(async (tx) => {
       const id = jobKey(jobId);
       const job = await tx.getJob(id);
-      if (!job) return denied('missing_job');
+      if (!job || (resolution.batchId !== undefined && job.batchId !== resolution.batchId)) {
+        return denied('missing_job');
+      }
       const { usage, providerRequestId, confirmedRejected = false } = resolution;
       const status = usage ? 'settled' : 'released';
       if (job.status === status) return { applied: false, job };
