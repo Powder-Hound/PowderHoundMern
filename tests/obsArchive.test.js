@@ -1,3 +1,4 @@
+import { memoryHttp } from "./helpers/memoryHttp.js";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -50,14 +51,6 @@ function closeInches(actual, expected, label) {
     Math.abs(actual - expected) <= 0.1,
     `${label}: ${actual} vs ${expected}`
   );
-}
-
-function listen(app) {
-  return new Promise((resolve, reject) => {
-    const server = app.listen(0, "127.0.0.1");
-    server.once("listening", () => resolve(server));
-    server.once("error", reject);
-  });
 }
 
 describe("pilot observations match accuracy.sqlite for 5–28 Nov", () => {
@@ -507,26 +500,20 @@ describe("admin observation read", () => {
         }];
       },
     }));
-    const server = await listen(app);
-    try {
-      const missing = await fetch(`http://127.0.0.1:${server.address().port}/api/archive/obs`);
-      assert.equal(missing.status, 400);
-      const response = await fetch(
-        `http://127.0.0.1:${server.address().port}/api/archive/obs?resortId=66eb1b97cbd1c8aacee63a6f&from=2026-11-05&to=2026-11-28`
-      );
-      const body = await response.json();
-      assert.equal(response.status, 200);
-      assert.equal(body.count, 1);
-      assert.equal(body.data[0].newSnowIn, 0);
-      assert.equal(body.data[0].wteqIn, 0);
-      assert.equal(body.data[0].fetchedAt, "2026-11-28T14:00:00.000Z");
-      assert.equal(body.from, "2026-11-05");
-      assert.equal(body.to, "2026-11-28");
-    } finally {
-      await new Promise((resolve, reject) => {
-        server.close((err) => (err ? reject(err) : resolve()));
-      });
-    }
+    const send = memoryHttp(app);
+    const missing = await send(`/api/archive/obs`);
+    assert.equal(missing.status, 400);
+    const response = await send(
+      `/api/archive/obs?resortId=66eb1b97cbd1c8aacee63a6f&from=2026-11-05&to=2026-11-28`
+    );
+    const body = await response.json();
+    assert.equal(response.status, 200);
+    assert.equal(body.count, 1);
+    assert.equal(body.data[0].newSnowIn, 0);
+    assert.equal(body.data[0].wteqIn, 0);
+    assert.equal(body.data[0].fetchedAt, "2026-11-28T14:00:00.000Z");
+    assert.equal(body.from, "2026-11-05");
+    assert.equal(body.to, "2026-11-28");
   });
 });
 

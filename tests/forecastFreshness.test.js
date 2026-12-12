@@ -1,3 +1,4 @@
+import { memoryHttp } from "./helpers/memoryHttp.js";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -52,14 +53,6 @@ function debounceStore(seed = []) {
       saved.set(condition, dayKey);
     },
   };
-}
-
-function listen(app) {
-  return new Promise((resolve, reject) => {
-    const server = app.listen(0, "127.0.0.1");
-    server.once("listening", () => resolve(server));
-    server.once("error", reject);
-  });
 }
 
 describe("forecast ingest counting", () => {
@@ -515,32 +508,25 @@ describe("GET /api/health/forecast-freshness", () => {
       })
     );
 
-    const server = await listen(app);
-    try {
-      const { port } = server.address();
-      const url = `http://127.0.0.1:${port}/api/health/forecast-freshness`;
-      const first = await fetch(url);
-      const body = await first.json();
-      const second = await fetch(url);
-      const limited = await second.json();
+    const send = memoryHttp(app);
+    const url = `/api/health/forecast-freshness`;
+    const first = await send(url);
+    const body = await first.json();
+    const second = await send(url);
+    const limited = await second.json();
 
-      assert.equal(first.status, 200);
-      assert.equal(body.ok, true);
-      assert.equal(body.staleCount, 0);
-      assert.equal(body.lastRun.total, 326);
-      assert.equal(body.lastRun.failed, 0);
-      assert.equal(reportCalls, 1);
-      assert.equal(second.status, 429);
-      assert.equal(limited.ok, false);
-      assert.equal(limited.error, "rate_limited");
-      assert.ok(second.headers.get("retry-after"));
-      assertNoSecrets(body);
-      assertNoSecrets(limited);
-    } finally {
-      await new Promise((resolve, reject) => {
-        server.close((err) => (err ? reject(err) : resolve()));
-      });
-    }
+    assert.equal(first.status, 200);
+    assert.equal(body.ok, true);
+    assert.equal(body.staleCount, 0);
+    assert.equal(body.lastRun.total, 326);
+    assert.equal(body.lastRun.failed, 0);
+    assert.equal(reportCalls, 1);
+    assert.equal(second.status, 429);
+    assert.equal(limited.ok, false);
+    assert.equal(limited.error, "rate_limited");
+    assert.ok(second.headers.get("retry-after"));
+    assertNoSecrets(body);
+    assertNoSecrets(limited);
   });
 
   it("hides checker failures instead of echoing the request URL", async () => {
@@ -557,11 +543,10 @@ describe("GET /api/health/forecast-freshness", () => {
         limit: () => ({ ok: true }),
       })
     );
-    const server = await listen(app);
+    const send = memoryHttp(app);
     try {
-      const { port } = server.address();
-      const response = await fetch(
-        `http://127.0.0.1:${port}/api/health/forecast-freshness`
+      const response = await send(
+        `/api/health/forecast-freshness`
       );
       const body = await response.json();
       assert.equal(response.status, 500);
@@ -570,9 +555,6 @@ describe("GET /api/health/forecast-freshness", () => {
       assertNoSecrets(logs.join("\n"));
     } finally {
       console.error = original;
-      await new Promise((resolve, reject) => {
-        server.close((err) => (err ? reject(err) : resolve()));
-      });
     }
   });
 

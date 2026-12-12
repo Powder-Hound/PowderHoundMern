@@ -1,0 +1,86 @@
+[
+  {
+    "resortSlug": "alta",
+    "brand": "Expedia",
+    "status": "pending-remint",
+    "url": null
+  },
+  {
+    "resortSlug": "snowbird",
+    "brand": "Expedia",
+    "status": "pending-remint",
+    "url": null
+  },
+  {
+    "resortSlug": "brighton",
+    "brand": "Expedia",
+    "status": "pending-remint",
+    "url": null
+  },
+  {
+    "resortSlug": "solitude",
+    "brand": "Expedia",
+    "status": "pending-remint",
+    "url": null
+  },
+  {
+    "resortSlug": "park-city",
+    "brand": "Expedia",
+    "status": "pending-remint",
+    "url": null
+  },
+  {
+    "resortSlug": "breckenridge",
+    "brand": "Expedia",
+    "status": "pending-remint",
+    "url": null
+  },
+  {
+    "resortSlug": "keystone",
+    "brand": "Expedia",
+    "status": "pending-remint",
+    "url": null
+  },
+  {
+    "resortSlug": "arapahoe-basin",
+    "brand": "Expedia",
+    "status": "pending-remint",
+    "url": null
+  },
+  {
+    "resortSlug": "copper",
+    "brand": "Expedia",
+    "status": "pending-remint",
+    "url": null
+  },
+  {
+    "resortSlug": "vail",
+    "brand": "Expedia",
+    "status": "pending-remint",
+    "url": null
+  },
+  {
+    "resortSlug": "loveland",
+    "brand": "Expedia",
+    "status": "pending-remint",
+    "url": null
+  },
+  {
+    "resortSlug": "jackson-hole",
+    "brand": "Expedia",
+    "status": "pending-remint",
+    "url": null
+  },
+  {
+    "resortSlug": "big-sky",
+    "brand": "Expedia",
+    "status": "pending-remint",
+    "url": null
+  },
+  {
+    "resortSlug": "palisades-tahoe",
+    "brand": "Expedia",
+    "status": "pending-remint",
+    "url": null
+  }
+]

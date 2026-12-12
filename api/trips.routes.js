@@ -1,0 +1,169 @@
+import express from 'express';
+import { body, header, matchedData, validationResult } from 'express-validator';
+import { catalog, resortSummary, passSources } from '../data/trips/resorts.v1.js';
+import { preferences } from '../data/trips/rules.v1.js';
+import { clientIp } from '../utils/clientIp.js';
+import { createMemoryStore } from '../utils/otpRateLimit.js';
+import { assertNoLiveDuffelToken, isSyntheticGuest, MockDuffelStaysAdapter,
+  StayError, TestDuffelStaysAdapter } from '../services/trips/duffel.js';
+import { publicLodgingLinks } from '../services/trips/lodging.js';
+import { readLodgingRows } from '../models/tripLodgingLink.model.js';
+import { planTrip } from '../services/trips/planner.js';
+
+const slugs = catalog.map(({ slug }) => slug);
+const shortString = (path, max) => body(path).isString().bail().trim().isLength({ min: 1, max });
+const integer = (path, min, max) => body(path).custom((value) => Number.isInteger(value) && value >= min && value <= max);
+const oneOf = (path, values) => body(path).isString().bail().isIn(values);
+const isoDate = (path) => body(path).isString().bail().matches(/^(?:[1-8]\d{3}|9\d{2}[0-8])-\d{2}-\d{2}$/).bail()
+  .isISO8601({ strict: true });
+const dateRange = (start, end, minimum) => body(end).custom((value, { req }) => {
+  const nights = (Date.parse(value) - Date.parse(req.body?.[start])) / 86_400_000;
+  return nights >= (minimum ?? (req.body?.origin?.type === 'fly' ? 2 : 0)) && nights <= 31;
+});
+
+const planRules = [
+  oneOf('resortSlug', slugs).optional(),
+  isoDate('stormDate').optional(),
+  body('origin').isObject({ strict: true }),
+  oneOf('origin.type', ['drive', 'fly']),
+  shortString('origin.city', 100).optional(),
+  body('origin.airport').optional().isString().bail().matches(/^[A-Za-z]{3}$/).toUpperCase(),
+  isoDate('startDate'), isoDate('endDate'), dateRange('startDate', 'endDate'),
+  integer('flexDays', 0, 3).optional(),
+  body('party').isArray({ min: 1, max: 20 }),
+  body('party.*').isObject({ strict: true }),
+  oneOf('party.*.role', ['adult', 'child']),
+  oneOf('party.*.ageBand', preferences.ages).optional(),
+  oneOf('party.*.sport', ['ski', 'board']),
+  oneOf('party.*.ability', preferences.abilities),
+  body('passes').isArray({ max: 5 }),
+  oneOf('passes.*', [...Object.keys(passSources), 'none']),
+  oneOf('budget', preferences.budgets),
+  oneOf('lodgingStyle', preferences.lodging).optional(),
+  body('wants').optional().isArray({ max: preferences.wants.length }),
+  oneOf('wants.*', preferences.wants),
+];
+
+const searchRules = [
+  oneOf('resortSlug', slugs),
+  isoDate('checkIn'), isoDate('checkOut'), dateRange('checkIn', 'checkOut', 1),
+  integer('adults', 1, 12), integer('rooms', 1, 6),
+];
+
+function planInput(req) {
+  const input = matchedData(req);
+  const { type, city, airport } = input.origin;
+  // matchedData retains validated parent objects, so explicitly pick child fields.
+  input.origin = { type, ...(city && type === 'drive' && { city }), ...(airport && type === 'fly' && { airport }) };
+  input.party = input.party.map(({ role, sport, ability, ageBand }) =>
+    ({ role, sport, ability, ...(role === 'child' && ageBand && { ageBand }) }));
+  return input;
+}
+
+function validated(rules, handler) {
+  return [...rules, async (req, res, next) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.status(400).json({
+        error: 'invalid_input',
+        fields: [...new Set(errors.array().map(({ path }) => path || 'dates'))],
+      });
+    }
+    try {
+      return await handler(req, res);
+    } catch (error) {
+      if (error instanceof StayError) {
+        const quote = error.quote && quoteResponse(error.quote);
+        return res.status(error.status).json({ error: error.code, ...(quote && { quote }) });
+      }
+      return next(error);
+    }
+  }];
+}
+
+function quoteResponse(quote) {
+  return {
+    id: quote.id, rateId: quote.rate_id, totalAmount: quote.total_amount, currency: quote.total_currency,
+    expiresAt: quote.expires_at, cancellationTimeline: quote.cancellation_timeline,
+  };
+}
+
+function createTripLimiter(now) {
+  const store = createMemoryStore();
+  const windowMs = 60_000;
+  let resetAt = 0;
+  return (req, res, next) => {
+    const time = now();
+    if (time >= resetAt) {
+      store.clear();
+      resetAt = time + windowMs;
+    }
+    const key = clientIp(req);
+    const hits = store.count(key, windowMs, time);
+    if (hits >= 60 || (!hits && store.size >= 5000)) {
+      return res.set('Retry-After', String(Math.max(1, Math.ceil((resetAt - time) / 1000))))
+        .status(429).json({ error: 'rate_limited' });
+    }
+    store.hit(key, windowMs, time);
+    return next();
+  };
+}
+
+export function mountTripPlanner(app, env, { now = Date.now, loadLodging = readLodgingRows } = {}) {
+  assertNoLiveDuffelToken(env);
+  if (env.TRIP_PLANNER_ENABLED !== 'true') return;
+
+  const mode = env.DUFFEL_MODE;
+  const adapter = mode === 'mock' ? new MockDuffelStaysAdapter({ now }) :
+    mode === 'test' ? new TestDuffelStaysAdapter(env) : null;
+  const live = env.LODGING_LINKS_LIVE === 'true';
+  const getRows = async () => {
+    try {
+      return await loadLodging(live);
+    } catch {
+      // Keep signed-out plans available when Mongo cannot read approvals.
+      return [];
+    }
+  };
+  const router = express.Router();
+  router.use(createTripLimiter(now));
+  router.use((_req, res, next) => {
+    res.set('Cache-Control', 'no-store');
+    next();
+  });
+  router.get('/resorts', (_req, res) => res.json({ resorts: catalog.map(resortSummary) }));
+  router.get('/lodging-links', validated([], async (_req, res) => res.json({ links: publicLodgingLinks(await getRows(), live) })));
+  router.post('/plan', validated(planRules, async (req, res) => res.json({
+    plan: planTrip(planInput(req), {
+      generatedAt: new Date(now()).toISOString(), lodgingLinks: await getRows(), lodgingLinksLive: live,
+      staySearchAvailable: mode === 'mock',
+    }),
+  })));
+
+  if (adapter) {
+    router.post('/stays/search', validated(searchRules, (req, res) => {
+      const input = matchedData(req);
+      const { facts } = catalog.find(({ slug }) => slug === input.resortSlug);
+      const searchResults = adapter.search({ ...input, coordinates: facts.coordinates.value, radiusKm: 8 });
+      const results = searchResults.flatMap((result) => result.rates.map((rate) => ({
+        id: result.id, rateId: rate.id, name: result.accommodation.name,
+      })));
+      return res.json({ results, mode });
+    }));
+    router.post('/stays/quote', validated([shortString('rateId', 100)], (req, res) => {
+      return res.json({ quote: quoteResponse(adapter.quote(matchedData(req).rateId)) });
+    }));
+    router.post('/stays/book', validated([
+      shortString('quoteId', 100),
+      body('confirm').custom((value) => value === true),
+      body('guest').isObject({ strict: true }).bail().custom(isSyntheticGuest),
+      header('idempotency-key').optional().isString().bail().matches(/^[A-Za-z0-9_-]{1,100}$/),
+    ], (req, res) => {
+      const { quoteId, confirm, guest, 'idempotency-key': idempotencyKey } = matchedData(req);
+      const booking = adapter.book({ quoteId, confirm, guest, idempotencyKey });
+      return res.json({ booking: { id: booking.id, status: booking.status }, mode });
+    }));
+  }
+
+  app.use('/api/trips', router);
+}
