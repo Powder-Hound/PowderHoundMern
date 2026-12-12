@@ -49,8 +49,8 @@ const swaggerDocs = swaggerJsDoc(swaggerOptions);
 // Render sits behind a proxy. OTP rate limits must key on the visitor IP.
 app.set("trust proxy", 1);
 app.use(morgan("default", {
-  // Crew credentials belong in request bodies or authorization headers.
-  skip: (req) => /^\/api\/trips\/chase\/crew(?:\/|$)/i.test(req.path),
+  // Keep credentials and signed handoff paths out of access logs.
+  skip: (req) => /^\/api\/trips\/chase\/(?:crew|out|session|preferences|context)(?:\/|$)/i.test(req.path),
 }));
 app.use(cors(corsOptions));
 // The nightly deals upload can be larger than the default JSON cap.

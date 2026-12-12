@@ -93,6 +93,8 @@ function allowedMode(config, job) {
 
 class BudgetDenial extends Error {}
 
+export class TransactionsUnsupported extends Error {}
+
 export function createChaseBudget({ store, orgId, projectId, env = process.env,
   policy, clock = () => new Date() }) {
   const scope = usageScope(orgId, projectId);
@@ -104,6 +106,7 @@ export function createChaseBudget({ store, orgId, projectId, env = process.env,
     try {
       return await store.atomic(operation);
     } catch (error) {
+      if (error instanceof TransactionsUnsupported) return denied('txn_unsupported');
       if (error instanceof BudgetDenial) return denied(error.message);
       // A concurrent initial upsert can raise a duplicate key. No dispatch is authorized.
       return denied('ledger_unavailable');
