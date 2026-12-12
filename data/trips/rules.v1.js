@@ -21,3 +21,9 @@ export const preferences = {
 export const localOrigins = {
   'salt lake city': 'UT', slc: 'UT', denver: 'CO',
 };
+
+export const chaseRules = {
+  version: '1',
+  maxPassProducts: 40,
+  reservationStates: ['unknown', 'confirmed', 'missing'],
+};
