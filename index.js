@@ -48,18 +48,22 @@ const swaggerDocs = swaggerJsDoc(swaggerOptions);
 // Middleware
 // Render sits behind a proxy. OTP rate limits must key on the visitor IP.
 app.set("trust proxy", 1);
-app.use(morgan()); // Logs requests to the console
+app.use(morgan("default", {
+  // Crew credentials belong in request bodies or authorization headers.
+  skip: (req) => /^\/api\/trips\/chase\/crew(?:\/|$)/i.test(req.path),
+}));
 app.use(cors(corsOptions));
 // The nightly deals upload can be larger than the default JSON cap.
 // Registered before the global parser so this path keeps a 256kb limit.
 app.use("/api/deals/feed", express.json({ limit: "256kb" }));
+// Trip routes apply their own JSON limits and sanitize crew parser errors.
+mountTripPlanner(app, process.env);
 app.use(express.json());
 
 // Swagger UI
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerDocs));
 
 // Routes
-mountTripPlanner(app, process.env);
 app.use("/api/auth", authRouter);
 app.use("/api/users", userRouter);
 app.use("/api/resorts", resortRouter);
