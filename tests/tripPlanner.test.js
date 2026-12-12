@@ -392,6 +392,51 @@ test('Chase resolves the resort and revision and keeps lodging approvals out of 
   assert.equal((await on('/plan', { ...request, resortSlug: 'alta' })).status, 404);
 });
 
+test('Chase plan API preserves exact deterministic bytes with phrasing off or a zero pool', async () => {
+  let row;
+  let calls = 0;
+  const stormStore = { upsert: (next) => { row = next; return true; },
+    findByDigest: () => row, findLatest: () => row };
+  const published = await publishStormContext({
+    stormStart: '2027-01-15', stormEnd: '2027-01-17', peakDate: '2027-01-17', peakInches: 9, totalInches: 12,
+  }, { resortSlug: 'snowbird', forecastIssuedAt: chaseAt, forecastCheckedAt: chaseAt },
+  { store: stormStore, now: chaseNow });
+  const request = { ...chaseFly, chase: { ...chaseFly.chase, alertRef: published.alertRef } };
+  const env = { ...enabled, CHASE_ENGINE_ENABLED: 'true' };
+  const options = { stormStore, now: chaseNow };
+  const app = express();
+  mountTripPlanner(app, env, options);
+  const response = await memoryHttp(app)('/api/trips/plan', {
+    method: 'POST', body: JSON.stringify(request), headers: { 'Content-Type': 'application/json' },
+  });
+  assert.equal(response.status, 200);
+  const baseline = await response.text();
+  const enrichChase = async (_plan, { wait, stormKey, readActiveStorm }) => {
+    calls += 1;
+    assert.equal(wait, false);
+    assert.equal((await readActiveStorm(stormKey)).stormRevision, published.stormRevision);
+    return { reason: 'pending' };
+  };
+  for (const flags of [{}, { CHASE_LLM_MODE: 'off', CHASE_POOL_USD: '1' },
+    { CHASE_LLM_MODE: 'live', CHASE_POOL_USD: '0' }]) {
+    const candidate = express();
+    mountTripPlanner(candidate, { ...env, ...flags }, { ...options, enrichChase });
+    const actual = await memoryHttp(candidate)('/api/trips/plan', {
+      method: 'POST', body: JSON.stringify(request), headers: { 'Content-Type': 'application/json' },
+    });
+    assert.equal(actual.status, 200);
+    assert.equal(await actual.text(), baseline);
+  }
+  assert.equal(calls, 0);
+  const live = serve({ ...env, CHASE_LLM_MODE: 'live', CHASE_POOL_USD: '1' }, { ...options, enrichChase });
+  const { body, status } = await live('/plan', request);
+  assert.equal(status, 200);
+  assert.deepEqual(body.plan.chase.enrichment, { reason: 'pending' });
+  delete body.plan.chase.enrichment;
+  assert.equal(JSON.stringify(body), baseline);
+  assert.equal(calls, 1);
+});
+
 test('Chase shifts dates within explicit flexibility and keeps user storm-date edits', () => {
   const shifted = buildChase({ ...chaseFly, flexDays: 1 });
   assert.equal(shifted.chase.dates.shifted, true);

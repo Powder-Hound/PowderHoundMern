@@ -12,7 +12,7 @@ import { publicLodgingLinks } from '../services/trips/lodging.js';
 import { readLodgingRows } from '../models/tripLodgingLink.model.js';
 import { chaseAffiliateStore } from '../models/chaseAffiliate.model.js';
 import { affiliateEnabled, resolveAffiliateAction } from '../services/trips/chase/affiliate.js';
-import { buildChasePlan } from '../services/trips/chase/plan.js';
+import { buildChasePlan, enrichChasePlan } from '../services/trips/chase/plan.js';
 import { planTrip } from '../services/trips/planner.js';
 import { chaseStormStore } from '../models/chaseStorm.model.js';
 import { ALERT_REF_PATTERN, STORM_REVISION_PATTERN, resolveStormContext } from '../services/trips/chase/stormContext.js';
@@ -159,11 +159,11 @@ const crewCreateRules = [...planRules, ...chasePlanRules, (req, res, next) => {
 
 export function mountTripPlanner(app, env, {
   now = Date.now, loadLodging = readLodgingRows, stormStore = chaseStormStore, crewStore = chaseCrewStore,
-  affiliateStore = chaseAffiliateStore,
+  affiliateStore = chaseAffiliateStore, enrichChase, chaseAdmission,
 } = {}) {
   assertNoLiveDuffelToken(env);
 
-  async function buildPlan(req, res) {
+  async function buildPlan(req, res, withEnrichment = false) {
     const input = planInput(req);
     const time = now();
     const generatedAt = new Date(time).toISOString();
@@ -181,7 +181,13 @@ export function mountTripPlanner(app, env, {
       res.status(404).json({ error: 'chase_unavailable' });
       return;
     }
-    return buildChasePlan(input, result.context, { generatedAt, dailyWind: result.dailyWind });
+    const plan = buildChasePlan(input, result.context, { generatedAt, dailyWind: result.dailyWind });
+    if (!withEnrichment) return plan;
+    return enrichChasePlan(plan, {
+      env, enrich: enrichChase, wait: false, stormKey: result.context.stormKey,
+      readActiveStorm: (key) => stormStore.findLatest(key),
+      admission: () => chaseAdmission?.(req),
+    });
   }
 
   mountChaseCrew(app, env, {
@@ -243,7 +249,7 @@ export function mountTripPlanner(app, env, {
     if (!chaseEnabled) return res.status(404).json({ error: 'chase_unavailable' });
     return next();
   }, validated([...planRules, ...chasePlanRules], async (req, res) => {
-    const plan = await buildPlan(req, res);
+    const plan = await buildPlan(req, res, true);
     if (plan) return res.json({ plan });
   }));
 
