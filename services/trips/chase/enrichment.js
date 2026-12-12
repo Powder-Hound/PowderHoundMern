@@ -108,6 +108,35 @@ function usageFrom(response) {
   };
 }
 
+export const BATCH_TIER = 'batch';
+
+export function pregenEnabled(env) {
+  const config = readBudgetEnv(env);
+  return config.enabled && config.mode === 'batch' && config.poolMicros > 0 &&
+    env?.CHASE_PREGEN_ENABLED === 'true';
+}
+
+export function batchPhrasing(plan, stormKey, model, now) {
+  const { chase, resort } = plan;
+  if (plan.fixture || chase?.freshness !== 'fresh' || !resort?.slug || !stormKey || !chase.stormRevision) return;
+  const facts = selectFacts(plan);
+  const checkedAt = Date.parse(chase.forecastCheckedAt);
+  const expiresAt = checkedAt + Math.min(DAY_MS, STALE_AFTER_MS);
+  if (facts.length !== 2 || !(checkedAt <= now && now < expiresAt) || facts[0].date > facts[1].date) return;
+  const key = createHash('sha256').update(JSON.stringify([
+    VERSION, catalogVersion, stormKey, chase.stormRevision, resort.slug, model, BATCH_TIER, facts,
+  ])).digest('hex');
+  return { key, facts, expiresAt, request: requestFor(model, facts) };
+}
+
+export function batchResult(body, facts) {
+  return {
+    phrasing: decode(body, facts),
+    // Batch uses cold tier rates per SPEC §4.
+    usage: { ...usageFrom(body), cachedTokens: 0 },
+  };
+}
+
 export class ResponsesFailure extends Error {
   constructor(reason, { confirmedRejected = false, retryable = false } = {}) {
     super(reason);
@@ -250,6 +279,25 @@ export function createChaseEnrichment({
   }
 
   return async function enrich(plan, { stormKey, readActiveStorm, admission, wait = true } = {}) {
+    const batchReadable = () => pregenEnabled(env) || (enabled() && env?.CHASE_PREGEN_ENABLED === 'true');
+    if (batchReadable() && model && budget && readActiveStorm && !plan.fixture) {
+      try {
+        const candidate = batchPhrasing(plan, stormKey, model, clock());
+        if (candidate && !budget.isKilled()) {
+          const cached = await store.read(candidate.key, new Date(clock()));
+          if (cached?.result?.choices) {
+            const result = validate({ choices: cached.result.choices }, candidate.facts);
+            const active = await readActiveStorm(stormKey);
+            if (!result.reason && active?.stormRevision === plan.chase.stormRevision &&
+                clock() < Math.min(+cached.expiresAt, candidate.expiresAt, Date.parse(active.expiresAt)) &&
+                batchReadable() && !budget.isKilled() && await store.markBatchUsed(cached.owner, candidate.key) &&
+                batchReadable() && !budget.isKilled() && clock() < +cached.expiresAt) return result;
+          }
+        }
+      } catch {
+        return fallback('job_unavailable');
+      }
+    }
     if (!enabled() || plan.fixture) return fallback('disabled');
     if (!transport || !budget || !model || !readActiveStorm || !stormKey) return fallback('unconfigured');
     const { stormRevision, forecastCheckedAt, freshness, ruleVersion } = plan.chase;

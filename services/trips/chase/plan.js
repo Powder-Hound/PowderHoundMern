@@ -213,7 +213,8 @@ export function buildChasePlan(request, context, {
 
 export async function enrichChasePlan(plan, { env, enrich, ...options }) {
   const config = readBudgetEnv(env);
-  if (!config.enabled || config.mode !== 'live' || config.poolMicros === 0 || plan.fixture) return plan;
+  const batch = config.mode === 'batch' && env?.CHASE_PREGEN_ENABLED === 'true';
+  if (!config.enabled || (!batch && config.mode !== 'live') || config.poolMicros === 0 || plan.fixture) return plan;
   let enrichment;
   try {
     enrichment = enrich ? await enrich(plan, options) : { reason: 'unconfigured' };
@@ -221,6 +222,7 @@ export async function enrichChasePlan(plan, { env, enrich, ...options }) {
     enrichment = { reason: 'job_unavailable' };
   }
   const current = readBudgetEnv(env);
-  if (!current.enabled || current.mode !== 'live' || current.poolMicros === 0) return plan;
+  if (!current.enabled || current.mode !== config.mode || current.poolMicros === 0 ||
+      (batch && (env?.CHASE_PREGEN_ENABLED !== 'true' || !enrichment.choices))) return plan;
   return { ...plan, chase: { ...plan.chase, enrichment } };
 }
