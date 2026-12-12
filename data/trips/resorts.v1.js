@@ -187,7 +187,6 @@ export const catalog = [
     slug: 'loveland', name: 'Loveland', site: 'https://skiloveland.com/', area: colorado,
     coordinates: [39.680, -105.897],
     memberships: { indy: 'https://www.indyskipass.com/our-resorts/loveland-ski-area' },
-    airport: fact('DEN', 'https://skiloveland.com/the-mountain/hours-of-operation/', false),
     lessons: fact('Loveland beginner lessons', 'https://skiloveland.com/plan-your-trip/first-timers/'),
     rentals: fact('Loveland rental information', 'https://skiloveland.com/plan-your-trip/first-timers/'),
     map: fact('Loveland trails and lifts', 'https://skiloveland.com/trail-lift-report/'),
@@ -245,3 +244,19 @@ export function resortSummary({ slug, facts, passes }) {
     season, catalogVersion, facts, passes,
   };
 }
+
+// Phase 1 replay origins. Gateway codes are also accepted when verified in the catalog.
+export const chaseOriginAirports = {
+  JFK: fact('JFK', 'https://www.jfkairport.com/'),
+  LAX: fact('LAX', 'https://www.flylax.com/'),
+};
+
+// Base names come from the pilot's existing resort terrain sources.
+export const chaseResortEvidence = {
+  alta: {
+    sectors: ['Albion', 'Wildcat'].map((name) => ({
+      id: `alta-base-${name.toLowerCase()}`,
+      ...fact({ name }, 'https://www.alta.com/getting-here/navigating-two-base-areas'),
+    })),
+  },
+};

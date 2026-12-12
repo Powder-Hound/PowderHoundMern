@@ -1,9 +1,14 @@
+import { argv } from 'node:process';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { catalog, resortSummary } from '../data/trips/resorts.v1.js';
 import { publicLodgingLinks } from '../services/trips/lodging.js';
+import { buildChasePlan } from '../services/trips/chase/plan.js';
 import { planTrip } from '../services/trips/planner.js';
 
-const output = new URL('../../../shared-fixtures/', import.meta.url);
+const output = argv[2] ? pathToFileURL(resolve(argv[2]) + '/') :
+  new URL('../../../shared-fixtures/', import.meta.url);
 const generatedAt = '2026-12-03T00:00:00.000Z';
 const adult = (ability) => ({ role: 'adult', sport: 'ski', ability });
 const child = { role: 'child', ageBand: '6-12', sport: 'ski', ability: 'beginner' };
@@ -46,6 +51,23 @@ const payloads = {
 for (const [file, request] of Object.entries(scenarios)) {
   payloads[file] = { plan: planTrip(request, { generatedAt, fixture: true, staySearchAvailable: true }) };
 }
+const chaseTime = '2027-01-14T18:00:00.000Z';
+const context = {
+  resortSlug: 'snowbird', stormRevision: '1'.repeat(64), timezone: 'America/Denver',
+  targetDates: { start: '2027-01-15', end: '2027-01-17', peak: '2027-01-17' },
+  forecastIssuedAt: '2027-01-14T17:00:00.000Z', forecastCheckedAt: chaseTime, freshness: 'fresh',
+};
+const chaseRequest = {
+  ...scenarios['snowbird-fly'], stormDate: undefined, flexDays: 1,
+  chase: { schemaVersion: 1, alertRef: 'synthetic_fixture_alert_ref' },
+};
+payloads['chase-cases'] = Object.fromEntries([
+  ['shifted-dates', chaseRequest],
+  ['unknown-airport', { ...chaseRequest, origin: { type: 'fly', airport: 'ZZZ' } }],
+].map(([name, request]) => [name, {
+  request, context, plan: buildChasePlan(request, context, { generatedAt: chaseTime, fixture: true }),
+}]));
+
 await Promise.all(Object.entries(payloads).map(([file, body]) =>
   writeFile(new URL(`${file}.json`, output), `${JSON.stringify(body, null, 2)}\n`),
 ));

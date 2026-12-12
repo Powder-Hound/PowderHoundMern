@@ -20,6 +20,17 @@ const chaseStormSchema = new Schema({
     totalInches: { type: Number, required: true },
     stormRole: { type: String, enum: ['new', 'checkpoint', 'upgrade', 'monitoring', null], default: null },
   },
+  dailyWind: {
+    type: [{
+      _id: false,
+      date: String,
+      windKph: Number,
+      gustKph: Number,
+      windDir: Number,
+      point: { lat: Number, lon: Number, elevM: Number },
+    }],
+    default: undefined,
+  },
   refDigest: { type: String, required: true, select: false },
   expiresAt: { type: Date, required: true },
   observedAt: { type: Date, required: true },

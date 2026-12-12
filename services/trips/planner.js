@@ -87,6 +87,21 @@ export function scoreResort(resort, request, dates, roadStatus) {
   };
 }
 
+export function flightSearchLinks(from, airport, dates) {
+  const departure = from ? ` from ${from}` : '';
+  const query = new URLSearchParams({ q: `Flights${departure} to ${airport} departing ${dates.start} returning ${dates.end}` });
+  return [
+    { ...link('Google Flights', `https://www.google.com/travel/flights?${query}`, 'flight'), commissionNote: copy.noCommission },
+    { ...link('Kiwi.com', `https://www.kiwi.com/en/search/results/${from?.toLowerCase() ?? 'anywhere'}/${airport.toLowerCase()}/${dates.start}/${dates.end}`, 'flight'), commissionNote: copy.noCommission },
+  ];
+}
+
+export function isSkiDay(date, dates, fly) {
+  const shortDrive = !fly && dates.end <= addDays(dates.start, 1);
+  const first = date === dates.start;
+  return shortDrive ? !first || date >= dates.holdDate : date !== dates.end && (!first || !fly);
+}
+
 function travelFor(request, facts, dates) {
   const { origin } = request;
   const name = facts.name.value;
@@ -101,12 +116,7 @@ function travelFor(request, facts, dates) {
     const airport = facts.airport.value;
     if (origin.airport !== airport) {
       const from = origin.airport;
-      const departure = from ? ` from ${from}` : '';
-      const query = new URLSearchParams({ q: `Flights${departure} to ${airport} departing ${dates.start} returning ${dates.end}` });
-      links.push(
-        { ...link('Google Flights', `https://www.google.com/travel/flights?${query}`, 'flight'), commissionNote: copy.noCommission },
-        { ...link('Kiwi.com', `https://www.kiwi.com/en/search/results/${from?.toLowerCase() ?? 'anywhere'}/${airport.toLowerCase()}/${dates.start}/${dates.end}`, 'flight'), commissionNote: copy.noCommission },
-      );
+      links.push(...flightSearchLinks(from, airport, dates));
       if (from) legs.push({ mode: 'fly', from, to: airport, label: copy.flightOutbound, date: dates.start });
     }
     legs.push({ mode: 'transfer', from: airport, to: name, label: copy.transferOutbound, date: dates.start });
@@ -125,7 +135,6 @@ function itinerary(dates, travel, facts, onMountain, lodging, blocked, operatorR
   const days = [];
   const fly = travel.mode === 'fly';
   const overnight = dates.start < dates.end;
-  const shortDrive = !fly && dates.end <= addDays(dates.start, 1);
   const road = factLink(facts.road, 'road');
   const transit = factLink(facts.transit, 'transit');
   const lifts = factLink(facts.liftStatus, 'resort');
@@ -135,7 +144,7 @@ function itinerary(dates, travel, facts, onMountain, lodging, blocked, operatorR
   for (let date = dates.start; date <= dates.end; date = addDays(date, 1)) {
     const first = date === dates.start;
     const last = date === dates.end;
-    const ski = shortDrive ? !first || date >= dates.holdDate : !last && (!first || !fly);
+    const ski = isSkiDay(date, dates, fly);
     const title = ski ? copy.ride(facts.name.value, last && overnight) : first ? copy.arrival : copy.departure;
     const notes = [];
     if (first) notes.push(fly ? copy.flyNote : copy.driveNote);
@@ -153,7 +162,7 @@ function itinerary(dates, travel, facts, onMountain, lodging, blocked, operatorR
 }
 
 export function planTrip(request, {
-  generatedAt, fixture = false, lodgingLinks = [], lodgingLinksLive = false, staySearchAvailable = false, roadStatuses = {},
+  generatedAt, fixture = false, lodgingLinks = [], lodgingLinksLive = false, staySearchAvailable = false, roadStatuses = {}, chaseMode = false,
 } = {}) {
   const dates = chooseDates(request);
   const ranked = catalog.map((resort) => scoreResort(resort, request, dates, roadStatuses[resort.slug]))
@@ -231,7 +240,7 @@ export function planTrip(request, {
     if (ownRegion && request.origin.type === 'drive') why.push(copy.startingState(summary.name, summary.state, request.origin.city));
     if (summary.airport && request.origin.type === 'fly') why.push(copy.airportListed(summary.airport));
     if (childLessons) why.push(copy.lessonFit);
-    if (lodgingFit) why.push(copy.lodgingFit(summary.name, request.lodgingStyle));
+    if (lodgingFit && !chaseMode) why.push(copy.lodgingFit(summary.name, request.lodgingStyle));
   }
   const onMountain = {
     tickets: [link(copy.liftTickets, direct, 'resort')],
