@@ -286,3 +286,38 @@ test('catalog distinguishes documented pass memberships from unknowns', () => {
     assert.equal(find(slug).passes['mountain-collective'].verified, true);
   }
 });
+
+test('Chase context requires both flags and leaves the enabled Phase 1 plan available', async () => {
+  const chase = { CHASE_ENGINE_ENABLED: 'true' };
+  assert.equal((await serve(chase)('/chase/context', {})).status, 404);
+  for (const value of [undefined, 'false', '1']) {
+    const call = serve({ ...enabled, CHASE_ENGINE_ENABLED: value }, { loadLodging: () => [] });
+    assert.equal((await call('/chase/context', {})).status, 404);
+    assert.equal((await call('/plan', drive)).status, 200);
+  }
+});
+
+test('Chase route validates its body and delegates only valid lookups to the injected store', async () => {
+  const alertRef = 'a'.repeat(32);
+  const lookups = [];
+  const call = serve({ ...enabled, CHASE_ENGINE_ENABLED: 'true' }, {
+    stormStore: {
+      findByDigest(digest) {
+        lookups.push(digest);
+        return null;
+      },
+    },
+  });
+  for (const body of [[], { alertRef: {} }, { alertRef: '!' }, { alertRef: 'a'.repeat(65) },
+    { expectedRevision: 'a'.repeat(65) }, { expectedRevision: 'z'.repeat(64) },
+    { resortSlug: 'n'.repeat(128) }, { resortSlug: 'unknown' }, { alertRef, userId: 'private' }]) {
+    assert.equal((await call('/chase/context', body)).status, 400);
+  }
+  assert.equal(lookups.length, 0);
+  assert.deepEqual((await call('/chase/context', {})).body, { status: 'fallback' });
+  const reply = await call('/chase/context', { alertRef, resortSlug: 'snowbird' });
+  assert.equal(reply.status, 200);
+  assert.equal(reply.headers.get('cache-control'), 'no-store');
+  assert.deepEqual(reply.body, { status: 'fallback' });
+  assert.match(lookups[0], /^[a-f0-9]{64}$/);
+});

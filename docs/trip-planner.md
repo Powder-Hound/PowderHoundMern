@@ -9,6 +9,7 @@ The pilot catalog and pending lodging seed cover 14 resorts, including Loveland 
 | Variable | Default | Effect |
 | --- | --- | --- |
 | `TRIP_PLANNER_ENABLED` | off | Exact value `true` mounts `/api/trips`. |
+| `CHASE_ENGINE_ENABLED` | off | Exact value `true` adds the Chase context endpoint when the trip planner is enabled. |
 | `DUFFEL_MODE` | off | `mock` serves fixture stays. `test` requires a server-side `duffel_test_` token and serves a 503 stub. |
 | `LODGING_LINKS_LIVE` | off | Exact value `true` allows approved planner URLs. |
 | `VITE_TRIP_PLANNER` | off | Controls the planner UI in the client. |
@@ -68,3 +69,32 @@ Add `--apply --uri mongodb://127.0.0.1:27017/powalert_local` to write to a local
 - Seller-of-travel review before in-app booking or a commercial launch.
 - Duffel sandbox replay and live mode review, including payment, cancellation and servicing. The test adapter remains a stub.
 - Expedia Creator re-mint, approval and review before lodging activation.
+
+## Chase storm context
+
+`POST /api/trips/chase/context` accepts a JSON object with `alertRef` (22–64 base64url characters), optional `expectedRevision` (64 lowercase hex characters), and optional `resortSlug` (a pilot catalog slug). Omit `alertRef` for a resort-only lookup. Invalid fields and extra keys return HTTP 400. Either flag being off makes the endpoint return HTTP 404. The endpoint shares the planner’s IP rate limit and sends `Cache-Control: no-store`.
+
+The public context has these fields.
+
+| Field | Meaning |
+| --- | --- |
+| `schemaVersion` | `1` |
+| `alertRef` | Opaque 192-bit bearer reference on publication or a reference lookup. Resort-only results carry `null`. |
+| `stormKey`, `stormRevision` | Pilot resort slug plus local storm start date, and a SHA-256 revision of normalized storm forecast content. A shifted peak within the same window can change the revision while preserving the key. |
+| `resortSlug`, `timezone` | Pilot catalog slug and IANA timezone. |
+| `targetDates` | Resort-local `start`, `end`, and nullable `peak` in YYYY-MM-DD. Notification records can omit the peak date. |
+| `forecastIssuedAt`, `forecastCheckedAt`, `freshness` | UTC ISO timestamps or `null`, and `fresh`, `stale`, or `unknown`. The existing forecast policy marks checked data stale after 26 hours. |
+| `evidence` | `peakInches`, `totalInches`, and nullable `stormRole`. |
+
+- `ok` includes `context`. One eligible storm also returns `ok` on a resort-only lookup.
+- `revised` includes the current `context` and `refresh: true`. Review the current dates and send its `stormRevision` as `expectedRevision` on the next lookup. The original reference retains its own expiry.
+- `choose` includes up to eight public `options`, one per eligible storm key, for a resort-only lookup.
+- `fallback` uses the same response for expired, unknown and mismatched references, ended storm windows, or requests without an eligible selection. Continue to the normal GO view or resort storm picker.
+
+The isolated publication function takes a qualifying notification or storm-state record and a trusted resort slug, plus available forecast timestamps and normalized daily snapshots. The caller supplies the store and can configure expiry through `ttlMs` (72 hours by default). Mongo stores a SHA-256 digest and deduplicates by storm key and revision during the retention period. Only the successful insert returns the new raw capability. Identical replay retains the existing capability expiry. PR 1 provides the publication boundary and resolver. The background reader, durable source cursor, and web handoff are external to this PR’s file scope.
+
+### Arrival coverage
+
+Existing `/go?from=share&hill=…` share arrivals, `/go?resort=…&storm=…` or `day=…` storm arrivals, and dashboard resort entries have enough context to support a future server-issued `alertRef` handoff when an eligible storm is known. Their current parameters provide selection hints. The Phase 1 client does not issue or consume Chase references. Forecast signup links with `passes` and `hills`, optimizer preference handoffs, and plain `/go` arrivals have no storm capability. A known pilot resort can seed the picker.
+
+The current storm SMS formatter links to the generic `https://powalert.com/dashboard` URL. A context-free SMS arrival that continues to GO falls back to the normal view or storm picker. Exact SMS one-click attribution is **UNKNOWN**. SMS delivery and copy are unchanged.
