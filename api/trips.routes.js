@@ -1,4 +1,6 @@
 import express from 'express';
+import { mountChaseCrew } from './chaseCrew.routes.js';
+import { chaseCrewStore } from '../models/chaseCrew.model.js';
 import { body, checkExact, header, matchedData, validationResult } from 'express-validator';
 import { catalog, resortSummary, passSources } from '../data/trips/resorts.v1.js';
 import { chaseRules, preferences } from '../data/trips/rules.v1.js';
@@ -120,7 +122,7 @@ function quoteResponse(quote) {
   };
 }
 
-function createTripLimiter(now) {
+function createTripLimiter(now, limit = 60) {
   const store = createMemoryStore();
   const windowMs = 60_000;
   let resetAt = 0;
@@ -132,7 +134,7 @@ function createTripLimiter(now) {
     }
     const key = clientIp(req);
     const hits = store.count(key, windowMs, time);
-    if (hits >= 60 || (!hits && store.size >= 5000)) {
+    if (hits >= limit || (!hits && store.size >= 5000)) {
       return res.set('Retry-After', String(Math.max(1, Math.ceil((resetAt - time) / 1000))))
         .status(429).json({ error: 'rate_limited' });
     }
@@ -141,8 +143,47 @@ function createTripLimiter(now) {
   };
 }
 
-export function mountTripPlanner(app, env, { now = Date.now, loadLodging = readLodgingRows, stormStore = chaseStormStore } = {}) {
+const crewPlanKeys = ['resortSlug', 'stormDate', 'origin', 'startDate', 'endDate', 'flexDays',
+  'party', 'passes', 'budget', 'lodgingStyle', 'wants', 'chase'];
+
+const crewCreateRules = [...planRules, ...chasePlanRules, (req, res, next) => {
+  if (!validationResult(req).isEmpty() || !req.body.chase?.expectedRevision ||
+      !onlyKeys(req.body, crewPlanKeys) || !onlyKeys(req.body.origin, ['type', 'city', 'airport']) ||
+      !req.body.party.every((item) => onlyKeys(item, ['role', 'sport', 'ability', 'ageBand']))) {
+    return res.status(400).json({ error: 'invalid_input' });
+  }
+  return next();
+}];
+
+export function mountTripPlanner(app, env, {
+  now = Date.now, loadLodging = readLodgingRows, stormStore = chaseStormStore, crewStore = chaseCrewStore,
+} = {}) {
   assertNoLiveDuffelToken(env);
+
+  async function buildPlan(req, res) {
+    const input = planInput(req);
+    const time = now();
+    const generatedAt = new Date(time).toISOString();
+    const { alertRef, expectedRevision } = input.chase;
+    const result = await resolveStormContext(alertRef, { expectedRevision, resortSlug: input.resortSlug }, {
+      store: stormStore, now: () => time, includeDailyWind: true,
+    });
+    if (result.status === 'revised') {
+      res.status(409).json({ error: 'storm_revised', chase: {
+        stormRevision: result.context.stormRevision, refresh: '/api/trips/chase/context',
+      } });
+      return;
+    }
+    if (result.status !== 'ok') {
+      res.status(404).json({ error: 'chase_unavailable' });
+      return;
+    }
+    return buildChasePlan(input, result.context, { generatedAt, dailyWind: result.dailyWind });
+  }
+
+  mountChaseCrew(app, env, {
+    now, store: crewStore, createRules: crewCreateRules, buildPlan, limiter: createTripLimiter,
+  });
   if (env.TRIP_PLANNER_ENABLED !== 'true') return;
 
   const mode = env.DUFFEL_MODE;
@@ -158,6 +199,7 @@ export function mountTripPlanner(app, env, { now = Date.now, loadLodging = readL
     }
   };
   const router = express.Router();
+  router.use(express.json());
   router.use(createTripLimiter(now));
   router.use((_req, res, next) => {
     res.set('Cache-Control', 'no-store');
@@ -178,20 +220,8 @@ export function mountTripPlanner(app, env, { now = Date.now, loadLodging = readL
     if (!chaseEnabled) return res.status(404).json({ error: 'chase_unavailable' });
     return next();
   }, validated([...planRules, ...chasePlanRules], async (req, res) => {
-    const input = planInput(req);
-    const time = now();
-    const generatedAt = new Date(time).toISOString();
-    const { alertRef, expectedRevision } = input.chase;
-    const result = await resolveStormContext(alertRef, { expectedRevision, resortSlug: input.resortSlug }, {
-      store: stormStore, now: () => time, includeDailyWind: true,
-    });
-    if (result.status === 'revised') {
-      return res.status(409).json({ error: 'storm_revised', chase: {
-        stormRevision: result.context.stormRevision, refresh: '/api/trips/chase/context',
-      } });
-    }
-    if (result.status !== 'ok') return res.status(404).json({ error: 'chase_unavailable' });
-    return res.json({ plan: buildChasePlan(input, result.context, { generatedAt, dailyWind: result.dailyWind }) });
+    const plan = await buildPlan(req, res);
+    if (plan) return res.json({ plan });
   }));
 
   if (chaseEnabled) {

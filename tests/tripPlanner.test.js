@@ -178,7 +178,6 @@ test('startup rejects live tokens even with planner disabled and validates test-
 
 function serve(env, options) {
   const app = express();
-  app.use(express.json());
   mountTripPlanner(app, env, options);
   const send = memoryHttp(app);
   return async (path, data, headers = {}) => {
@@ -466,4 +465,22 @@ test('Chase requires winter route evidence for lodging fit and keeps resort-dire
   assert.deepEqual(plan.chase.lodgingFit.fits, []);
   assert.ok(!plan.why.some((reason) => reason.includes('lodging')));
   assert.equal(plan.lodging.directLink?.compensated, false);
+});
+
+test('every crew action fails closed when any one of the three flags is off', async () => {
+  const flags = { ...enabled, CHASE_ENGINE_ENABLED: 'true', CHASE_SHARE_LINKS_ENABLED: 'true' };
+  for (const flag of ['TRIP_PLANNER_ENABLED', 'CHASE_ENGINE_ENABLED', 'CHASE_SHARE_LINKS_ENABLED']) {
+    const env = { ...flags };
+    delete env[flag];
+    const call = serve(env, {
+      crewStore: new Proxy({}, { get: () => assert.fail('Crew storage must be disabled') }),
+    });
+    for (const action of ['create', 'resolve', 'rsvp', 'revoke']) {
+      assert.equal((await call(`/chase/crew/${action}`, {})).status, 404, `${flag}: ${action}`);
+    }
+    if (flag === 'CHASE_SHARE_LINKS_ENABLED') {
+      assert.equal((await call('/plan', drive)).status, 200);
+      assert.deepEqual((await call('/chase/context', {})).body, { status: 'fallback' });
+    }
+  }
 });
