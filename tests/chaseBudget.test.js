@@ -4,6 +4,8 @@ import { test } from 'node:test';
 import { parse } from '@babel/parser';
 import { createChaseBudget, createMemoryUsageStore, hashBudgetIp, readBudgetEnv, usageScope } from
   '../services/trips/chase/budget.js';
+import { createChaseEnrichment, createMemoryBriefJobStore, ResponsesFailure } from
+  '../services/trips/chase/enrichment.js';
 import { createFakeUsageAdapter, reconcileChaseUsage } from '../scripts/reconcile-chase-usage.js';
 
 function harness() {
@@ -207,26 +209,38 @@ test('reconciliation reports scoped drift without releasing unknown jobs', async
   assert.equal((await h.store.listJobs(scope)).find(({ jobId }) => jobId === 'unknown').status, 'unknown');
 });
 
-test('Chase service files have no provider or network clients', async () => {
+test('Chase has exactly one network call inside the explicit Responses adapter', async () => {
   const directory = new URL('../services/trips/chase/', import.meta.url);
   const bannedModule = /^(?:node:)?(?:https?|http2|net|tls|dgram|openai|node-fetch|undici|axios|got|ws)(?:\/|$)/i;
   const bannedIdentifier = /^(?:fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon)$/;
-  function inspect(node, file) {
+  let adapterCalls = 0;
+  function inspect(node, file, inAdapter = false) {
     if (!node || typeof node !== 'object') return;
     if (node.type === 'StringLiteral') assert.doesNotMatch(node.value, bannedModule, file);
+    if (file === 'enrichment.js' && node.type === 'FunctionDeclaration' &&
+        node.id?.name === 'createResponsesTransport') inAdapter = true;
+    if (inAdapter && node.type === 'CallExpression' && node.callee.type === 'MemberExpression' &&
+        !node.callee.computed && node.callee.object.name === 'globalThis' && node.callee.property.name === 'fetch') {
+      assert.equal(node.arguments[0].value, 'https://api.openai.com/v1/responses');
+      assert.equal(node.arguments.length, 2);
+      adapterCalls += 1;
+      inspect(node.arguments[1], file, inAdapter);
+      return;
+    }
     if (node.type === 'Identifier') assert.doesNotMatch(node.name, bannedIdentifier, file);
     if (node.type === 'MemberExpression' && node.computed && node.property.type === 'StringLiteral') {
       assert.doesNotMatch(node.property.value, bannedIdentifier, file);
     }
     for (const value of Object.values(node)) {
-      if (Array.isArray(value)) value.forEach((child) => inspect(child, file));
-      else if (value?.type) inspect(value, file);
+      if (Array.isArray(value)) value.forEach((child) => inspect(child, file, inAdapter));
+      else if (value?.type) inspect(value, file, inAdapter);
     }
   }
   for (const file of await readdir(directory, { recursive: true })) {
     if (!/\.[cm]?js$/.test(file)) continue;
     inspect(parse(await readFile(new URL(file, directory), 'utf8'), { sourceType: 'module' }), file);
   }
+  assert.equal(adapterCalls, 1);
 });
 
 test('an open circuit permits only one approved probe after cooldown', async () => {
@@ -243,4 +257,235 @@ test('an open circuit permits only one approved probe after cooldown', async () 
   assert.equal(results.filter(({ admitted }) => admitted).length, 1);
   assert.equal(results.find(({ reason }) => reason)?.reason, 'probe_used');
   assert.equal((await budget.beginSubmit(results.find(({ admitted }) => admitted).job.jobId)).admitted, true);
+});
+
+const enrichmentTime = Date.parse('2026-12-11');
+const enrichmentPlan = {
+  resort: { slug: 'snowbird' },
+  origin: { airport: 'JFK' },
+  userId: 'private-user', email: 'private@example.com', phone: '+15555550123',
+  chase: {
+    ruleVersion: 'fake-v1', forecastCheckedAt: new Date(enrichmentTime).toISOString(),
+    stormRevision: 'revision', freshness: 'fresh', alertRef: 'private-alert', crewToken: 'private-crew',
+    targetDates: { start: '2026-12-11', end: '2026-12-12' },
+    dates: { start: '2026-12-11', end: '2026-12-12' },
+    passMatches: [{ family: 'ikon' }],
+    actions: [{ actionId: 'private-action', subId: 'private-sub', url: 'https://private.example' }],
+  },
+};
+const choices = [
+  { factId: 'start', phraseId: 'begins', text: 'The storm window begins on 2026-12-11.' },
+  { factId: 'end', phraseId: 'through', text: 'The storm window runs through 2026-12-12.' },
+];
+const providerResult = (value = { choices }, content = { type: 'output_text', text: JSON.stringify(value) }) => ({
+  providerRequestId: 'synthetic-response',
+  body: {
+    status: 'completed',
+    output: [{ type: 'message', content: [content] }],
+    usage: { input_tokens: 200, input_tokens_details: { cached_tokens: 100 }, output_tokens: 40 },
+  },
+});
+
+function phrasingHarness(create = () => providerResult()) {
+  const h = harness();
+  h.settings.pricing.rates[0].maxInputTokens = 2_000;
+  h.settings.funding.stormShare = 10;
+  const budget = h.budgetFor();
+  const store = createMemoryBriefJobStore();
+  const requests = [];
+  const delays = [];
+  let now = enrichmentTime;
+  const deps = {
+    env: h.env, budget, store, model: 'fake', clock: () => now,
+    sleep: async (ms) => { delays.push(ms); now += ms; },
+    transport: { create(request) { requests.push(request); return create(request, requests.length); } },
+  };
+  const enrich = createChaseEnrichment(deps);
+  const storm = { stormRevision: 'revision', expiresAt: new Date(now + 86_400_000) };
+  const args = {
+    stormKey: 'snowbird:2026-12-11',
+    readActiveStorm: async () => storm,
+    admission: h.request('enrichment'),
+  };
+  return {
+    ...h, budget, deps, args, requests, delays, storm,
+    run: (options) => enrich(enrichmentPlan, { ...args, ...options }),
+    jobs: () => h.store.listJobs(usageScope('powalert', 'pilot')),
+    advance: (ms) => { now += ms; },
+  };
+}
+
+test('phrasing reserves before fake transport, settles usage, caches and redacts the request', async () => {
+  const h = phrasingHarness(async () => {
+    assert.equal((await h.jobs())[0].status, 'unknown');
+    return providerResult();
+  });
+  assert.deepEqual(await h.run(), { choices });
+  assert.deepEqual(await h.run(), { choices });
+  assert.equal(h.requests.length, 1);
+  const request = h.requests[0];
+  assert.equal(request.store, false);
+  assert.equal(request.max_output_tokens, 600);
+  assert.equal(request.text.format.strict, true);
+  assert.deepEqual(JSON.parse(request.input).facts, [
+    { id: 'start', date: '2026-12-11' }, { id: 'end', date: '2026-12-12' },
+  ]);
+  assert.doesNotMatch(JSON.stringify(request), /private|JFK|snowbird|ikon|actor|https?:/i);
+  const [job] = await h.jobs();
+  assert.equal(job.status, 'settled');
+  assert.equal(job.actualMicros, 310);
+  assert.equal(job.providerRequestId, 'synthetic-response');
+  h.settings.killSwitch = true;
+  assert.deepEqual(await h.run(), { reason: 'circuit_open' });
+});
+
+test('phrasing falls back on caps and on a switch engaged before dispatch', async () => {
+  const capped = phrasingHarness();
+  const reservation = capped.request('preexisting', { stormKey: capped.args.stormKey });
+  assert.equal((await capped.budget.reserve(reservation)).admitted, true);
+  assert.deepEqual(await capped.run(), { reason: 'storm_cap' });
+  assert.equal(capped.requests.length, 0);
+
+  const killed = phrasingHarness();
+  const reserve = killed.budget.reserve;
+  killed.budget.reserve = async (request) => {
+    const outcome = await reserve(request);
+    killed.settings.killSwitch = true;
+    return outcome;
+  };
+  assert.deepEqual(await killed.run(), { reason: 'circuit_open' });
+  assert.equal((await killed.jobs())[0].status, 'released');
+  assert.equal(killed.requests.length, 0);
+});
+
+test('phrasing retries confirmed rate rejections with fake backoff and releases exhaustion', async () => {
+  const rejected = () => new ResponsesFailure('provider_error', { confirmedRejected: true, retryable: true });
+  const recovered = phrasingHarness((_request, count) => {
+    if (count < 3) throw rejected();
+    return providerResult();
+  });
+  assert.deepEqual(await recovered.run(), { choices });
+  assert.deepEqual(recovered.delays, [100, 200]);
+  assert.equal((await recovered.jobs())[0].status, 'settled');
+
+  const exhausted = phrasingHarness(() => { throw rejected(); });
+  assert.deepEqual(await exhausted.run(), { reason: 'provider_error' });
+  assert.equal(exhausted.requests.length, 3);
+  assert.equal((await exhausted.jobs())[0].status, 'released');
+});
+
+test('an ambiguous timeout never retries and retains the reservation for reconciliation', async () => {
+  const h = phrasingHarness(() => { throw new ResponsesFailure('timeout'); });
+  assert.deepEqual(await h.run(), { reason: 'timeout' });
+  assert.deepEqual(await h.run(), { reason: 'timeout' });
+  assert.equal(h.requests.length, 1);
+  assert.deepEqual(h.delays, []);
+  assert.equal((await h.jobs())[0].status, 'unknown');
+});
+
+test('refusal, malformed schemas, invented references and unapproved text settle but fall back', async () => {
+  const change = (entry) => ({ choices: [{ ...choices[0], ...entry }, choices[1]] });
+  const cases = [
+    ['refusal', providerResult(null, { type: 'refusal', refusal: 'synthetic' })],
+    ['schema_mismatch', providerResult(null, { type: 'output_text', text: '{' })],
+    ['schema_mismatch', providerResult({ choices, extra: true })],
+    ['schema_mismatch', providerResult(change({ extra: true }))],
+    ['schema_mismatch', providerResult({ choices: [choices[0]] })],
+    ['invalid_reference', providerResult(change({ factId: 'unknown' }))],
+    ['invalid_reference', providerResult(change({ phraseId: 'through' }))],
+    ['invalid_reference', providerResult({ choices: [choices[1], choices[0]] })],
+    ...['2027-01-01', '99 inches', '$600', 'https://example.org', 'Ikon', 'Snowbird', 'Unlock', '—', 'x'.repeat(81)]
+      .map((text) => ['invalid_copy', providerResult(change({ text }))]),
+  ];
+  for (const [reason, response] of cases) {
+    const h = phrasingHarness(() => response);
+    assert.deepEqual(await h.run(), { reason });
+    assert.equal((await h.jobs())[0].status, 'settled');
+  }
+});
+
+test('identical concurrent work shares a request and reservation across workers', async () => {
+  const started = Promise.withResolvers();
+  const finish = Promise.withResolvers();
+  const h = phrasingHarness(() => {
+    started.resolve();
+    return finish.promise;
+  });
+  const first = h.run();
+  await started.promise;
+  const shared = h.run();
+  assert.deepEqual(await h.run({ wait: false }), { reason: 'pending' });
+  const other = createChaseEnrichment(h.deps);
+  assert.deepEqual(await other(enrichmentPlan, h.args), { reason: 'pending' });
+  finish.resolve(providerResult());
+  assert.deepEqual(await Promise.all([first, shared]), [{ choices }, { choices }]);
+  assert.deepEqual(await other(enrichmentPlan, h.args), { choices });
+  assert.equal(h.requests.length, 1);
+  assert.equal((await h.jobs()).length, 1);
+});
+
+test('late and cached results are discarded when the storm revision changes', async () => {
+  const late = phrasingHarness(() => {
+    late.storm.stormRevision = 'revised';
+    return providerResult();
+  });
+  assert.deepEqual(await late.run(), { reason: 'stale_revision' });
+  assert.equal((await late.jobs())[0].status, 'settled');
+  assert.deepEqual(await late.run(), { reason: 'stale_revision' });
+  assert.equal(late.requests.length, 1);
+
+  const cached = phrasingHarness();
+  assert.deepEqual(await cached.run(), { choices });
+  cached.storm.stormRevision = 'revised';
+  assert.deepEqual(await cached.run(), { reason: 'stale_revision' });
+  assert.equal(cached.requests.length, 1);
+});
+
+test('an expired job lease fences late publication and cannot submit a reserved key twice', async () => {
+  const started = Promise.withResolvers();
+  const finish = Promise.withResolvers();
+  const h = phrasingHarness(() => {
+    started.resolve();
+    return finish.promise;
+  });
+  const first = h.run();
+  await started.promise;
+  h.advance(30_001);
+  const other = createChaseEnrichment(h.deps);
+  assert.deepEqual(await other(enrichmentPlan, h.args), { reason: 'unknown_submit' });
+  finish.resolve(providerResult());
+  assert.deepEqual(await first, { reason: 'lease_expired' });
+  assert.equal(h.requests.length, 1);
+});
+
+test('off, batch and zero pool bypass jobs and the fake transport', async () => {
+  const h = phrasingHarness();
+  for (const mode of [undefined, 'off', 'batch']) {
+    h.env.CHASE_LLM_MODE = mode;
+    assert.deepEqual(await h.run(), { reason: 'disabled' });
+  }
+  h.env.CHASE_LLM_MODE = 'live';
+  h.env.CHASE_POOL_USD = '0';
+  assert.deepEqual(await h.run(), { reason: 'disabled' });
+  assert.equal(h.requests.length, 0);
+  assert.deepEqual(await h.jobs(), []);
+});
+
+test('retry rechecks the budget kill switch before a second provider attempt', async () => {
+  const h = phrasingHarness(() => {
+    h.settings.killSwitch = true;
+    throw new ResponsesFailure('provider_error', { confirmedRejected: true, retryable: true });
+  });
+  assert.deepEqual(await h.run(), { reason: 'circuit_open' });
+  assert.equal(h.requests.length, 1);
+  assert.equal((await h.jobs())[0].status, 'released');
+});
+
+test('enrichment expires at the evidence deadline even before store cleanup', async () => {
+  const h = phrasingHarness();
+  h.storm.expiresAt = new Date(enrichmentTime + 60_000);
+  assert.deepEqual(await h.run(), { choices });
+  h.advance(60_000);
+  assert.deepEqual(await h.run(), { reason: 'stale_revision' });
+  assert.equal(h.requests.length, 1);
 });

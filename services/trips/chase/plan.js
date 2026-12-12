@@ -2,6 +2,7 @@ import { catalog, chaseOriginAirports, chaseResortEvidence, passSources } from '
 import { chaseRules } from '../../../data/trips/rules.v1.js';
 import { chaseCopy, copy } from '../copy.js';
 import { chooseDates, isSkiDay, planTrip } from '../planner.js';
+import { readBudgetEnv } from './budget.js';
 
 const gateways = catalog.flatMap(({ facts }) => facts.airport.verified ? [facts.airport] : []);
 const includesDate = (date, start, end) => (!start || date >= start) && (!end || date <= end);
@@ -208,4 +209,18 @@ export function buildChasePlan(request, context, {
       evidence: [...entries.values()],
     },
   };
+}
+
+export async function enrichChasePlan(plan, { env, enrich, ...options }) {
+  const config = readBudgetEnv(env);
+  if (!config.enabled || config.mode !== 'live' || config.poolMicros === 0 || plan.fixture) return plan;
+  let enrichment;
+  try {
+    enrichment = enrich ? await enrich(plan, options) : { reason: 'unconfigured' };
+  } catch {
+    enrichment = { reason: 'job_unavailable' };
+  }
+  const current = readBudgetEnv(env);
+  if (!current.enabled || current.mode !== 'live' || current.poolMicros === 0) return plan;
+  return { ...plan, chase: { ...plan.chase, enrichment } };
 }

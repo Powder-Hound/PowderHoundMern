@@ -200,13 +200,13 @@ export function createChaseBudget({ store, orgId, projectId, env = process.env,
     });
   }
 
-  async function beginSubmit(jobId) {
+  async function authorizeSubmit(jobId, retry) {
     if (!identifier(jobId)) return denied('invalid_request');
     return atomic(async (tx) => {
       if (await tx.total(overrunId)) return denied('circuit_open');
       const id = jobKey(jobId);
       const job = await tx.getJob(id);
-      if (job?.status !== 'reserved') return denied('not_reserved');
+      if (job?.status !== (retry ? 'unknown' : 'reserved')) return denied('not_reserved');
       const now = clock();
       const iso = now.toISOString();
       const config = readBudgetEnv(env);
@@ -221,6 +221,7 @@ export function createChaseBudget({ store, orgId, projectId, env = process.env,
             (field) => currentRate[field] !== job.rate[field])) {
         return denied('pricing_unavailable');
       }
+      if (retry) return { admitted: true, job };
       // Mark unknown before dispatch. If the worker dies, reconciliation owns the outcome.
       const submitted = { ...job, status: 'unknown', submitStartedAt: iso };
       if (!await tx.putJob(id, scope, submitted, 'reserved')) return denied('not_reserved');
@@ -263,7 +264,13 @@ export function createChaseBudget({ store, orgId, projectId, env = process.env,
     });
   }
 
-  return { reserve, beginSubmit, finalize };
+  return {
+    reserve,
+    beginSubmit: (jobId) => authorizeSubmit(jobId, false),
+    retrySubmit: (jobId) => authorizeSubmit(jobId, true),
+    isKilled: () => Boolean(policy().killSwitch),
+    finalize,
+  };
 }
 
 export function createMemoryUsageStore() {
