@@ -43,6 +43,17 @@ chaseStormSchema.index({ stormKey: 1, observedAt: -1, _id: -1 });
 chaseStormSchema.index({ resortSlug: 1, stormKey: 1, observedAt: -1, _id: -1 });
 
 export const ChaseStorm = mongoose.model('ChaseStorm', chaseStormSchema);
+const refWindowSchema = new Schema({
+  _id: String,
+  stormKey: String,
+  stormRevision: String,
+  digests: [String],
+  expiresAt: Date,
+}, { collection: 'chaseStormRefWindows', versionKey: false });
+refWindowSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
+refWindowSchema.index({ digests: 1 });
+
+const ChaseStormRefWindow = mongoose.model('ChaseStormRefWindow', refWindowSchema);
 const newest = { observedAt: -1, _id: -1 };
 
 export const chaseStormStore = {
@@ -67,8 +78,30 @@ export const chaseStormStore = {
     return false;
   },
 
-  findByDigest(refDigest) {
-    return ChaseStorm.findOne({ refDigest }).select('+refDigest').maxTimeMS(1000).lean();
+  async findByDigest(refDigest, now) {
+    const original = await ChaseStorm.findOne({ refDigest }).select('+refDigest').maxTimeMS(1000).lean();
+    if (original) return original;
+    const window = await ChaseStormRefWindow.findOne({ digests: refDigest, expiresAt: { $gt: now } })
+      .select('stormKey stormRevision digests expiresAt').maxTimeMS(1000).lean();
+    if (!window) return null;
+    const { stormKey, stormRevision, expiresAt } = window;
+    const row = await ChaseStorm.findOne({ stormKey, stormRevision, expiresAt: { $gt: now } })
+      .maxTimeMS(1000).lean();
+    return row && { ...row, refDigest: window.digests.find((value) => value === refDigest), expiresAt };
+  },
+
+  async addResortRef({ stormKey, stormRevision, window, expiresAt, refDigest, limit }) {
+    const _id = JSON.stringify([stormKey, stormRevision, window]);
+    const filter = { _id, [`digests.${limit - 1}`]: { $exists: false } };
+    const update = { $setOnInsert: { stormKey, stormRevision, expiresAt }, $push: { digests: refDigest } };
+    try {
+      const result = await ChaseStormRefWindow.updateOne(filter, update, { upsert: true, maxTimeMS: 1000 });
+      return result.modifiedCount + result.upsertedCount === 1;
+    } catch (error) {
+      // A full window and a concurrent first insert both hit the unique _id.
+      if (error.code !== 11000) throw error;
+      return (await ChaseStormRefWindow.updateOne(filter, update, { maxTimeMS: 1000 })).modifiedCount === 1;
+    }
   },
 
   findLatest(stormKey) {

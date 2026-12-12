@@ -36,6 +36,13 @@ const commissionSchema = new Schema({
 export const ChaseCommission = mongoose.model('ChaseCommission', commissionSchema, 'chaseCommissions');
 
 export const chaseAffiliateStore = {
+  async findLodgingApproval(resortSlug) {
+    if (mongoose.connection.readyState !== 1) return null;
+    const row = await TripLodgingLink.findOne({ resortSlug, status: { $ne: 'retired' } })
+      .select('+chase').maxTimeMS(1000).lean();
+    return row?.chase;
+  },
+
   async findApproval(offerId, lodging) {
     if (mongoose.connection.readyState !== 1) return null;
     if (lodging) {

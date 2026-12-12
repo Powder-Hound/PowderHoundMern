@@ -8,6 +8,9 @@ export const DEFAULT_STORM_TTL_MS = 72 * 60 * 60 * 1000;
 export const ALERT_REF_PATTERN = /^[A-Za-z0-9_-]{22,64}$/;
 export const STORM_REVISION_PATTERN = /^[a-f0-9]{64}$/;
 export const MAX_STORM_OPTIONS = 8;
+const REF_WINDOW_MS = 60_000;
+const RESORT_REF_TTL_MS = 15 * REF_WINDOW_MS;
+const RESORT_REF_LIMIT = 120;
 
 const timezones = new Map(catalog.map(({ slug, facts }) => [slug, facts.timezone.value]));
 const roles = new Set(['new', 'checkpoint', 'upgrade', 'monitoring']);
@@ -121,30 +124,46 @@ export async function resolveStormContext(alertRef, { expectedRevision, resortSl
   const active = (row) => row && new Date(row.expiresAt).getTime() > time &&
     row.targetDates.end >= localToday(row.timezone, time);
 
-  let row;
   if (alertRef !== undefined) {
     if (typeof alertRef !== 'string' || !ALERT_REF_PATTERN.test(alertRef)) return fallback;
     const refDigest = digest(alertRef);
-    const matched = await store.findByDigest(refDigest);
+    const matched = await store.findByDigest(refDigest, new Date(time));
     if (!matched || !STORM_REVISION_PATTERN.test(matched.refDigest) ||
         !timingSafeEqual(Buffer.from(refDigest, 'hex'), Buffer.from(matched.refDigest, 'hex')) ||
         !active(matched) || (resortSlug && matched.resortSlug !== resortSlug)) return fallback;
-    row = await store.findLatest(matched.stormKey);
+    const row = await store.findLatest(matched.stormKey);
     if (!active(row)) return fallback;
     expectedRevision ??= matched.stormRevision;
-  } else {
-    if (!resortSlug) return fallback;
-    const today = localToday(timezones.get(resortSlug), time);
-    const choices = await store.findByResort(resortSlug, new Date(time), today, MAX_STORM_OPTIONS);
-    if (choices.length > 1) {
-      return { status: 'choose', options: choices.map((choice) => publicContext(choice, null, time)) };
-    }
-    [row] = choices;
-    if (!active(row)) return fallback;
+    const context = publicContext(row, alertRef, time);
+    return expectedRevision !== context.stormRevision
+      ? { status: 'revised', context, refresh: true }
+      : { status: 'ok', context, ...(includeDailyWind && { dailyWind: row.dailyWind ?? [] }) };
   }
 
-  const context = publicContext(row, alertRef ?? null, time);
-  return expectedRevision && expectedRevision !== context.stormRevision
-    ? { status: 'revised', context, refresh: true }
-    : { status: 'ok', context, ...(includeDailyWind && { dailyWind: row.dailyWind ?? [] }) };
+  if (!resortSlug) return fallback;
+  try {
+    const today = localToday(timezones.get(resortSlug), time);
+    const choices = await store.findByResort(resortSlug, new Date(time), today, MAX_STORM_OPTIONS);
+    const eligible = choices.filter(active);
+    if (!eligible.length) return fallback;
+    const window = Math.floor(time / REF_WINDOW_MS);
+    const options = [];
+    for (const choice of eligible) {
+      const ref = randomBytes(24).toString('base64url');
+      const expiresAt = new Date(Math.min(new Date(choice.expiresAt).getTime(),
+        window * REF_WINDOW_MS + RESORT_REF_TTL_MS));
+      if (!await store.addResortRef({
+        stormKey: choice.stormKey, stormRevision: choice.stormRevision, window, expiresAt,
+        refDigest: digest(ref), limit: RESORT_REF_LIMIT,
+      })) return fallback;
+      options.push(publicContext(choice, ref, time));
+    }
+    if (options.length > 1) return { status: 'choose', options };
+    const [context] = options;
+    return expectedRevision && expectedRevision !== context.stormRevision
+      ? { status: 'revised', context, refresh: true }
+      : { status: 'ok', context, ...(includeDailyWind && { dailyWind: eligible[0].dailyWind ?? [] }) };
+  } catch {
+    return fallback;
+  }
 }

@@ -26,14 +26,26 @@ const options = {
 function fixture(overrides = {}) {
   let time = Date.parse('2027-01-15T04:00:00Z');
   const rows = [];
+  const refs = [];
   const store = {
     upsert(row) {
       if (rows.some((entry) => entry.stormKey === row.stormKey && entry.stormRevision === row.stormRevision)) return false;
       rows.push(row);
       return true;
     },
-    findByDigest(digest) {
-      return rows.find(({ refDigest }) => refDigest === digest);
+    addResortRef(ref) {
+      const count = refs.filter(({ stormKey, stormRevision, window }) =>
+        stormKey === ref.stormKey && stormRevision === ref.stormRevision && window === ref.window).length;
+      if (count >= ref.limit) return false;
+      refs.push(ref);
+      return true;
+    },
+    findByDigest(digest, now) {
+      const ref = refs.find(({ refDigest, expiresAt }) => refDigest === digest && expiresAt > now);
+      if (!ref) return rows.find(({ refDigest }) => refDigest === digest);
+      const row = rows.find(({ stormKey, stormRevision }) =>
+        stormKey === ref.stormKey && stormRevision === ref.stormRevision);
+      return row && { ...row, refDigest: digest, expiresAt: ref.expiresAt };
     },
     findLatest(key) {
       return rows.filter(({ stormKey }) => stormKey === key).reverse().sort((a, b) => b.observedAt - a.observedAt)[0];
@@ -47,7 +59,7 @@ function fixture(overrides = {}) {
   };
   const deps = { store, now: () => time };
   return {
-    ...deps, rows, advance: (ms) => { time += ms; },
+    ...deps, rows, refs, advance: (ms) => { time += ms; },
     publish: (source = record, opts = options, ttlMs) => publishStormContext(source, opts, { ...deps, ttlMs }),
     resolve: (ref, hints) => resolveStormContext(ref, hints, deps),
   };
@@ -109,7 +121,10 @@ test('re-ingest dedupes normalized content and same-day changes resolve to the l
   assert.deepEqual(await f.resolve(first.alertRef), { status: 'revised', context: current, refresh: true });
   assert.deepEqual(await f.resolve(first.alertRef, { expectedRevision: revised.stormRevision }),
     { status: 'ok', context: current });
-  assert.equal((await f.resolve(undefined, { resortSlug: 'snowbird' })).context.alertRef, null);
+  const resort = await f.resolve(undefined, { resortSlug: 'snowbird' });
+  assert.equal(resort.context.stormRevision, revised.stormRevision);
+  assert.notEqual(resort.context.alertRef, revised.alertRef);
+  assert.deepEqual(await f.resolve(resort.context.alertRef), resort);
 });
 
 test('unknown, mismatched and expired references all fall back', async () => {
@@ -148,7 +163,8 @@ test('resort picker returns distinct public options and recomputes stale freshne
   assert.equal(result.options.length, 2);
   for (const context of result.options) {
     assertPublic(context);
-    assert.equal(context.alertRef, null);
+    assert.match(context.alertRef, /^[A-Za-z0-9_-]{32}$/);
+    assert.deepEqual(await f.resolve(context.alertRef), { status: 'ok', context });
     assert.equal(context.freshness, 'stale');
   }
   assert.equal(result.options[0].evidence.peakInches, 13);
@@ -191,4 +207,25 @@ test('alert and SMS modules do not import Chase context or storage', async () =>
     const source = await readFile(new URL(`../${path}`, import.meta.url), 'utf8');
     assert.doesNotMatch(source, /(?:trips\/chase|chaseStorm\.model)/);
   }
+});
+
+test('resort references store digests, cap writes per revision window and expire before publication references', async () => {
+  const f = fixture();
+  const published = await f.publish();
+  const lookup = () => f.resolve(undefined, { resortSlug: 'snowbird' });
+  const { context } = await lookup();
+  assert.equal(f.refs[0].refDigest, createHash('sha256').update(context.alertRef).digest('hex'));
+  assert.ok(!JSON.stringify(f.refs).includes(context.alertRef));
+  for (let i = 1; i < f.refs[0].limit; i += 1) assert.equal((await lookup()).status, 'ok');
+  assert.deepEqual(await lookup(), { status: 'fallback' });
+  f.advance(60_000);
+  assert.equal((await lookup()).status, 'ok');
+  const revised = await f.publish({ ...record, peakInches: 13 }, {
+    ...options, forecastIssuedAt: '2027-01-14T23:00:00Z',
+  });
+  assert.equal((await f.resolve(context.alertRef)).status, 'revised');
+  assert.equal((await f.resolve(context.alertRef)).context.stormRevision, revised.stormRevision);
+  f.advance(14 * 60_000);
+  assert.deepEqual(await f.resolve(context.alertRef), { status: 'fallback' });
+  assert.equal((await f.resolve(published.alertRef)).status, 'revised');
 });

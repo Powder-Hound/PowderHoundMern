@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readdir, readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { parse } from '@babel/parser';
+import { createMongoUsageStore } from '../models/chaseUsage.model.js';
 import { createChaseBudget, createMemoryUsageStore, hashBudgetIp, readBudgetEnv, usageScope } from
   '../services/trips/chase/budget.js';
 import { createChaseEnrichment, createMemoryBriefJobStore, ResponsesFailure } from
@@ -21,8 +22,8 @@ function harness() {
     reconciliationExpiresAt: '2027-06-01',
   };
   let now = '2026-12-11';
-  const budgetFor = (projectId = 'pilot', orgId = 'powalert') =>
-    createChaseBudget({ store, orgId, projectId, env, policy: () => settings, clock: () => new Date(now) });
+  const budgetFor = (projectId = 'pilot', orgId = 'powalert', ledger = store) =>
+    createChaseBudget({ store: ledger, orgId, projectId, env, policy: () => settings, clock: () => new Date(now) });
   const request = (jobId, extra = {}) => ({
     jobId, stormKey: 'storm', actorKey: 'actor-' + jobId, ipHash: hashBudgetIp('fake', now, jobId),
     model: 'fake', tier: 'standard', inputTokens: 700, kind: 'live', ...extra,
@@ -490,4 +491,46 @@ test('enrichment expires at the evidence deadline even before store cleanup', as
   h.advance(60_000);
   assert.deepEqual(await h.run(), { reason: 'stale_revision' });
   assert.equal(h.requests.length, 1);
+});
+
+test('Mongo ledger coalesces supported topology probes and rechecks capability at cache expiry', async () => {
+  const h = harness();
+  let probes = 0;
+  let writes = 0;
+  let time = 0;
+  let topology = true;
+  const model = { db: { transaction() { writes += 1; return { admitted: true }; } } };
+  const store = createMongoUsageStore(model, {
+    probe: async () => { probes += 1; return topology; },
+    now: () => time, probeTtlMs: 10,
+  });
+  const budget = h.budgetFor('pilot', 'powalert', store);
+  const results = await Promise.all([budget.reserve(h.request('first')), budget.reserve(h.request('second'))]);
+  assert.ok(results.every(({ admitted }) => admitted));
+  assert.equal(probes, 1);
+  assert.equal(writes, 2);
+  topology = false;
+  time = 10;
+  assert.deepEqual(await budget.reserve(h.request('third')), { admitted: false, reason: 'txn_unsupported' });
+  assert.deepEqual(await budget.reserve(h.request('fourth')), { admitted: false, reason: 'txn_unsupported' });
+  assert.equal(probes, 2);
+  assert.equal(writes, 2);
+});
+
+test('Mongo ledger denies standalone, unknown and failed probes before opening a transaction', async () => {
+  const h = harness();
+  for (const probe of [
+    undefined,
+    () => undefined,
+    () => { throw new Error('synthetic probe error'); },
+  ]) {
+    const model = { db: {
+      readyState: 1, db: { admin: () => ({ command: async () => ({
+        isWritablePrimary: true, maxWireVersion: 21, logicalSessionTimeoutMinutes: 30,
+      }) }) },
+      transaction: () => assert.fail('transaction must fail closed'),
+    } };
+    const budget = h.budgetFor('pilot', 'powalert', createMongoUsageStore(model, { probe }));
+    assert.deepEqual(await budget.reserve(h.request('blocked')), { admitted: false, reason: 'txn_unsupported' });
+  }
 });

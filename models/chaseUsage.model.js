@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { TransactionsUnsupported } from '../services/trips/chase/budget.js';
 
 const { Schema } = mongoose;
 const usageSchema = new Schema({
@@ -14,9 +15,43 @@ usageSchema.index({ scope: 1, 'job.status': 1 }, {
 
 export const ChaseUsage = mongoose.model('ChaseUsage', usageSchema);
 
-export function createMongoUsageStore(model = ChaseUsage) {
+async function probeTransactions(connection) {
+  if (connection.readyState !== 1) return false;
+  const admin = connection.db.admin();
+  let hello;
+  try {
+    hello = await admin.command({ hello: 1, maxTimeMS: 1000 });
+  } catch (error) {
+    if (error.code !== 59) throw error;
+    hello = await admin.command({ isMaster: 1, maxTimeMS: 1000 });
+  }
+  if (!Number.isFinite(hello.logicalSessionTimeoutMinutes) || hello.logicalSessionTimeoutMinutes <= 0) return false;
+  return hello.msg === 'isdbgrid' ? hello.maxWireVersion >= 8 :
+    Boolean(hello.setName) && (hello.isWritablePrimary ?? hello.ismaster) === true && hello.maxWireVersion >= 7;
+}
+
+export function createMongoUsageStore(model = ChaseUsage, {
+  probe = probeTransactions, now = Date.now, probeTtlMs = 60_000,
+} = {}) {
+  let supported = false;
+  let expiresAt = -Infinity;
+  let pending;
+  async function supportsTransactions() {
+    if (now() < expiresAt) return supported;
+    pending ??= Promise.resolve().then(() => probe(model.db)).then(
+      (result) => { supported = result === true; },
+      () => { supported = false; },
+    ).then(() => {
+      expiresAt = now() + probeTtlMs;
+      pending = undefined;
+      return supported;
+    });
+    return pending;
+  }
+
   return {
     async atomic(operation) {
+      if (!await supportsTransactions()) throw new TransactionsUnsupported();
       return model.db.transaction(async (session) => operation({
         async getJob(id) {
           return (await model.findById(id).session(session).lean())?.job;

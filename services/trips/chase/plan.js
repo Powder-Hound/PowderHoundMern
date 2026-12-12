@@ -108,7 +108,7 @@ function terrainFor(date, context, facts, sectors, dailyWind, closure, use) {
 }
 
 export function buildChasePlan(request, context, {
-  generatedAt, fixture = false, dailyWind = [], evidence = chaseResortEvidence[context.resortSlug] ?? {},
+  generatedAt, fixture = false, provisional = false, dailyWind = [], evidence = chaseResortEvidence[context.resortSlug] ?? {},
 }) {
   const { chase, ...baseRequest } = request;
   const { facts } = catalog.find(({ slug }) => slug === context.resortSlug);
@@ -193,6 +193,7 @@ export function buildChasePlan(request, context, {
   return {
     ...plan,
     chase: {
+      ...(provisional && { provisional: true }),
       schemaVersion: 1, ruleVersion: chaseRules.version, stormRevision: context.stormRevision,
       timezone: context.timezone, targetDates: context.targetDates,
       forecastIssuedAt: context.forecastIssuedAt, forecastCheckedAt: context.forecastCheckedAt,

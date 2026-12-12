@@ -10,6 +10,18 @@ const attributionPath = () => ({
 
 const userSchema = new mongoose.Schema(
   {
+    tripPreferences: {
+      type: new mongoose.Schema({
+        airport: String,
+        airportConfirmed: Boolean,
+        party: {
+          type: [new mongoose.Schema({ role: String, ageBand: String, sport: String, ability: String }, { _id: false })],
+          default: undefined,
+        },
+        passes: { type: [String], default: undefined },
+      }, { _id: false }),
+      select: false,
+    },
     permissions: {
       type: String,
       enum: ["user", "admin"],

@@ -59,7 +59,7 @@ function equalDigest(first, second) {
   return timingSafeEqual(Buffer.from(first, 'hex'), Buffer.from(second, 'hex'));
 }
 
-// Call from a first-party review after resolving the offer and placement server-side.
+// Sign the server-approved offer and its exact placement and market.
 export function mintAffiliateAction(approval, { env, placement, market, now = Date.now }) {
   const config = signingConfig(env);
   const time = now();
@@ -72,6 +72,19 @@ export function mintAffiliateAction(approval, { env, placement, market, now = Da
   const expiry = Math.min(time + ACTION_TTL_MS, Date.parse(approval.expiresAt));
   const payload = [kind === 'lodging' ? 'l' : 'o', approval.offerId, expiry, approvalBinding(approval)].join('.');
   return `${payload}.${sign(payload, config)}`;
+}
+
+export async function lodgingPlanAction(plan, { env, store, now = Date.now }) {
+  if (!affiliateEnabled(env) || env.LODGING_LINKS_LIVE !== 'true' || !signingConfig(env) ||
+      plan.fixture || plan.chase.lodgingFit.status === 'unavailable') return null;
+  try {
+    const approval = await store.findLodgingApproval(plan.resort.slug);
+    if (approval?.kind !== 'lodging') return null;
+    const action = mintAffiliateAction(approval, { env, placement: approval.placement, market: approval.market, now });
+    return action ? { kind: 'lodging', method: 'GET', path: `/api/trips/chase/out/${action}` } : null;
+  } catch {
+    return null;
+  }
 }
 
 function randomClickId() {

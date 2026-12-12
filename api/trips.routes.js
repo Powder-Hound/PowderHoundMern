@@ -1,4 +1,7 @@
 import express from 'express';
+import { mountChaseVisitor, chaseUnavailable, readChaseBody, sanitizeChaseBody } from './chaseVisitor.routes.js';
+import { chaseVisitorStore } from '../models/chaseVisitor.model.js';
+import { pilotAirport, readSession } from '../services/trips/chase/visitor.js';
 import { mountChaseCrew } from './chaseCrew.routes.js';
 import { chaseCrewStore } from '../models/chaseCrew.model.js';
 import { body, checkExact, header, matchedData, validationResult } from 'express-validator';
@@ -11,7 +14,7 @@ import { assertNoLiveDuffelToken, isSyntheticGuest, MockDuffelStaysAdapter,
 import { publicLodgingLinks } from '../services/trips/lodging.js';
 import { readLodgingRows } from '../models/tripLodgingLink.model.js';
 import { chaseAffiliateStore } from '../models/chaseAffiliate.model.js';
-import { affiliateEnabled, resolveAffiliateAction } from '../services/trips/chase/affiliate.js';
+import { affiliateEnabled, lodgingPlanAction, resolveAffiliateAction } from '../services/trips/chase/affiliate.js';
 import { buildChasePlan, enrichChasePlan } from '../services/trips/chase/plan.js';
 import { planTrip } from '../services/trips/planner.js';
 import { chaseStormStore } from '../models/chaseStorm.model.js';
@@ -159,12 +162,28 @@ const crewCreateRules = [...planRules, ...chasePlanRules, (req, res, next) => {
 
 export function mountTripPlanner(app, env, {
   now = Date.now, loadLodging = readLodgingRows, stormStore = chaseStormStore, crewStore = chaseCrewStore,
-  affiliateStore = chaseAffiliateStore, enrichChase, chaseAdmission,
+  affiliateStore = chaseAffiliateStore, visitorStore = chaseVisitorStore, authenticateVisitor, enrichChase, chaseAdmission,
 } = {}) {
   assertNoLiveDuffelToken(env);
 
   async function buildPlan(req, res, withEnrichment = false) {
     const input = planInput(req);
+    const token = withEnrichment ? req.get('X-Chase-Session') : undefined;
+    if (token !== undefined) {
+      const session = await readChaseSession(req);
+      if (!session) {
+        chaseUnavailable(res);
+        return;
+      }
+      if (input.origin.type === 'fly') {
+        const airport = pilotAirport(input.origin.airport ?? session.airport);
+        if (!airport) {
+          res.status(400).json({ error: 'invalid_input', fields: ['origin.airport'] });
+          return;
+        }
+        input.origin.airport = airport;
+      }
+    }
     const time = now();
     const generatedAt = new Date(time).toISOString();
     const { alertRef, expectedRevision } = input.chase;
@@ -181,13 +200,28 @@ export function mountTripPlanner(app, env, {
       res.status(404).json({ error: 'chase_unavailable' });
       return;
     }
-    const plan = buildChasePlan(input, result.context, { generatedAt, dailyWind: result.dailyWind });
+    const plan = buildChasePlan(input, result.context, {
+      generatedAt, dailyWind: result.dailyWind, provisional: token !== undefined,
+    });
     if (!withEnrichment) return plan;
-    return enrichChasePlan(plan, {
+    // Keep session-specific inputs out of the shared phrasing path.
+    const brief = token === undefined ? await enrichChasePlan(plan, {
       env, enrich: enrichChase, wait: false, stormKey: result.context.stormKey,
       readActiveStorm: (key) => stormStore.findLatest(key),
       admission: () => chaseAdmission?.(req),
-    });
+    }) : plan;
+    const action = await lodgingPlanAction(brief, { env, store: affiliateStore, now });
+    if (action) return { ...brief, chase: { ...brief.chase, actions: [...brief.chase.actions, action] } };
+    return brief;
+  }
+
+  async function readChaseSession(req) {
+    if (req.get('Authorization')) return null;
+    try {
+      return await readSession(visitorStore, req.get('X-Chase-Session'), now());
+    } catch {
+      return null;
+    }
   }
 
   mountChaseCrew(app, env, {
@@ -228,15 +262,36 @@ export function mountTripPlanner(app, env, {
     }
   };
   const router = express.Router();
-  router.use(express.json());
-  router.use(createTripLimiter(now));
   router.use((_req, res, next) => {
     res.set('Cache-Control', 'no-store');
     next();
   });
+  const chaseEnabled = env.CHASE_ENGINE_ENABLED === 'true';
+  if (chaseEnabled) {
+    mountChaseVisitor(router, {
+      store: visitorStore, now, limiter: createTripLimiter, authenticate: authenticateVisitor,
+    });
+    router.post('/chase/context', createTripLimiter(now, 30), readChaseBody, sanitizeChaseBody,
+      validated([chaseContextRules], async (req, res) => {
+        if (!req.body || Array.isArray(req.body) || typeof req.body !== 'object' || Object.keys(req.query).length) {
+          return res.status(400).json({ error: 'invalid_input', fields: ['body'] });
+        }
+        const provisional = req.get('X-Chase-Session') !== undefined;
+        if (provisional && !await readChaseSession(req)) return res.json({ status: 'fallback' });
+        const { alertRef, expectedRevision, resortSlug } = matchedData(req);
+        const result = await resolveStormContext(alertRef, { expectedRevision, resortSlug }, { store: stormStore, now })
+          .catch(() => ({ status: 'fallback' }));
+        if (provisional && result.context) result.context = { ...result.context, provisional: true };
+        if (provisional && result.options) result.options = result.options.map((option) => ({ ...option, provisional: true }));
+        return res.json(result);
+      }));
+  }
+  router.use('/chase', (_req, res) => chaseUnavailable(res));
+  router.use(express.json());
+  router.use(createTripLimiter(now));
+
   router.get('/resorts', (_req, res) => res.json({ resorts: catalog.map(resortSummary) }));
   router.get('/lodging-links', validated([], async (_req, res) => res.json({ links: publicLodgingLinks(await getRows(), live) })));
-  const chaseEnabled = env.CHASE_ENGINE_ENABLED === 'true';
   router.post('/plan', (req, _res, next) => {
     return Object.hasOwn(req.body ?? {}, 'chase') ? next('route') : next();
   }, validated(planRules, async (req, res) => res.json({
@@ -252,16 +307,6 @@ export function mountTripPlanner(app, env, {
     const plan = await buildPlan(req, res, true);
     if (plan) return res.json({ plan });
   }));
-
-  if (chaseEnabled) {
-    router.post('/chase/context', validated([chaseContextRules], async (req, res) => {
-      if (!req.body || Array.isArray(req.body) || typeof req.body !== 'object') {
-        return res.status(400).json({ error: 'invalid_input', fields: ['body'] });
-      }
-      const { alertRef, expectedRevision, resortSlug } = matchedData(req);
-      return res.json(await resolveStormContext(alertRef, { expectedRevision, resortSlug }, { store: stormStore, now }));
-    }));
-  }
 
   if (adapter) {
     router.post('/stays/search', validated(searchRules, (req, res) => {
