@@ -1,0 +1,64 @@
+import process from 'node:process';
+import { readFile } from 'node:fs/promises';
+import { pathToFileURL } from 'node:url';
+import { usageScope } from '../services/trips/chase/budget.js';
+
+export function createFakeUsageAdapter(rows) {
+  const snapshot = structuredClone(rows);
+  return {
+    listUsage: (scope) => structuredClone(snapshot.filter((row) => row.scope === scope)),
+  };
+}
+
+export async function reconcileChaseUsage({ store, adapter, orgId, projectId }) {
+  const scope = usageScope(orgId, projectId);
+  const [jobs, usage] = await Promise.all([store.listJobs(scope), adapter.listUsage(scope)]);
+  const reports = new Map();
+  for (const row of usage) {
+    const rows = reports.get(row.jobId) ?? [];
+    rows.push(row);
+    reports.set(row.jobId, rows);
+  }
+
+  const drift = [];
+  for (const job of jobs) {
+    const rows = reports.get(job.jobId) ?? [];
+    reports.delete(job.jobId);
+    const [row] = rows;
+    if (rows.length > 1) {
+      drift.push({ jobId: job.jobId, reason: 'duplicate_provider_usage' });
+    } else if (!row) {
+      if (job.status === 'unknown' || job.status === 'settled') {
+        drift.push({ jobId: job.jobId, reason: 'missing_provider_usage', status: job.status });
+      }
+    } else if (!Number.isSafeInteger(row.actualMicros) || row.actualMicros < 0) {
+      drift.push({ jobId: job.jobId, reason: 'invalid_provider_usage' });
+    } else if (job.status !== 'settled') {
+      drift.push({ jobId: job.jobId, reason: 'unsettled_provider_charge', status: job.status,
+        actualMicros: row.actualMicros, estimatedMicros: job.estimatedMicros });
+    } else if (row.actualMicros !== job.actualMicros ||
+        (job.providerRequestId && row.providerRequestId !== job.providerRequestId)) {
+      drift.push({ jobId: job.jobId, reason: 'usage_mismatch',
+        ledgerMicros: job.actualMicros, providerMicros: row.actualMicros });
+    }
+  }
+  for (const jobId of reports.keys()) drift.push({ jobId, reason: 'unmatched_provider_usage' });
+  return { scope, dryRun: true, ledgerJobs: jobs.length, providerRows: usage.length, drift };
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  try {
+    const [, , fixture, option] = process.argv;
+    if (!fixture || (option !== undefined && option !== '--dry-run') || process.argv.length > 4) {
+      throw new Error('Usage: node scripts/reconcile-chase-usage.js <fixture.json> [--dry-run]');
+    }
+    const { orgId, projectId, ledger, provider } = JSON.parse(await readFile(fixture, 'utf8'));
+    const store = { listJobs: (scope) => ledger.filter((row) => row.scope === scope) };
+    const report = await reconcileChaseUsage({ store, adapter: createFakeUsageAdapter(provider), orgId, projectId });
+    console.log(JSON.stringify(report, null, 2));
+    if (report.drift.length) process.exitCode = 1;
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 2;
+  }
+}
