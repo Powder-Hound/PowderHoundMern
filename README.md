@@ -38,3 +38,17 @@ node scripts/kitBackfill.js --write
 `GET /api/internal/stats/users` returns counts only (no user records). It is disabled unless `STATS_READ_TOKEN` is set and at least 32 characters. A disabled request is `404` and does not query Mongo. A configured request requires `Authorization: Bearer <STATS_READ_TOKEN>`.
 
 `npm run stats:users` (`scripts/user-stats.js`) prints the same JSON. It reads `MONGODB_URI` and does not use `STATS_READ_TOKEN`, so it can be run once in a Render shell. It only runs `countDocuments`.
+
+## Inbound SMS (STOP / START)
+
+The morning storm text does not include a STOP line. Consent on `/go` already says to reply STOP. When someone texts a keyword, Twilio should POST it here so the app records the opt-out and stops the next morning's SMS.
+
+In the Twilio console, on the PowAlert sender, set **A message comes in** to:
+
+- Method: `POST`
+- URL: `https://powderhoundmern.onrender.com/api/sms/inbound`
+- Content type: `application/x-www-form-urlencoded`
+
+Do not set that webhook from this repo. It is a Twilio console change.
+
+The route checks `X-Twilio-Signature` with `TWILIO_AUTH_TOKEN` (the same token the send path already uses). A bad signature is `403`. STOP, STOPALL, UNSUBSCRIBE, CANCEL, END, and QUIT set `notificationsActive.phone` to false and store `smsOptOut` (`status: "out"`, the keyword, and the time). START, and the standard Twilio opt-in keywords UNSTOP and YES, set the phone flag back to true and store `status: "in"`. The reply is empty TwiML (`<Response/>`) so Twilio's own opt-out reply is not sent twice. A recorded opt-out is skipped on the next morning send even if the phone flag is still true. Email and push are unchanged.

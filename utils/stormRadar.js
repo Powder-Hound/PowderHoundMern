@@ -15,9 +15,35 @@
  * lock-in 2–5. Showing a storm in either section resets its clock.
  */
 
+import { FORECAST_HUB_URL, forecastUrlForResort } from "./resortForecastSlug.js";
+import {
+  pickSmsWithinBudget,
+  shortWeekdayFromForecastDate,
+  stormSmsBudget,
+} from "./smsUtils.js";
+
 const MS_DAY = 24 * 60 * 60 * 1000;
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const DASHBOARD_URL = "https://powalert.com/dashboard";
+const CREW_LINE = "Send to your ski crew:";
+const RESORT_NAME_SUFFIXES = [
+  " Ski & Snowboard Resort",
+  " Ski and Snowboard Area",
+  " Ski & Snowboard Area",
+  " Mountain Resort",
+  " Alpine Resort",
+  " Ski Resort",
+  " Ski Area",
+  " Resort",
+  " Mountain",
+];
+const SMS_DETAIL_FLAGS = [
+  { phrase: true, lead: true, weekday: true, shorten: false },
+  { phrase: false, lead: true, weekday: true, shorten: false },
+  { phrase: false, lead: false, weekday: true, shorten: false },
+  { phrase: false, lead: false, weekday: false, shorten: false },
+  { phrase: false, lead: false, weekday: false, shorten: true },
+];
 
 export const DEFAULT_STICK_INCHES = 12;
 export const NEW_STORM_MIN_LEAD = 1;
@@ -307,6 +333,9 @@ export function planMorningAlert(storms, states = [], now = new Date()) {
       band: decision.band,
       reason: decision.reason,
       reasons: decision.reasons,
+      // Inches from the previous send. The persisted row stores today's peak.
+      lastShownInches:
+        state?.lastShownInches == null ? null : roundInches(state.lastShownInches),
     };
     const persist = {
       _id: state?._id ?? null,
@@ -346,15 +375,198 @@ function reasonSentence(reason) {
   return "";
 }
 
-function smsLine(storm) {
+function legacySmsLine(storm) {
   return `${storm.resortName} ${roundInches(storm.peakInches)}" ${formatStormDate(storm.start, storm.end)}`;
 }
 
 function pushLine(storm) {
   const lead = Number(storm.leadDays);
-  if (!Number.isFinite(lead)) return smsLine(storm);
-  if (lead === 0) return `${smsLine(storm)} (today)`;
-  return `${smsLine(storm)} (${lead}d)`;
+  if (!Number.isFinite(lead)) return legacySmsLine(storm);
+  if (lead === 0) return `${legacySmsLine(storm)} (today)`;
+  return `${legacySmsLine(storm)} (${lead}d)`;
+}
+
+function leadNumber(storm) {
+  const lead = Number(storm.leadDays);
+  return Number.isFinite(lead) ? lead : null;
+}
+
+function shownInches(storm) {
+  if (storm?.lastShownInches == null || storm.lastShownInches === "") return null;
+  const inches = Number(storm.lastShownInches);
+  if (!Number.isFinite(inches) || inches <= 0) return null;
+  return roundInches(inches);
+}
+
+function newStickPhrase(stick) {
+  if (stick == null || stick === "") return "";
+  const inches = Number(stick);
+  if (!Number.isFinite(inches)) return "";
+  return `Over your ${roundInches(inches)}" stick.`;
+}
+
+function oneHillReason(storm, stick, was, leadZero) {
+  if (storm.reason === "upgrade") {
+    if (leadZero || was == null) return "";
+    return `Forecast up from ${was}".`;
+  }
+  if (storm.reason === "new") return newStickPhrase(stick);
+  if (storm.reason === "checkpoint") return "Still on track.";
+  return "";
+}
+
+function oneHillLine(storm, { weekday, lead, stick, name }) {
+  const peak = roundInches(storm.peakInches);
+  const total = roundInches(storm.totalInches);
+  const totalBit = total !== peak ? `, ${total}" total` : "";
+  const days = leadNumber(storm);
+  const was = shownInches(storm);
+  const dates = formatStormDate(storm.start, storm.end);
+  const dow = shortWeekdayFromForecastDate(storm.start);
+
+  if (days === 0) {
+    if (storm.reason === "upgrade" && was != null) {
+      return `${name} ${peak}" today, up from ${was}".`;
+    }
+    const sentence = `${name} ${peak}" today.`;
+    const reason = oneHillReason(storm, stick, was, true);
+    return reason ? `${sentence} ${reason}` : sentence;
+  }
+
+  let when = weekday ? `${dow} ${dates}` : dates;
+  if (lead && days === 1) when += ", tomorrow";
+  else if (lead && days != null && days > 1) when += `, ${days} days out`;
+  const reason = oneHillReason(storm, stick, was, false);
+  const asSentence = Boolean(reason || totalBit || (lead && days != null && days >= 1));
+  let line = `${name} ${peak}" ${when}${totalBit}`;
+  if (asSentence) line += ".";
+  if (reason) line += ` ${reason}`;
+  return line;
+}
+
+function severalLine(storm, { weekday, lead, name, allowUpgrade }) {
+  const peak = roundInches(storm.peakInches);
+  const days = leadNumber(storm);
+  const was = shownInches(storm);
+  const upgrade =
+    allowUpgrade && storm.reason === "upgrade" && was != null ? `, up from ${was}"` : "";
+
+  if (days === 0) return `${name} ${peak}" today${upgrade}`;
+
+  let line = `${name} ${peak}"`;
+  if (weekday) line += ` ${shortWeekdayFromForecastDate(storm.start)}`;
+  line += ` ${formatStormDate(storm.start, storm.end)}`;
+  if (lead && days != null && days >= 1) line += ` (${days}d)`;
+  return line + upgrade;
+}
+
+function stripResortSuffix(name, blocked) {
+  for (const suffix of RESORT_NAME_SUFFIXES) {
+    if (!name.endsWith(suffix)) continue;
+    const next = name.slice(0, -suffix.length).trim();
+    if (!next || blocked.has(next)) continue;
+    return next;
+  }
+  return name;
+}
+
+/**
+ * Shorten stored names only as a last length-guard step.
+ * Two different hills that share a name, or that would share one after
+ * the cut, keep the stored name.
+ */
+export function shortenResortLabels(storms) {
+  const rows = [];
+  const seen = new Set();
+  for (const storm of storms || []) {
+    const id = String(storm.resortId ?? storm.resortName);
+    if (seen.has(id)) continue;
+    seen.add(id);
+    rows.push({ id, name: String(storm.resortName ?? "") });
+  }
+  const fullNames = rows.map((row) => row.name);
+  const shortened = new Map();
+  for (const row of rows) {
+    const shared = fullNames.filter((name) => name === row.name).length > 1;
+    if (shared) {
+      shortened.set(row.id, row.name);
+      continue;
+    }
+    const blocked = new Set(fullNames.filter((name) => name !== row.name));
+    shortened.set(row.id, stripResortSuffix(row.name, blocked));
+  }
+  const byLabel = new Map();
+  for (const [id, label] of shortened) {
+    if (!byLabel.has(label)) byLabel.set(label, []);
+    byLabel.get(label).push(id);
+  }
+  for (const ids of byLabel.values()) {
+    if (ids.length < 2) continue;
+    for (const id of ids) {
+      const row = rows.find((item) => item.id === id);
+      shortened.set(id, row.name);
+    }
+  }
+  return shortened;
+}
+
+function displayName(storm, labels) {
+  if (!labels) return storm.resortName;
+  const id = String(storm.resortId ?? storm.resortName);
+  return labels.get(id) || storm.resortName;
+}
+
+function smsFooter({ oneHill, url, phrase, hidden }) {
+  if (oneHill) return phrase ? `${CREW_LINE} ${url}` : url;
+  if (hidden > 0 && phrase) return `+${hidden} more. ${CREW_LINE}\n${url}`;
+  if (hidden > 0) return `+${hidden} more\n${url}`;
+  if (phrase) return `${CREW_LINE}\n${url}`;
+  return url;
+}
+
+function renderSmsCandidate(shown, hidden, oneHill, stick, flag) {
+  const labels = flag.shorten ? shortenResortLabels(shown.map((row) => row.storm)) : null;
+  const newLines = [];
+  const otherLines = [];
+  for (const row of shown) {
+    const name = displayName(row.storm, labels);
+    const line = oneHill
+      ? oneHillLine(row.storm, { weekday: flag.weekday, lead: flag.lead, stick, name })
+      : severalLine(row.storm, {
+          weekday: flag.weekday,
+          lead: flag.lead,
+          name,
+          allowUpgrade: row.section === "new",
+        });
+    if (row.section === "new") newLines.push(line);
+    else otherLines.push(line);
+  }
+  const parts = [];
+  if (newLines.length) parts.push(["New PowAlerts!", ...newLines].join("\n"));
+  if (otherLines.length) {
+    parts.push(["Other PowAlerts You're Monitoring", ...otherLines].join("\n"));
+  }
+  const body = parts.join("\n");
+  const url = oneHill ? forecastUrlForResort(shown[0]?.storm?.resortId) : FORECAST_HUB_URL;
+  const footer = smsFooter({ oneHill, url, phrase: flag.phrase, hidden });
+  return body ? `${body}\n${footer}` : footer;
+}
+
+function renderStormSms(triggered, monitoring, stick) {
+  const oneHill = triggered.length === 1 && monitoring.length === 0;
+  const tagged = [
+    ...triggered.map((storm) => ({ storm, section: "new" })),
+    ...monitoring.map((storm) => ({ storm, section: "other" })),
+  ];
+  if (!tagged.length) return "";
+  const shown = tagged.slice(0, SMS_RESORT_CAP);
+  const hidden = tagged.length - shown.length;
+  const legacy = renderCapped(triggered, monitoring, SMS_RESORT_CAP, legacySmsLine, true);
+  const budget = stormSmsBudget(legacy, { oneHill });
+  const candidates = SMS_DETAIL_FLAGS.map((flag) =>
+    renderSmsCandidate(shown, hidden, oneHill, stick, flag)
+  );
+  return pickSmsWithinBudget(candidates, budget);
 }
 
 export function formatStormEmailLine(storm) {
@@ -397,7 +609,11 @@ function renderCapped(triggered, monitoring, cap, lineFn, includeOpen) {
   return body;
 }
 
-export function buildStormMessages({ triggered = [], monitoring = [] } = {}) {
+export function buildStormMessages({
+  triggered = [],
+  monitoring = [],
+  stickInches: stick,
+} = {}) {
   const rankedTriggered = sortByPeak([...triggered]);
   const rankedMonitoring = sortByPeak([...monitoring]);
   const emailBlocks = [];
@@ -417,7 +633,7 @@ export function buildStormMessages({ triggered = [], monitoring = [] } = {}) {
   }
 
   return {
-    sms: renderCapped(rankedTriggered, rankedMonitoring, SMS_RESORT_CAP, smsLine, true),
+    sms: renderStormSms(rankedTriggered, rankedMonitoring, stick),
     email: emailBlocks.join("\n"),
     pushTitle: rankedTriggered.length ? "New PowAlerts!" : "",
     pushBody: renderCapped(rankedTriggered, rankedMonitoring, PUSH_RESORT_CAP, pushLine, true),

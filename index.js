@@ -19,6 +19,7 @@ import healthRouter from "./api/health.routes.js";
 import archiveRouter from "./api/archive.routes.js";
 import dealsRouter from "./api/deals.routes.js";
 import statsRouter from "./api/stats.routes.js";
+import smsRouter from "./api/sms.routes.js";
 import { serveAdminHtml } from "./controllers/admin.controller.js";
 import startVisualCrossingCron from "./cron/visualCrossingCron.js";
 import startObsArchiveCron from "./cron/obsArchiveCron.js";
@@ -52,6 +53,8 @@ app.use(cors(corsOptions));
 // Registered before the global parser so this path keeps a 256kb limit.
 app.use("/api/deals/feed", express.json({ limit: "256kb" }));
 app.use(express.json());
+// Twilio inbound SMS is form-encoded. Limited to this path so JSON routes stay as they are.
+app.use("/api/sms", express.urlencoded({ extended: false }));
 
 // Swagger UI
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerDocs));
@@ -68,6 +71,7 @@ app.use("/api/health", healthRouter);
 app.use("/api/archive", archiveRouter);
 app.use("/api/deals", dealsRouter);
 app.use("/api/internal/stats", statsRouter);
+app.use("/api/sms", smsRouter);
 app.get("/admin", serveAdminHtml);
 app.use("/admin", express.static(publicDir));
 
