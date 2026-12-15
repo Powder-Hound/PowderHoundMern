@@ -111,6 +111,28 @@ const userSchema = new mongoose.Schema(
         default: false,
       },
     },
+    // Inbound SMS STOP/START. Absent on older rows, which keeps them unchanged.
+    smsOptOut: {
+      type: new mongoose.Schema(
+        {
+          status: {
+            type: String,
+            enum: ["in", "out"],
+            required: false,
+          },
+          keyword: {
+            type: String,
+            required: false,
+          },
+          at: {
+            type: Date,
+            required: false,
+          },
+        },
+        { _id: false }
+      ),
+      required: false,
+    },
     resortPreference: {
       skiPass: {
         Ikon: { type: Boolean, default: false },

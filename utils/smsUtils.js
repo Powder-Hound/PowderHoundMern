@@ -62,7 +62,7 @@ export function formatSnowInches(value) {
  * Compact GSM-7 powder-alert SMS. One storm per resort: consecutive
  * qualifying days (or a single gap day) collapse to the peak inches.
  * Two sections when a caller passes pre-grouped storms via buildStormMessages.
- * Lodging and emoji stay out of the text. ASCII `->` keeps the body GSM-7.
+ * Lodging and emoji stay out of the text. The body stays in the GSM-7 alphabet.
  *
  * @param {Array<{resortId?: unknown, resortName: string, snowfall: number, alertDate: Date|string}>} alerts
  * @returns {string}
@@ -150,6 +150,51 @@ export function estimateSmsSegments(text) {
   const characters = body.length;
   const segments = characters === 0 ? 0 : characters <= 70 ? 1 : Math.ceil(characters / 67);
   return { encoding: "ucs2", characters, segments };
+}
+
+/** One GSM-7 segment. One-hill storm texts must stay inside this. */
+export const ONE_SEGMENT_SMS_BUDGET = 160;
+
+/** Two concatenated GSM-7 segments (153 + 153). Several-hill cap. */
+export const TWO_SEGMENT_SMS_BUDGET = 306;
+
+/**
+ * Several-hill texts that would have been one segment today stay at 160.
+ * Longer several-hill texts may use 306. One-hill texts always use 160.
+ * @param {string} legacyText - Today's dashboard SMS, before this copy change.
+ * @param {{ oneHill?: boolean }} [options]
+ * @returns {number}
+ */
+export function stormSmsBudget(legacyText, { oneHill = false } = {}) {
+  if (oneHill) return ONE_SEGMENT_SMS_BUDGET;
+  const estimate = estimateSmsSegments(legacyText);
+  if (estimate.segments <= 1) return ONE_SEGMENT_SMS_BUDGET;
+  return TWO_SEGMENT_SMS_BUDGET;
+}
+
+/**
+ * First GSM-7 candidate that fits `budget` septets.
+ * Callers pass candidates richest-first, already dropped in this order:
+ *   1. "Send to your ski crew:" removed (the link stays)
+ *   2. lead tags removed
+ *   3. weekday removed
+ *   4. long resort names shortened
+ * @param {string[]} candidates
+ * @param {number} budget
+ * @returns {string}
+ */
+export function pickSmsWithinBudget(candidates, budget) {
+  const list = (candidates || []).filter((text) => typeof text === "string");
+  for (const text of list) {
+    const estimate = estimateSmsSegments(text);
+    if (estimate.encoding === "gsm7" && estimate.characters <= budget) return text;
+  }
+  const gsm = list.filter((text) => estimateSmsSegments(text).encoding === "gsm7");
+  const pool = gsm.length ? gsm : list;
+  if (!pool.length) return "";
+  return pool.reduce((best, text) =>
+    estimateSmsSegments(text).characters < estimateSmsSegments(best).characters ? text : best
+  );
 }
 
 /**

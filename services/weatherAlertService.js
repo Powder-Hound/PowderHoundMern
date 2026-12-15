@@ -10,6 +10,7 @@ import { splitAggregatedEmailMessages } from "../utils/emailUtils.js";
 import { sendPushNotification } from "../services/pushNotificationService.js";
 import { isPowderAlertCronEnabled } from "../utils/stormAlertGate.js";
 import { StormAlertState } from "../models/stormAlertState.model.js";
+import { shouldSendStormSms } from "../utils/smsOptOut.js";
 import {
   buildStormMessages,
   formatStormEmailLine,
@@ -71,7 +72,7 @@ export const fetchVisualCrossingAlerts = async () => {
           { "notificationsActive.pushNotification": true },
         ],
       },
-      "resortPreference notificationsActive alertThreshold areaCode phoneNumber email pushToken"
+      "resortPreference notificationsActive alertThreshold areaCode phoneNumber email pushToken smsOptOut"
     );
 
     if (!users.length) {
@@ -138,6 +139,7 @@ export const fetchVisualCrossingAlerts = async () => {
       const copy = buildStormMessages({
         triggered: plan.triggered,
         monitoring: plan.monitoring,
+        stickInches: threshold,
       });
       const included = [...plan.triggered, ...plan.monitoring];
       const notificationIds = [];
@@ -178,7 +180,7 @@ export const fetchVisualCrossingAlerts = async () => {
 
       console.log(`📤 SMS body for user ${user._id}:\n`, copy.sms);
 
-      if (user.notificationsActive.phone) {
+      if (shouldSendStormSms(user)) {
         const smsSegments = splitAggregatedMessages([copy.sms]);
         for (const segment of smsSegments) {
           try {

@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import mongoose from "mongoose";
 import { Notification } from "../models/notification.model.js";
 import { StormAlertState } from "../models/stormAlertState.model.js";
-import { isGsm7 } from "../utils/smsUtils.js";
+import { estimateSmsSegments, isGsm7 } from "../utils/smsUtils.js";
 import {
   addUtcDays,
   buildStormMessages,
@@ -14,6 +14,7 @@ import {
   formatStormDate,
   groupQualifyingDays,
   planMorningAlert,
+  shortenResortLabels,
   stormsForResort,
   utcDay,
 } from "../utils/stormRadar.js";
@@ -195,6 +196,7 @@ describe("three-band morning rule", () => {
     assert.equal(onWatch.send, true);
     assert.equal(onWatch.triggered[0].reason, "new");
     assert.equal(onWatch.triggered[0].leadDays, 15);
+    assert.equal(onWatch.triggered[0].lastShownInches, null);
   });
 
   it("sends one message: Breck under New and Alta under Other, and resets Alta's clock", () => {
@@ -336,6 +338,8 @@ describe("big upgrade trigger", () => {
     const plusSix = at("2026-12-03", 26);
     assert.equal(plusSix.send, true);
     assert.equal(plusSix.triggered[0].reason, "upgrade");
+    assert.equal(plusSix.triggered[0].lastShownInches, 20);
+    assert.equal(plusSix.nextStates[0].lastShownInches, 26);
 
     const plusHalf = at("2026-12-03", 30);
     assert.equal(plusHalf.send, true);
@@ -418,15 +422,15 @@ describe("storm date labels", () => {
     const sameMonth = copyFor("2026-12-10", "2026-12-11");
     const boundary = copyFor("2026-11-30", "2026-12-01");
 
-    assert.equal(single.sms.includes('Alta 18" Dec 10\n'), true);
+    assert.equal(single.sms.includes('Alta 18" Thu Dec 10, 12 days out.'), true);
     assert.equal(single.email.includes("starts Dec 10 (12 days out)"), true);
     assert.equal(single.pushBody.includes('Alta 18" Dec 10 (12d)'), true);
 
-    assert.equal(sameMonth.sms.includes('Alta 18" Dec 10-11\n'), true);
+    assert.equal(sameMonth.sms.includes('Alta 18" Thu Dec 10-11, 12 days out.'), true);
     assert.equal(sameMonth.email.includes("starts Dec 10-11 (12 days out)"), true);
     assert.equal(sameMonth.pushBody.includes('Alta 18" Dec 10-11 (12d)'), true);
 
-    assert.equal(boundary.sms.includes('Alta 18" Nov 30-Dec 1\n'), true);
+    assert.equal(boundary.sms.includes('Alta 18" Mon Nov 30-Dec 1, 12 days out.'), true);
     assert.equal(boundary.email.includes("starts Nov 30-Dec 1 (12 days out)"), true);
     assert.equal(boundary.pushBody.includes('Alta 18" Nov 30-Dec 1 (12d)'), true);
 
@@ -476,8 +480,8 @@ describe("two-section radar copy", () => {
     const copy = buildStormMessages({ triggered: [single], monitoring: [] });
     const expectedSms = [
       "New PowAlerts!",
-      'Alta 18" Dec 16-17',
-      "Open -> https://powalert.com/dashboard",
+      'Alta 18" Wed Dec 16-17, 15 days out, 32" total.',
+      "Send to your ski crew: https://powalert.com/forecast",
     ].join("\n");
     const expectedEmail = [
       "New PowAlerts!",
@@ -517,10 +521,11 @@ describe("two-section radar copy", () => {
     });
     const expectedSms = [
       "New PowAlerts!",
-      'Breck 16" Dec 16',
+      'Breck 16" Wed Dec 16 (14d)',
       "Other PowAlerts You're Monitoring",
-      'Alta 18" Dec 16',
-      "Open -> https://powalert.com/dashboard",
+      'Alta 18" Wed Dec 16 (14d)',
+      "Send to your ski crew:",
+      "https://powalert.com/forecast",
     ].join("\n");
     const expectedEmail = [
       "New PowAlerts!",
@@ -549,12 +554,422 @@ describe("two-section radar copy", () => {
     assert.equal(copy.email, expectedEmail);
     assert.equal(copy.pushBody, expectedPush);
     assert.equal(isGsm7(copy.sms), true);
-    assert.equal((copy.sms.match(/Open -> /g) || []).length, 1);
+    assert.equal((copy.sms.match(/https:\/\/powalert\.com\/forecast/g) || []).length, 1);
+    assert.equal(copy.sms.includes("utm_"), false);
+    assert.equal((copy.email.match(/Open -> /g) || []).length, 1);
     for (const channel of [copy.sms, copy.email, copy.pushBody]) {
       for (const snippet of LODGING_SNIPPETS) {
         assert.equal(channel.includes(snippet), false, snippet);
       }
     }
+  });
+});
+
+describe("logged storm texts E1-E5", () => {
+  const id = {
+    winterPark: "66eb1b97cbd1c8aacee63a83",
+    steamboat: "66eb1b97cbd1c8aacee63a80",
+    aspen: "66eb1b97cbd1c8aacee63a7b",
+    vail: "66eb1b97cbd1c8aacee63a7d",
+    alta: "66eb1b97cbd1c8aacee63a6f",
+    targhee: "66eb1b97cbd1c8aacee63abd",
+    fernie: "66eb1b97cbd1c8aacee63af9",
+    whitefish: "66eb1b97cbd1c8aacee63ac2",
+  };
+  const stick = 12;
+  const was = 18;
+
+  function hill(resortId, resortName, days, when) {
+    return stormsForResort({ resortId, resortName, days }, stick, when);
+  }
+
+  function shown(resortId, start, end, inches) {
+    return {
+      resortId,
+      stormStart: utcDay(start),
+      stormEnd: utcDay(end),
+      lastShownAt: utcDay("2026-12-10"),
+      lastShownInches: inches,
+      lastShownBand: "plan",
+    };
+  }
+
+  function expectSms(label, sms, expected) {
+    const estimate = estimateSmsSegments(sms);
+    console.log(`SAMPLE ${label}: ${estimate.characters} chars, ${estimate.segments} seg`);
+    console.log(sms);
+    assert.equal(sms, expected);
+    assert.equal(isGsm7(sms), true);
+    assert.equal(sms.includes("utm_"), false);
+    assert.equal(estimate.encoding, "gsm7");
+    return estimate;
+  }
+
+  it("E1 one hill, new, stick 12, today Tue 15 Dec 2026", () => {
+    const now = "2026-12-15";
+    const plan = planMorningAlert(
+      hill(id.winterPark, "Winter Park Resort", [{ date: "2026-12-22", inches: 15 }], now),
+      [],
+      now
+    );
+    assert.equal(plan.triggered[0].reason, "new");
+    assert.equal(plan.triggered[0].leadDays, 7);
+    assert.equal(plan.triggered[0].lastShownInches, null);
+    const sms = buildStormMessages({
+      triggered: plan.triggered,
+      monitoring: plan.monitoring,
+      stickInches: stick,
+    }).sms;
+    const estimate = expectSms(
+      "E1",
+      sms,
+      [
+        "New PowAlerts!",
+        'Winter Park Resort 15" Tue Dec 22, 7 days out. Over your 12" stick.',
+        "Send to your ski crew: https://powalert.com/forecast/winter-park",
+      ].join("\n")
+    );
+    assert.equal(estimate.segments, 1);
+    assert.equal(estimate.characters, 147);
+  });
+
+  it("E2 drops the crew phrase before the lead tags to stay in one segment", () => {
+    const now = "2026-12-15";
+    const plan = planMorningAlert(
+      [
+        ...hill(id.winterPark, "Winter Park Resort", [{ date: "2026-12-22", inches: 15 }], now),
+        ...hill(id.steamboat, "Steamboat", [{ date: "2026-12-22", inches: 13 }], now),
+      ],
+      [shown(id.steamboat, "2026-12-22", "2026-12-22", 13)],
+      now
+    );
+    assert.deepEqual(
+      plan.triggered.map((storm) => storm.resortName),
+      ["Winter Park Resort"]
+    );
+    assert.deepEqual(
+      plan.monitoring.map((storm) => storm.resortName),
+      ["Steamboat"]
+    );
+    const sms = buildStormMessages({
+      triggered: plan.triggered,
+      monitoring: plan.monitoring,
+      stickInches: stick,
+    }).sms;
+    const estimate = expectSms(
+      "E2",
+      sms,
+      [
+        "New PowAlerts!",
+        'Winter Park Resort 15" Tue Dec 22 (7d)',
+        "Other PowAlerts You're Monitoring",
+        'Steamboat 13" Tue Dec 22 (7d)',
+        "https://powalert.com/forecast",
+      ].join("\n")
+    );
+    assert.equal(estimate.segments, 1);
+    assert.equal(estimate.characters, 147);
+    assert.equal(sms.includes("Send to your ski crew:"), false);
+  });
+
+  it("E3 keeps lead tags inside the two-segment budget", () => {
+    const now = "2026-12-15";
+    const storms = [
+      ...hill(id.aspen, "Aspen Snowmass", [{ date: "2026-12-22", inches: 18 }], now),
+      ...hill(id.vail, "Vail", [{ date: "2026-12-22", inches: 17 }], now),
+      ...hill(id.steamboat, "Steamboat", [{ date: "2026-12-22", inches: 13 }], now),
+      ...hill(
+        id.alta,
+        "Alta Ski Area",
+        [
+          { date: "2026-12-21", inches: 18 },
+          { date: "2026-12-22", inches: 12 },
+        ],
+        now
+      ),
+      ...hill("hidden-1", "Hidden One", [{ date: "2026-12-22", inches: 12 }], now),
+      ...hill("hidden-2", "Hidden Two", [{ date: "2026-12-22", inches: 12 }], now),
+      ...hill("hidden-3", "Hidden Three", [{ date: "2026-12-22", inches: 12 }], now),
+    ];
+    const plan = planMorningAlert(
+      storms,
+      [
+        shown(id.alta, "2026-12-21", "2026-12-22", 18),
+        shown("hidden-1", "2026-12-22", "2026-12-22", 12),
+        shown("hidden-2", "2026-12-22", "2026-12-22", 12),
+        shown("hidden-3", "2026-12-22", "2026-12-22", 12),
+      ],
+      now
+    );
+    const sms = buildStormMessages({
+      triggered: plan.triggered,
+      monitoring: plan.monitoring,
+      stickInches: stick,
+    }).sms;
+    const estimate = expectSms(
+      "E3",
+      sms,
+      [
+        "New PowAlerts!",
+        'Aspen Snowmass 18" Tue Dec 22 (7d)',
+        'Vail 17" Tue Dec 22 (7d)',
+        'Steamboat 13" Tue Dec 22 (7d)',
+        "Other PowAlerts You're Monitoring",
+        'Alta Ski Area 18" Mon Dec 21-22 (6d)',
+        "+3 more. Send to your ski crew:",
+        "https://powalert.com/forecast",
+      ].join("\n")
+    );
+    assert.equal(estimate.segments, 2);
+    assert.equal(estimate.characters, 237);
+    assert.equal(sms.includes("Hidden"), false);
+  });
+
+  it("E4 says today and up from 18 on the storm already under way", () => {
+    const now = "2026-12-15";
+    const storms = [
+      ...hill(id.targhee, "Grand Targhee Resort", [{ date: "2026-12-15", inches: 25 }], now),
+      ...hill(
+        id.targhee,
+        "Grand Targhee Resort",
+        [
+          { date: "2026-12-19", inches: 15 },
+          { date: "2026-12-20", inches: 12 },
+          { date: "2026-12-21", inches: 12 },
+        ],
+        now
+      ),
+      ...hill(id.fernie, "Fernie Alpine Resort", [{ date: "2026-12-26", inches: 14 }], now),
+      ...hill(id.whitefish, "Whitefish Mountain Resort", [{ date: "2026-12-26", inches: 14 }], now),
+    ];
+    for (let extra = 0; extra < 12; extra += 1) {
+      storms.push(
+        ...hill(`extra-${extra}`, `Extra ${extra}`, [{ date: "2026-12-26", inches: 12 }], now)
+      );
+    }
+    const plan = planMorningAlert(
+      storms,
+      [
+        {
+          ...shown(id.targhee, "2026-12-15", "2026-12-15", was),
+          lastShownBand: "lock_in",
+        },
+      ],
+      now
+    );
+    assert.equal(plan.triggered[0].reason, "upgrade");
+    assert.equal(plan.triggered[0].lastShownInches, was);
+    assert.equal(plan.triggered[0].leadDays, 0);
+    const sms = buildStormMessages({
+      triggered: plan.triggered,
+      monitoring: plan.monitoring,
+      stickInches: stick,
+    }).sms;
+    const estimate = expectSms(
+      "E4",
+      sms,
+      [
+        "New PowAlerts!",
+        'Grand Targhee Resort 25" today, up from 18"',
+        'Grand Targhee Resort 15" Sat Dec 19-21 (4d)',
+        'Fernie Alpine Resort 14" Sat Dec 26 (11d)',
+        'Whitefish Mountain Resort 14" Sat Dec 26 (11d)',
+        "+12 more. Send to your ski crew:",
+        "https://powalert.com/forecast",
+      ].join("\n")
+    );
+    assert.equal(estimate.segments, 2);
+    assert.equal(estimate.characters, 254);
+  });
+
+  it("E5 marks the same hill today and 10 days out, today Sat 12 Dec 2026", () => {
+    const now = "2026-12-12";
+    const plan = planMorningAlert(
+      [
+        ...hill(id.steamboat, "Steamboat", [{ date: "2026-12-22", inches: 13 }], now),
+        ...hill(id.steamboat, "Steamboat", [{ date: "2026-12-12", inches: 13 }], now),
+      ],
+      [shown(id.steamboat, "2026-12-12", "2026-12-12", 13)],
+      now
+    );
+    assert.equal(plan.triggered[0].leadDays, 10);
+    assert.equal(plan.monitoring[0].leadDays, 0);
+    const sms = buildStormMessages({
+      triggered: plan.triggered,
+      monitoring: plan.monitoring,
+      stickInches: stick,
+    }).sms;
+    const estimate = expectSms(
+      "E5",
+      sms,
+      [
+        "New PowAlerts!",
+        'Steamboat 13" Tue Dec 22 (10d)',
+        "Other PowAlerts You're Monitoring",
+        'Steamboat 13" today',
+        "Send to your ski crew:",
+        "https://powalert.com/forecast",
+      ].join("\n")
+    );
+    assert.equal(estimate.segments, 1);
+    assert.equal(estimate.characters, 152);
+  });
+});
+
+describe("one-hill reasons and name shortening", () => {
+  it("prints tomorrow, a forecast jump, and a checkpoint", () => {
+    const tomorrow = buildStormMessages({
+      triggered: [
+        {
+          resortId: "66eb1b97cbd1c8aacee63a83",
+          resortName: "Winter Park Resort",
+          start: utcDay("2026-12-16"),
+          end: utcDay("2026-12-16"),
+          peakInches: 15,
+          totalInches: 15,
+          leadDays: 1,
+          reason: "new",
+          lastShownInches: null,
+        },
+      ],
+      monitoring: [],
+      stickInches: 12,
+    }).sms;
+    assert.equal(
+      tomorrow,
+      [
+        "New PowAlerts!",
+        'Winter Park Resort 15" Wed Dec 16, tomorrow. Over your 12" stick.',
+        "Send to your ski crew: https://powalert.com/forecast/winter-park",
+      ].join("\n")
+    );
+
+    const jumped = buildStormMessages({
+      triggered: [
+        {
+          resortId: "alta",
+          resortName: "Alta",
+          start: utcDay("2026-12-20"),
+          end: utcDay("2026-12-20"),
+          peakInches: 24,
+          totalInches: 24,
+          leadDays: 5,
+          reason: "upgrade",
+          lastShownInches: 18,
+        },
+      ],
+      monitoring: [],
+      stickInches: 12,
+    }).sms;
+    assert.equal(jumped.includes('Forecast up from 18".'), true);
+    assert.equal(isGsm7(jumped), true);
+
+    const today = buildStormMessages({
+      triggered: [
+        {
+          resortId: "alta",
+          resortName: "Alta",
+          start: utcDay("2026-12-15"),
+          end: utcDay("2026-12-15"),
+          peakInches: 25,
+          totalInches: 25,
+          leadDays: 0,
+          reason: "upgrade",
+          lastShownInches: 18,
+        },
+      ],
+      monitoring: [],
+      stickInches: 12,
+    }).sms;
+    assert.equal(today.includes('Alta 25" today, up from 18".'), true);
+
+    const checkpoint = buildStormMessages({
+      triggered: [
+        {
+          resortId: "alta",
+          resortName: "Alta",
+          start: utcDay("2026-12-20"),
+          end: utcDay("2026-12-20"),
+          peakInches: 14,
+          totalInches: 14,
+          leadDays: 5,
+          reason: "checkpoint",
+          lastShownInches: 14,
+        },
+      ],
+      monitoring: [],
+      stickInches: 12,
+    }).sms;
+    assert.equal(checkpoint.includes("Still on track."), true);
+    assert.equal(estimateSmsSegments(tomorrow).segments, 1);
+    assert.equal(estimateSmsSegments(jumped).segments, 1);
+    assert.equal(estimateSmsSegments(today).segments, 1);
+    assert.equal(estimateSmsSegments(checkpoint).segments, 1);
+  });
+
+  it("shortens a long resort name only when the cut does not merge two hills", () => {
+    const shared = shortenResortLabels([
+      { resortId: "a", resortName: "Stevens Pass Resort" },
+      { resortId: "b", resortName: "Stevens Pass" },
+    ]);
+    assert.equal(shared.get("a"), "Stevens Pass Resort");
+    assert.equal(shared.get("b"), "Stevens Pass");
+
+    const solo = shortenResortLabels([
+      { resortId: "wp", resortName: "Winter Park Resort" },
+    ]);
+    assert.equal(solo.get("wp"), "Winter Park");
+
+    const twice = shortenResortLabels([
+      { resortId: "gt", resortName: "Grand Targhee Resort" },
+      { resortId: "gt", resortName: "Grand Targhee Resort" },
+    ]);
+    assert.equal(twice.get("gt"), "Grand Targhee");
+
+    const longName = `${"North".repeat(16)} Resort`;
+    const sms = buildStormMessages({
+      triggered: [
+        {
+          resortId: "long-hill",
+          resortName: longName,
+          start: utcDay("2026-12-22"),
+          end: utcDay("2026-12-22"),
+          peakInches: 15,
+          totalInches: 15,
+          leadDays: 7,
+          reason: "new",
+        },
+      ],
+      monitoring: [],
+      stickInches: 12,
+    }).sms;
+    const estimate = estimateSmsSegments(sms);
+    assert.equal(estimate.encoding, "gsm7");
+    assert.equal(estimate.segments, 1);
+    assert.equal(estimate.characters <= 160, true);
+    assert.equal(sms.includes(longName), false);
+    assert.equal(sms.includes("North".repeat(16)), true);
+  });
+
+  it("falls back to the forecast hub when the resort id has no slug", () => {
+    const sms = buildStormMessages({
+      triggered: [
+        {
+          resortId: "not-a-resort",
+          resortName: "Vail",
+          start: utcDay("2026-12-22"),
+          end: utcDay("2026-12-22"),
+          peakInches: 15,
+          totalInches: 15,
+          leadDays: 7,
+          reason: "new",
+        },
+      ],
+      monitoring: [],
+      stickInches: 12,
+    }).sms;
+    assert.equal(sms.endsWith("Send to your ski crew: https://powalert.com/forecast"), true);
+    assert.equal(sms.includes("/forecast/vail"), false);
   });
 });
 
@@ -587,6 +1002,8 @@ describe("storm state storage stays compatible with old notification rows", () =
     const source = readFileSync(join(root, "../services/weatherAlertService.js"), "utf8");
     assert.match(source, /planMorningAlert/);
     assert.match(source, /buildStormMessages/);
+    assert.match(source, /stickInches: threshold/);
+    assert.match(source, /shouldSendStormSms/);
     assert.doesNotMatch(source, /Book Now/);
     assert.doesNotMatch(source, /No lodging links available/);
     assert.doesNotMatch(source, /🏨/);
