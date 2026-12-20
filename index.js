@@ -23,6 +23,7 @@ import smsRouter from "./api/sms.routes.js";
 import { serveAdminHtml } from "./controllers/admin.controller.js";
 import startVisualCrossingCron from "./cron/visualCrossingCron.js";
 import startObsArchiveCron from "./cron/obsArchiveCron.js";
+import startWelcomeSmsCron from "./cron/welcomeSmsCron.js";
 import { errorHandler } from "./middleware/errorMiddleware.js";
 
 const publicDir = join(dirname(fileURLToPath(import.meta.url)), "public");
@@ -87,4 +88,6 @@ app.listen(port, () => {
   startVisualCrossingCron();
   // Observation archive stays unscheduled until ENABLE_OBS_ARCHIVE is "true".
   startObsArchiveCron();
+  // Welcome MMS and 0-resort nudge stay unscheduled until their flags are "true".
+  startWelcomeSmsCron();
 });

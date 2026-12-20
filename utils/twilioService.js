@@ -1,6 +1,9 @@
 import dotenv from "dotenv";
 import path from "path";
 import twilio from "twilio";
+import { buildTwilioMessagePayload } from "./twilioPayload.js";
+
+export { buildTwilioMessagePayload, twilioStatusCallbackUrl } from "./twilioPayload.js";
 
 dotenv.config({ path: path.resolve(process.cwd(), ".env") });
 
@@ -14,14 +17,16 @@ const client = twilio(
   process.env.TWILIO_AUTH_TOKEN
 );
 
-export const sendTextMessage = async (to, message) => {
+export const sendTextMessage = async (to, message, options = {}) => {
   try {
-    const response = await client.messages.create({
-      body: message,
-      from: process.env.TWILIO_PHONE_NUMBER,
-      to,
-    });
-    console.log(`📩 Text message sent to ${to}: ${response.sid}`);
+    const response = await client.messages.create(
+      buildTwilioMessagePayload({
+        to,
+        body: message,
+        mediaUrl: options?.mediaUrl,
+      })
+    );
+    console.log(`📩 Text message sent: ${response.sid}`);
     return response;
   } catch (error) {
     console.error("❌ Error sending SMS:", error.message, error.stack);

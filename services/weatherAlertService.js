@@ -10,7 +10,11 @@ import { splitAggregatedEmailMessages } from "../utils/emailUtils.js";
 import { sendPushNotification } from "../services/pushNotificationService.js";
 import { isPowderAlertCronEnabled } from "../utils/stormAlertGate.js";
 import { StormAlertState } from "../models/stormAlertState.model.js";
-import { shouldSendStormSms } from "../utils/smsOptOut.js";
+import {
+  isUnsubscribedRecipientError,
+  shouldSendStormSms,
+  smsUnsubscribedUpdate,
+} from "../utils/smsOptOut.js";
 import {
   buildStormMessages,
   formatStormEmailLine,
@@ -186,6 +190,19 @@ export const fetchVisualCrossingAlerts = async () => {
           try {
             await sendTextMessage(`${user.phoneNumber}`, segment);
           } catch (error) {
+            if (isUnsubscribedRecipientError(error)) {
+              try {
+                await User.updateOne(
+                  { _id: user._id },
+                  smsUnsubscribedUpdate(new Date())
+                );
+              } catch (optOutError) {
+                console.error(
+                  `❌ Failed to record 21610 opt-out for user ${user._id}:`,
+                  optOutError
+                );
+              }
+            }
             console.warn(`⚠️ SMS failed for ${user.phoneNumber} segment: ${error.message}`);
           }
         }
