@@ -63,6 +63,21 @@ export function shouldSendStormSms(user) {
   return true;
 }
 
+/** Twilio: Attempt to send to unsubscribed recipient. */
+export const TWILIO_UNSUBSCRIBED_ERROR = 21610;
+export const TWILIO_UNSUBSCRIBED_KEYWORD = "TWILIO_21610";
+
+export function twilioErrorCode(error) {
+  const raw = error?.code ?? error?.errorCode ?? error?.ErrorCode;
+  if (raw == null || raw === "") return null;
+  const n = Number(raw);
+  return Number.isFinite(n) ? n : null;
+}
+
+export function isUnsubscribedRecipientError(error) {
+  return twilioErrorCode(error) === TWILIO_UNSUBSCRIBED_ERROR;
+}
+
 export function smsKeywordUpdate(action, keyword, at) {
   return {
     $set: {
@@ -74,4 +89,9 @@ export function smsKeywordUpdate(action, keyword, at) {
       },
     },
   };
+}
+
+/** Record a Twilio 21610 so the number is never retried. */
+export function smsUnsubscribedUpdate(at) {
+  return smsKeywordUpdate("out", TWILIO_UNSUBSCRIBED_KEYWORD, at);
 }

@@ -52,3 +52,43 @@ In the Twilio console, on the PowAlert sender, set **A message comes in** to:
 Do not set that webhook from this repo. It is a Twilio console change.
 
 The route checks `X-Twilio-Signature` with `TWILIO_AUTH_TOKEN` (the same token the send path already uses). A bad signature is `403`. STOP, STOPALL, UNSUBSCRIBE, CANCEL, END, and QUIT set `notificationsActive.phone` to false and store `smsOptOut` (`status: "out"`, the keyword, and the time). START, and the standard Twilio opt-in keywords UNSTOP and YES, set the phone flag back to true and store `status: "in"`. The reply is empty TwiML (`<Response/>`) so Twilio's own opt-out reply is not sent twice. A recorded opt-out is skipped on the next morning send even if the phone flag is still true. Email and push are unchanged.
+
+## Twilio status callback
+
+On the same PowAlert sender, set the status callback to:
+
+- Method: `POST`
+- URL: `https://powderhoundmern.onrender.com/api/sms/status`
+- Content type: `application/x-www-form-urlencoded`
+
+Do not set that callback from this repo. The route uses the same `X-Twilio-Signature` check as `/api/sms/inbound`. When Twilio reports error `21610` (unsubscribed recipient), the matching user is marked opted out: `smsOptOut` is `{ status: "out", keyword: "TWILIO_21610", at }` and `notificationsActive.phone` is false. Send-time `21610` rejections on storm alerts, welcome MMS, the 0-resort nudge, and the catch-up script record the same opt-out so the number is never retried.
+
+Set `TWILIO_STATUS_CALLBACK_URL` to that public URL if outbound messages should include `statusCallback`. Leave it unset to omit the field. Tests and local envs work with it unset.
+
+## Welcome MMS, 0-resort nudge, and catch-up
+
+These jobs stay off until their flags are exactly `true`. Do not set the flags in this repo.
+
+- `ENABLE_WELCOME_SMS_CRON` — default off. When `true`, a job every 5 minutes sends the welcome contact-card MMS to new signups.
+- `ENABLE_WELCOME_NUDGE_CRON` — default off. When `true`, an hourly job sends the 24-hour 0-resort plain SMS.
+- `WELCOME_SMS_DELAY_MINUTES` — default `5`. Flow 1 waits this long after `createdAt` so `/onboarding` and `/go` can finish picking hills.
+- `WELCOME_SMS_MAX_AGE_HOURS` — default `24`. Flow 1 ignores older accounts, so turning the flag on later does not blast historical users.
+- `POWALERT_VCARD_URL` — default `https://powalert.com/powalert.vcf`.
+- `TWILIO_STATUS_CALLBACK_URL` — optional status callback URL on outbound messages.
+- `WELCOME_SMS_CATCHUP_INTERVAL_MS` — default `1000`. Gap between live catch-up sends.
+
+Welcome and nudge eligibility requires `notificationsActive.phone === true`, no recorded opt-out (`shouldSendStormSms`), and a valid US E.164 phone. Welcome and nudge bodies keep `powalert.com/go`. Every body keeps a STOP line.
+
+`scripts/welcomeSmsCatchup.js` is dry-run by default. `--dry-run` prints the wave, body, whether the `.vcf` is attached, eligible count, skip counts, GSM-7 segment counts, up to 5 masked sample phones, and estimated cost. It sends nothing.
+
+```
+node scripts/welcomeSmsCatchup.js --wave=1
+node scripts/welcomeSmsCatchup.js --wave=2 --dry-run
+```
+
+`--live` sends sequentially. `--live` needs Colin's yes. Do not run it against production until that yes. Live sending refuses the 7:30 AM MT storm-alert window unless `--override-storm-window` is passed, and refuses hours outside 9 AM-7 PM America/Denver unless `--override-quiet-hours` is passed.
+
+```
+node scripts/welcomeSmsCatchup.js --wave=1 --live
+node scripts/welcomeSmsCatchup.js --wave=2 --live
+```

@@ -13,6 +13,10 @@ const SERVER_OWNED_USER_FIELDS = [
   "permissions",
   "emailMarketingConsentAt",
   "phoneVerifySID",
+  "welcome_vcard_sent_at",
+  "zero_resort_nudge_sent_at",
+  "contact_card_sent_at",
+  "smsOptOut",
 ];
 
 const phoneLookupFilter = (phoneNumber) => {
@@ -51,7 +55,11 @@ export const createUser = async (req, res) => {
     ...applySignupAttribution(user),
     name: user.name ?? "",
     phoneNumber,
+    welcome_vcard_sent_at: null,
+    zero_resort_nudge_sent_at: null,
+    contact_card_sent_at: null,
   });
+  newUser.smsOptOut = undefined;
 
   if (newUser.password) {
     newUser.password = await hashPassword(user.password);

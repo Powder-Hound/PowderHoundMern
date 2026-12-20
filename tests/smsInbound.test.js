@@ -299,6 +299,7 @@ describe("inbound route is mounted", () => {
     assert.match(index, /app\.use\("\/api\/sms", smsRouter\)/);
     assert.match(route, /twilio\.validateRequest/);
     assert.match(route, /"\/inbound"/);
+    assert.match(route, /"\/status"/);
     assert.match(readme, /https:\/\/powderhoundmern\.onrender\.com\/api\/sms\/inbound/);
     assert.match(readme, /Do not set that webhook from this repo/);
   });
