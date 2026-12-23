@@ -48,6 +48,7 @@ describe("buildPowderAlertSms", () => {
     assert.equal((body.match(/https:\/\/powalert\.com\/forecast/g) || []).length, 1);
     assert.equal(body.includes("utm_"), false);
     assert.equal(body.includes("/dashboard"), false);
+    assert.equal(body.endsWith("Reply STOP to opt out"), true);
 
     for (const snippet of FORBIDDEN_SMS_SNIPPETS) {
       assert.equal(
@@ -64,6 +65,7 @@ describe("buildPowderAlertSms", () => {
       "New PowAlerts!",
       'Vail 18" Sat Feb 14',
       "Send to your ski crew: https://powalert.com/forecast",
+      "Reply STOP to opt out",
     ].join("\n");
     const estimate = estimateSmsSegments(body);
 
@@ -72,6 +74,7 @@ describe("buildPowderAlertSms", () => {
 
     assert.equal(body, expected);
     assert.equal(estimate.segments, 1);
+    assert.equal(estimate.characters, 109);
     assert.equal(isGsm7(body), true);
   });
 
@@ -94,12 +97,13 @@ describe("buildPowderAlertSms", () => {
     const body = buildPowderAlertSms(alerts);
     const expected = [
       "New PowAlerts!",
-      'Vail 18" Sat Feb 14',
-      'Aspen 14" Sat Feb 14',
-      'Park City 12" Sat Feb 14',
-      'Breckenridge 9" Sat Feb 14',
+      'Vail 18" Feb 14',
+      'Aspen 14" Feb 14',
+      'Park City 12" Feb 14',
+      'Breckenridge 9" Feb 14',
       "+1 more",
       "https://powalert.com/forecast",
+      "Reply STOP to opt out",
     ].join("\n");
     const estimate = estimateSmsSegments(body);
 
@@ -134,6 +138,7 @@ describe("buildPowderAlertSms", () => {
         "New PowAlerts!",
         'Vail 18" Sat Feb 14-15, 28" total.',
         "Send to your ski crew: https://powalert.com/forecast",
+        "Reply STOP to opt out",
       ].join("\n")
     );
     assert.equal(body.includes("10"), false);
@@ -151,7 +156,15 @@ describe("buildPowderAlertSms", () => {
     assert.equal(gsm.encoding, "gsm7");
     assert.equal(gsm.segments, 1);
     assert.equal(ucs2.encoding, "ucs2");
-    assert.equal(ucs2.segments, 2);
+    assert.equal(ucs2.segments, 3);
+    assert.equal(ucs2.segments > gsm.segments, true);
+  });
+
+  it("keeps the SMS fixture free of lodging and booking copy", () => {
+    const source = JSON.stringify(VAIL_ASPEN_PARK_CITY_ALERTS);
+    for (const snippet of ["Book Now", "expedia.com", "No lodging links available", "expediaLink"]) {
+      assert.equal(source.includes(snippet), false, snippet);
+    }
   });
 });
 

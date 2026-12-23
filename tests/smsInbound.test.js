@@ -301,5 +301,7 @@ describe("inbound route is mounted", () => {
     assert.match(route, /"\/inbound"/);
     assert.match(readme, /https:\/\/powderhoundmern\.onrender\.com\/api\/sms\/inbound/);
     assert.match(readme, /Do not set that webhook from this repo/);
+    assert.match(readme, /Reply STOP to opt out/);
+    assert.match(readme, /notifications only/);
   });
 });

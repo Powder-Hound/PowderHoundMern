@@ -63,6 +63,7 @@ export function formatSnowInches(value) {
  * qualifying days (or a single gap day) collapse to the peak inches.
  * Two sections when a caller passes pre-grouped storms via buildStormMessages.
  * Lodging and emoji stay out of the text. The body stays in the GSM-7 alphabet.
+ * Every storm SMS ends with "Reply STOP to opt out".
  *
  * @param {Array<{resortId?: unknown, resortName: string, snowfall: number, alertDate: Date|string}>} alerts
  * @returns {string}
@@ -179,6 +180,7 @@ export function stormSmsBudget(legacyText, { oneHill = false } = {}) {
  *   2. lead tags removed
  *   3. weekday removed
  *   4. long resort names shortened
+ * The "Reply STOP to opt out" line stays on every candidate.
  * @param {string[]} candidates
  * @param {number} budget
  * @returns {string}
