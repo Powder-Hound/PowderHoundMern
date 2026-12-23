@@ -17,6 +17,7 @@
 
 import { FORECAST_HUB_URL, forecastUrlForResort } from "./resortForecastSlug.js";
 import {
+  estimateSmsSegments,
   pickSmsWithinBudget,
   shortWeekdayFromForecastDate,
   stormSmsBudget,
@@ -26,6 +27,8 @@ const MS_DAY = 24 * 60 * 60 * 1000;
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const DASHBOARD_URL = "https://powalert.com/dashboard";
 const CREW_LINE = "Send to your ski crew:";
+/** Required A2P 10DLC opt-out line. Never dropped by the length guard. */
+export const SMS_OPT_OUT_LINE = "Reply STOP to opt out";
 const RESORT_NAME_SUFFIXES = [
   " Ski & Snowboard Resort",
   " Ski and Snowboard Area",
@@ -549,7 +552,47 @@ function renderSmsCandidate(shown, hidden, oneHill, stick, flag) {
   const body = parts.join("\n");
   const url = oneHill ? forecastUrlForResort(shown[0]?.storm?.resortId) : FORECAST_HUB_URL;
   const footer = smsFooter({ oneHill, url, phrase: flag.phrase, hidden });
-  return body ? `${body}\n${footer}` : footer;
+  const withFooter = body ? `${body}\n${footer}` : footer;
+  return `${withFooter}\n${SMS_OPT_OUT_LINE}`;
+}
+
+function truncateLabel(name, maxLen) {
+  const text = String(name ?? "");
+  if (text.length <= maxLen) return text;
+  return text.slice(0, Math.max(1, maxLen)).trim();
+}
+
+/**
+ * Last-resort one-hill fit: keep the STOP line, URL, and storm facts,
+ * and cut a still-too-long resort label so the body stays in 160 GSM-7.
+ */
+function renderTruncatedOneHill(shown, stick, budget) {
+  const flag = { phrase: false, lead: false, weekday: false, shorten: true };
+  const storm = shown[0]?.storm;
+  const original = String(storm?.resortName ?? "");
+  let low = 1;
+  let high = original.length;
+  let best = renderSmsCandidate(shown, 0, true, stick, flag);
+  while (low <= high) {
+    const mid = Math.floor((low + high) / 2);
+    const candidate = renderSmsCandidate(
+      shown.map((row) => ({
+        ...row,
+        storm: { ...row.storm, resortName: truncateLabel(original, mid) },
+      })),
+      0,
+      true,
+      stick,
+      { ...flag, shorten: false }
+    );
+    if (estimateSmsSegments(candidate).characters <= budget) {
+      best = candidate;
+      low = mid + 1;
+    } else {
+      high = mid - 1;
+    }
+  }
+  return best;
 }
 
 function renderStormSms(triggered, monitoring, stick) {
@@ -566,7 +609,10 @@ function renderStormSms(triggered, monitoring, stick) {
   const candidates = SMS_DETAIL_FLAGS.map((flag) =>
     renderSmsCandidate(shown, hidden, oneHill, stick, flag)
   );
-  return pickSmsWithinBudget(candidates, budget);
+  const picked = pickSmsWithinBudget(candidates, budget);
+  if (!oneHill) return picked;
+  if (estimateSmsSegments(picked).characters <= budget) return picked;
+  return renderTruncatedOneHill(shown, stick, budget);
 }
 
 export function formatStormEmailLine(storm) {

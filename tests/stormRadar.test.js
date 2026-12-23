@@ -15,6 +15,7 @@ import {
   groupQualifyingDays,
   planMorningAlert,
   shortenResortLabels,
+  SMS_OPT_OUT_LINE,
   stormsForResort,
   utcDay,
 } from "../utils/stormRadar.js";
@@ -482,6 +483,7 @@ describe("two-section radar copy", () => {
       "New PowAlerts!",
       'Alta 18" Wed Dec 16-17, 15 days out, 32" total.',
       "Send to your ski crew: https://powalert.com/forecast",
+      SMS_OPT_OUT_LINE,
     ].join("\n");
     const expectedEmail = [
       "New PowAlerts!",
@@ -506,6 +508,9 @@ describe("two-section radar copy", () => {
     assert.equal(copy.pushBody, expectedPush);
     assert.equal(copy.sms.includes("Other PowAlerts"), false);
     assert.equal(copy.email.includes("Other PowAlerts"), false);
+    assert.equal(copy.sms.endsWith(SMS_OPT_OUT_LINE), true);
+    assert.equal(copy.email.includes(SMS_OPT_OUT_LINE), false);
+    assert.equal(copy.pushBody.includes(SMS_OPT_OUT_LINE), false);
     assert.equal(isGsm7(copy.sms), true);
     for (const channel of [copy.sms, copy.email, copy.pushBody]) {
       for (const snippet of LODGING_SNIPPETS) {
@@ -524,8 +529,8 @@ describe("two-section radar copy", () => {
       'Breck 16" Wed Dec 16 (14d)',
       "Other PowAlerts You're Monitoring",
       'Alta 18" Wed Dec 16 (14d)',
-      "Send to your ski crew:",
       "https://powalert.com/forecast",
+      SMS_OPT_OUT_LINE,
     ].join("\n");
     const expectedEmail = [
       "New PowAlerts!",
@@ -601,6 +606,7 @@ describe("logged storm texts E1-E5", () => {
     assert.equal(sms, expected);
     assert.equal(isGsm7(sms), true);
     assert.equal(sms.includes("utm_"), false);
+    assert.equal(sms.endsWith(SMS_OPT_OUT_LINE), true);
     assert.equal(estimate.encoding, "gsm7");
     return estimate;
   }
@@ -626,14 +632,16 @@ describe("logged storm texts E1-E5", () => {
       [
         "New PowAlerts!",
         'Winter Park Resort 15" Tue Dec 22, 7 days out. Over your 12" stick.',
-        "Send to your ski crew: https://powalert.com/forecast/winter-park",
+        "https://powalert.com/forecast/winter-park",
+        SMS_OPT_OUT_LINE,
       ].join("\n")
     );
     assert.equal(estimate.segments, 1);
-    assert.equal(estimate.characters, 147);
+    assert.equal(estimate.characters, 146);
+    assert.equal(sms.includes("Send to your ski crew:"), false);
   });
 
-  it("E2 drops the crew phrase before the lead tags to stay in one segment", () => {
+  it("E2 drops the crew phrase and lead tags to stay in one segment", () => {
     const now = "2026-12-15";
     const plan = planMorningAlert(
       [
@@ -661,15 +669,17 @@ describe("logged storm texts E1-E5", () => {
       sms,
       [
         "New PowAlerts!",
-        'Winter Park Resort 15" Tue Dec 22 (7d)',
+        'Winter Park Resort 15" Tue Dec 22',
         "Other PowAlerts You're Monitoring",
-        'Steamboat 13" Tue Dec 22 (7d)',
+        'Steamboat 13" Tue Dec 22',
         "https://powalert.com/forecast",
+        SMS_OPT_OUT_LINE,
       ].join("\n")
     );
     assert.equal(estimate.segments, 1);
-    assert.equal(estimate.characters, 147);
+    assert.equal(estimate.characters, 159);
     assert.equal(sms.includes("Send to your ski crew:"), false);
+    assert.equal(sms.includes("(7d)"), false);
   });
 
   it("E3 keeps lead tags inside the two-segment budget", () => {
@@ -718,10 +728,11 @@ describe("logged storm texts E1-E5", () => {
         'Alta Ski Area 18" Mon Dec 21-22 (6d)',
         "+3 more. Send to your ski crew:",
         "https://powalert.com/forecast",
+        SMS_OPT_OUT_LINE,
       ].join("\n")
     );
     assert.equal(estimate.segments, 2);
-    assert.equal(estimate.characters, 237);
+    assert.equal(estimate.characters, 259);
     assert.equal(sms.includes("Hidden"), false);
   });
 
@@ -776,10 +787,11 @@ describe("logged storm texts E1-E5", () => {
         'Whitefish Mountain Resort 14" Sat Dec 26 (11d)',
         "+12 more. Send to your ski crew:",
         "https://powalert.com/forecast",
+        SMS_OPT_OUT_LINE,
       ].join("\n")
     );
     assert.equal(estimate.segments, 2);
-    assert.equal(estimate.characters, 254);
+    assert.equal(estimate.characters, 276);
   });
 
   it("E5 marks the same hill today and 10 days out, today Sat 12 Dec 2026", () => {
@@ -807,12 +819,13 @@ describe("logged storm texts E1-E5", () => {
         'Steamboat 13" Tue Dec 22 (10d)',
         "Other PowAlerts You're Monitoring",
         'Steamboat 13" today',
-        "Send to your ski crew:",
         "https://powalert.com/forecast",
+        SMS_OPT_OUT_LINE,
       ].join("\n")
     );
     assert.equal(estimate.segments, 1);
-    assert.equal(estimate.characters, 152);
+    assert.equal(estimate.characters, 151);
+    assert.equal(sms.includes("Send to your ski crew:"), false);
   });
 });
 
@@ -840,7 +853,8 @@ describe("one-hill reasons and name shortening", () => {
       [
         "New PowAlerts!",
         'Winter Park Resort 15" Wed Dec 16, tomorrow. Over your 12" stick.',
-        "Send to your ski crew: https://powalert.com/forecast/winter-park",
+        "https://powalert.com/forecast/winter-park",
+        SMS_OPT_OUT_LINE,
       ].join("\n")
     );
 
@@ -901,10 +915,11 @@ describe("one-hill reasons and name shortening", () => {
       stickInches: 12,
     }).sms;
     assert.equal(checkpoint.includes("Still on track."), true);
-    assert.equal(estimateSmsSegments(tomorrow).segments, 1);
-    assert.equal(estimateSmsSegments(jumped).segments, 1);
-    assert.equal(estimateSmsSegments(today).segments, 1);
-    assert.equal(estimateSmsSegments(checkpoint).segments, 1);
+    for (const sms of [tomorrow, jumped, today, checkpoint]) {
+      assert.equal(sms.endsWith(SMS_OPT_OUT_LINE), true);
+      assert.equal(estimateSmsSegments(sms).segments, 1);
+      assert.equal(estimateSmsSegments(sms).characters <= 160, true);
+    }
   });
 
   it("shortens a long resort name only when the cut does not merge two hills", () => {
@@ -948,7 +963,8 @@ describe("one-hill reasons and name shortening", () => {
     assert.equal(estimate.segments, 1);
     assert.equal(estimate.characters <= 160, true);
     assert.equal(sms.includes(longName), false);
-    assert.equal(sms.includes("North".repeat(16)), true);
+    assert.equal(sms.includes("North"), true);
+    assert.equal(sms.endsWith(SMS_OPT_OUT_LINE), true);
   });
 
   it("falls back to the forecast hub when the resort id has no slug", () => {
@@ -968,7 +984,8 @@ describe("one-hill reasons and name shortening", () => {
       monitoring: [],
       stickInches: 12,
     }).sms;
-    assert.equal(sms.endsWith("Send to your ski crew: https://powalert.com/forecast"), true);
+    assert.equal(sms.includes("Send to your ski crew: https://powalert.com/forecast"), true);
+    assert.equal(sms.endsWith(SMS_OPT_OUT_LINE), true);
     assert.equal(sms.includes("/forecast/vail"), false);
   });
 });
@@ -1006,7 +1023,12 @@ describe("storm state storage stays compatible with old notification rows", () =
     assert.match(source, /shouldSendStormSms/);
     assert.doesNotMatch(source, /Book Now/);
     assert.doesNotMatch(source, /No lodging links available/);
+    assert.doesNotMatch(source, /expedia\.com/);
     assert.doesNotMatch(source, /🏨/);
     assert.match(source, /isPowderAlertCronEnabled/);
+    const fixture = readFileSync(join(root, "fixtures/powderAlertSms.js"), "utf8");
+    assert.doesNotMatch(fixture, /Book Now/);
+    assert.doesNotMatch(fixture, /expedia\.com/);
+    assert.doesNotMatch(fixture, /No lodging links available/);
   });
 });
