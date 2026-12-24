@@ -40,13 +40,16 @@ export const findResort = async (req, res) => {
   if (req.query.state) {
     query.State = req.query.state;
   }
+  if (req.query.country) {
+    query.Country = req.query.country;
+  }
   if (req.query.name) {
     query["Ski Resort Name"] = { $regex: req.query.name, $options: "i" };
   }
   if (req.query.id) {
     query._id = req.query.state;
   }
-  if (!req.query.name && !req.query.state) {
+  if (!req.query.name && !req.query.state && !req.query.country) {
     try {
       const resort = await Resort.distinct("State");
       if (resort) {
@@ -105,6 +108,7 @@ const HARVEST_RESORT_FIELDS = {
   _id: 1,
   resortName: 1,
   State: 1,
+  Country: 1,
   Ikon: 1,
   Epic: 1,
   Indy: 1,

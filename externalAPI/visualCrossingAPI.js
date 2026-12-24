@@ -7,6 +7,7 @@ import {
   buildVisualCrossingTimelineUrl,
   mapArchiveDays,
   mapLiveForecastDays,
+  timezoneForCoordinates,
   visualCrossingDateWindow,
 } from "../utils/visualCrossingForecast.js";
 
@@ -28,7 +29,10 @@ export const fetchVisualCrossing = async (lat, long, fetchImpl = fetch) => {
       return cachedData;
     }
 
-    const { startDate, endDate } = visualCrossingDateWindow(new Date());
+    const { startDate, endDate } = visualCrossingDateWindow(
+      new Date(),
+      timezoneForCoordinates(lat, long)
+    );
 
     console.log(`Fetching data from ${startDate} to ${endDate}`);
     const response = await fetchImpl(
