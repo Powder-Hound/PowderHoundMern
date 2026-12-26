@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 
-export const DEALS_FEED_MAX_BYTES = 256 * 1024;
+export const DEALS_FEED_MAX_BYTES = 2 * 1024 * 1024;
 export const DEALS_FEED_RATE = { max: 10, windowMs: 60 * 60 * 1000 };
 export const DEAL_STATUSES = new Set([
   "held",
@@ -66,7 +66,7 @@ export function validateDealsFeed(body, { maxBytes = DEALS_FEED_MAX_BYTES } = {}
     return { ok: false, errors: ["body must be an object"] };
   }
   const size = Buffer.byteLength(JSON.stringify(body));
-  if (size > maxBytes) return { ok: false, errors: ["body exceeds 256kb"] };
+  if (size > maxBytes) return { ok: false, errors: ["body exceeds 2mb"] };
   if (body.timezone !== "America/Denver") errors.push("timezone must be America/Denver");
   if (!body.liveCheck || typeof body.liveCheck !== "object" || typeof body.liveCheck.when !== "string") {
     errors.push("liveCheck.when must be a string");
