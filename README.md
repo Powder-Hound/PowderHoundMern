@@ -21,6 +21,12 @@ Environment:
 
 When none of those, and `emailSource`, names a known source (`go`, `linkedin`, `tiktok`, `instagram`, `x`, `facebook`, `calendar`, `optimizer`, `forecast-page`), the server stores `signupSource: "go"` because `/go` is the only signup UI. `emailSource` is not overwritten. `signupSource` is how a later backfill can tell the row came through create. Older rows without `signupSource` are not tagged `src-go`.
 
+`/pole` signup sends `utm_source=pole_sticker` and `from=pole`. Those values are stored on the user. They are not a Kit `src-*` tag, so `signupSource` stays `go` unless another known source is also present.
+
+## Pole sticker requests
+
+`POST /api/sticker-requests` requires `Authorization: Bearer <token>`. The signed-in user id comes from the token. Required body fields are `fullName`, `streetAddress`, `city`, `state`, `postalCode`, and `country`. Optional fields are `aptUnit`, `homeResort`, `socialHandle`, `utm_source`, `utm_medium`, `utm_campaign`, and `source` (defaults to `pole_sticker`). A second open request (`status: "received"`) for the same user returns `409`.
+
 `scripts/kitBackfill.js` is dry-run by default. It reads users with an email and prints counts. Dry-run makes no Kit calls. `want-deals` stays 0: the user model has no deals preference, so that tag is never applied.
 
 ```

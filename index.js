@@ -19,6 +19,7 @@ import healthRouter from "./api/health.routes.js";
 import archiveRouter from "./api/archive.routes.js";
 import dealsRouter from "./api/deals.routes.js";
 import statsRouter from "./api/stats.routes.js";
+import stickerRequestRouter from "./api/stickerRequest.routes.js";
 import { serveAdminHtml } from "./controllers/admin.controller.js";
 import { DEALS_FEED_MAX_BYTES } from "./utils/dealsFeed.js";
 import startVisualCrossingCron from "./cron/visualCrossingCron.js";
@@ -69,6 +70,7 @@ app.use("/api/health", healthRouter);
 app.use("/api/archive", archiveRouter);
 app.use("/api/deals", dealsRouter);
 app.use("/api/internal/stats", statsRouter);
+app.use("/api/sticker-requests", stickerRequestRouter);
 app.get("/admin", serveAdminHtml);
 app.use("/admin", express.static(publicDir));
 

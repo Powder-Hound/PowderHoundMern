@@ -300,6 +300,14 @@ describe("kit profile mapping", () => {
     assert.equal(junk.utm_source, "");
     assert.equal(junk.from.length, 64);
     assert.equal(junk.signupSource, "go");
+
+    const pole = applySignupAttribution({
+      utm_source: "pole_sticker",
+      from: "pole",
+    });
+    assert.equal(pole.utm_source, "pole_sticker");
+    assert.equal(pole.from, "pole");
+    assert.equal(pole.signupSource, "go");
   });
 
   it("tags src-go for a recorded signup and leaves historical rows untagged", () => {
