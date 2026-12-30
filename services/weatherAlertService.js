@@ -195,7 +195,7 @@ export const fetchVisualCrossingAlerts = async () => {
         const emailSegments = splitAggregatedEmailMessages([copy.email]);
         for (const segment of emailSegments) {
           try {
-            await sendEmail(user.email, copy.pushTitle || "New PowAlerts!", segment);
+            await sendEmail(user.email, copy.pushTitle || "New PowAlerts!", segment, copy.emailHtml);
           } catch (error) {
             console.warn(`⚠️ Email failed for ${user.email} segment: ${error.message}`);
           }

@@ -87,6 +87,8 @@ const userSchema = new mongoose.Schema(
     // Optional /go attribution. Accepted on create. Never required.
     ref: attributionPath(),
     utm_source: attributionPath(),
+    utm_medium: attributionPath(),
+    utm_campaign: attributionPath(),
     from: attributionPath(),
     zipCode: {
       type: String,

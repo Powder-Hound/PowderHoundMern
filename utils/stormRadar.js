@@ -1,3 +1,7 @@
+// Public forecast IDs and aliases from PowAlertClient's FORECAST_RESORTS and RESORT_PAIRS.
+import crewSlugs from "../data/crewSlugs.json" with { type: "json" };
+import { buildSmsCrewLine, buildEmailCrewBlock, smsAscii, escapeHtml } from "./crewForward.js";
+
 /**
  * Storm grouping and the morning send rule for PowAlert.
  *
@@ -416,9 +420,44 @@ export function buildStormMessages({ triggered = [], monitoring = [] } = {}) {
     emailBlocks.push("", `Open -> ${DASHBOARD_URL}`);
   }
 
+  const lead = rankedTriggered[0] || rankedMonitoring[0];
+  const slug = lead?.slug || crewSlugs[lead?.resortId];
+  let sms = renderCapped(rankedTriggered, rankedMonitoring, SMS_RESORT_CAP, smsLine, true);
+  let email = emailBlocks.join("\n");
+  let emailHtml;
+  if (slug) {
+    const resortName = lead.resortName;
+    const block = buildEmailCrewBlock({
+      resortName, slug, peakIn: roundInches(lead.peakInches),
+      windowText: formatStormDate(lead.start, lead.end),
+    });
+    const details = escapeHtml(emailBlocks.slice(0, -2).join("\n")).replaceAll("\n", "<br>");
+    emailHtml = `<div style="color:#102944">${details}<p><a href="${DASHBOARD_URL}">Open dashboard</a></p></div>${block.html}`;
+    email += `\n\n${block.text}`;
+
+    // The first row already gives inches and dates. Drop lower ranks first
+    // to keep the full URL within two 153-septet segments.
+    const asciiLine = storm => smsAscii(smsLine(storm));
+    const forward = buildSmsCrewLine({ resortName, slug });
+    for (let cap = SMS_RESORT_CAP; cap >= 1; cap--) {
+      const body = renderCapped(rankedTriggered, rankedMonitoring, cap, asciiLine, true);
+      sms = body + "\n" + forward;
+      if (sms.length <= 306) break;
+      if (cap === 1) {
+        const link = buildSmsCrewLine({ slug });
+        sms = body + "\n" + link;
+        if (sms.length > 306) {
+          // Very long hill names leave room for just the storm and public link.
+          sms = `PowAlert: ${asciiLine(lead)}\n${link}`;
+        }
+      }
+    }
+  }
+
   return {
-    sms: renderCapped(rankedTriggered, rankedMonitoring, SMS_RESORT_CAP, smsLine, true),
-    email: emailBlocks.join("\n"),
+    sms,
+    email,
+    emailHtml,
     pushTitle: rankedTriggered.length ? "New PowAlerts!" : "",
     pushBody: renderCapped(rankedTriggered, rankedMonitoring, PUSH_RESORT_CAP, pushLine, true),
   };
