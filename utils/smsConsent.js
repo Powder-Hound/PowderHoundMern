@@ -1,4 +1,4 @@
-import { digitsPhone, usE164Phone } from "./phone.js";
+import { digitsPhone, e164Phone, usE164Phone } from "./phone.js";
 
 // Match formatted legacy values too. Never match by suffix across countries.
 export function smsPhoneFilter(phone) {
@@ -13,15 +13,29 @@ export function smsPhoneFilter(phone) {
   };
 }
 
-export function recordOptOut(users, filter, keyword) {
-  const source = keyword ? "twilio_webhook" : "twilio_21610";
-  return users.updateMany(filter, {
-    $set: {
-      smsOptedOut: true,
-      smsOptedOutAt: new Date(),
-      smsOptOutSource: source,
-      ...(keyword ? { smsOptOutKeyword: keyword } : { smsOptOutErrorCode: 21610 }),
-    },
+export async function recordOptOut(users, blocks, phone, keyword) {
+  const filter = smsPhoneFilter(phone);
+  const audit = {
+    smsOptedOutAt: new Date(),
+    smsOptOutSource: keyword ? "twilio_webhook" : "twilio_21610",
+    ...(keyword ? { smsOptOutKeyword: keyword } : { smsOptOutErrorCode: 21610 }),
+  };
+  // Block first so a failed user update cannot leave the destination eligible.
+  // A late carrier error must never replace a webhook that won the race.
+  const update = keyword
+    ? { $set: audit, $unset: { smsOptOutErrorCode: 1 } }
+    : { $setOnInsert: audit };
+  await blocks.updateOne({ _id: e164Phone(phone) }, update, { upsert: true });
+  if (!keyword) filter.smsOptedOut = { $ne: true };
+  await users.updateMany(filter, {
+    $set: { smsOptedOut: true, ...audit },
     $unset: keyword ? { smsOptOutErrorCode: 1 } : { smsOptOutKeyword: 1 },
   });
+}
+
+export async function recordOptIn(users, blocks, phone) {
+  await users.updateMany(smsPhoneFilter(phone), {
+    $set: { smsOptedOut: false, smsOptedInAt: new Date() },
+  });
+  await blocks.deleteOne({ _id: e164Phone(phone) });
 }

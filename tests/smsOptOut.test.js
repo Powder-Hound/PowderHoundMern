@@ -14,7 +14,8 @@ function fixture() {
   const rows = [from, "13035550123", "3035550123", "(303) 555-0123", "+443035550123"]
     .map(phoneNumber => ({ phoneNumber }));
   const matches = filter => rows.filter(row => filter.phoneNumber.test(row.phoneNumber)
-    && (filter.smsOptedOut === undefined || row.smsOptedOut === filter.smsOptedOut));
+    && (filter.smsOptedOut?.$ne ? row.smsOptedOut !== true
+      : filter.smsOptedOut === undefined || row.smsOptedOut === filter.smsOptedOut));
   const users = {
     exists: filter => matches(filter).length > 0,
     updateMany(filter, update) {
@@ -25,7 +26,17 @@ function fixture() {
     },
   };
   const env = { TWILIO_AUTH_TOKEN: randomUUID(), TWILIO_WEBHOOK_URL: url };
-  const handler = createInboundSms(users, env);
+  const records = new Map();
+  const blocks = {
+    exists: ({ _id }) => records.has(_id),
+    updateOne({ _id }, update, options) {
+      assert.equal(options.upsert, true);
+      if (update.$set || !records.has(_id)) records.set(_id, update.$set || update.$setOnInsert);
+    },
+    deleteOne: ({ _id }) => records.delete(_id),
+  };
+  const sender = send => createSmsSender(users, send, blocks);
+  const handler = createInboundSms(users, env, blocks);
   async function inbound(Body, extra = {}, valid = true) {
     const body = { From: from, Body, ...extra };
     const signature = twilio.getExpectedTwilioSignature(env.TWILIO_AUTH_TOKEN, url, body);
@@ -41,7 +52,7 @@ function fixture() {
     };
     return handler(req, res);
   }
-  return { rows, users, env, inbound };
+  return { rows, users, env, inbound, sender, records, handler, blocks };
 }
 
 for (const keyword of ["STOP", "STOPALL", "UNSUBSCRIBE", "CANCEL", "END", "QUIT", "REVOKE", "OPTOUT"]) {
@@ -99,8 +110,8 @@ test("rejects invalid signatures unless explicitly disabled in local tests", asy
 });
 
 test("storm SMS checks both the cron user and other records before sending", async () => {
-  const { users, rows } = fixture();
-  const send = createSmsSender(users, () => assert.fail("unexpected SMS"));
+  const { sender, rows } = fixture();
+  const send = sender(() => assert.fail("unexpected SMS"));
   assert.deepEqual(await send(from, "storm", { smsOptedOut: true }), skipped);
   rows[2].smsOptedOut = true;
   assert.deepEqual(await send(from, "storm", rows[0]), skipped);
@@ -108,9 +119,9 @@ test("storm SMS checks both the cron user and other records before sending", asy
 
 test("legacy users can receive alerts until 21610, then stay suppressed until START", async () => {
   assert.equal(new User().smsOptedOut, false);
-  const { users, inbound, rows } = fixture();
+  const { sender, inbound, rows } = fixture();
   let calls = 0;
-  const send = createSmsSender(users, ({ to }) => {
+  const send = sender(({ to }) => {
     assert.equal(to, from);
     if (++calls === 1) throw Object.assign(new Error(), { code: "21610" });
     return "accepted";
@@ -129,11 +140,141 @@ test("legacy users can receive alerts until 21610, then stay suppressed until ST
 });
 
 test("other failures propagate and database failures fail closed", async () => {
-  const { users, rows, inbound } = fixture();
-  const send = createSmsSender(users, () => { throw new Error("transport"); });
+  const { users, rows, inbound, sender } = fixture();
+  const send = sender(() => { throw new Error("transport"); });
   await assert.rejects(send(from, "storm"), /transport/);
   assert.equal(rows[0].smsOptedOut, undefined);
   users.exists = users.updateMany = () => { throw new Error("database"); };
   await assert.rejects(send(from, "storm"), /database/);
   assert.equal((await inbound("STOP")).code, 500);
+});
+
+test("clear revocations override even a signed START", async () => {
+  const { inbound, rows } = fixture();
+  for (const [message, keyword] of [
+    ["OPT OUT", "OPTOUT"], ["Opt-out", "OPTOUT"], ["STOP ALL", "STOPALL"],
+    ["STOP!", "STOP"], ["STOP.", "STOP"], ['"STOP"', "STOP"],
+    ["Please stop", "STOP"], ["please unsubscribe", "UNSUBSCRIBE"],
+    ["stop texting me", "STOP"], ["YES please stop texting me", "STOP"],
+    ["YES, cancel", "CANCEL"], ["YES I said STOP", "STOP"],
+    ["I do not want these messages please stop", "STOP"], ["START please opt out", "OPTOUT"],
+  ]) {
+    await inbound("START");
+    await inbound(message);
+    assert.equal(rows[0].smsOptedOut, true, message);
+    assert.equal(rows[0].smsOptOutKeyword, keyword);
+    await inbound(message, { OptOutType: "START" });
+    assert.equal(rows[0].smsOptedOut, true, message);
+  }
+});
+
+test("negation and incidental references leave consent unchanged", async () => {
+  const { inbound, rows } = fixture();
+  for (const message of ["don't stop", "Please don’t stop texting me", "do not unsubscribe",
+    "I don't want to opt out", "when does the storm end?", "nonstop"]) {
+    await inbound(message);
+    assert.equal(rows[0].smsOptedOut, undefined, message);
+  }
+});
+
+test("only whole commands or signed START metadata resume alerts", async () => {
+  const { inbound, rows, env } = fixture();
+  await inbound("STOP");
+  for (const message of ["YES please", "START stopping these alerts", "UNSTOP now", "YES! ok"]) {
+    await inbound(message);
+    assert.equal(rows[0].smsOptedOut, true, message);
+  }
+  env.NODE_ENV = "test";
+  env.TWILIO_VALIDATE_SIGNATURE = "false";
+  await inbound("custom", { OptOutType: "START" }, false);
+  assert.equal(rows[0].smsOptedOut, true);
+  await inbound("custom", { OptOutType: " start " });
+  assert.equal(rows[0].smsOptedOut, false);
+  for (const message of [" yEs! ", "start.", " UnStop!! "]) {
+    await inbound("STOP");
+    await inbound(message);
+    assert.equal(rows[0].smsOptedOut, false, message);
+  }
+});
+
+test("malformed forms fail without writing consent", async () => {
+  const { handler, env, records } = fixture();
+  env.NODE_ENV = "development";
+  env.TWILIO_VALIDATE_SIGNATURE = "false";
+  for (const body of [undefined, null, [], "STOP", {}, { From: from, Body: ["STOP"] },
+    { From: from, Body: "YES", OptOutType: {} }, { From: "abc123", Body: "STOP" }]) {
+    assert.equal(await handler({ body, get: () => undefined }, { sendStatus: code => code }), 400);
+  }
+  assert.equal(records.size, 0);
+});
+
+test("production requires the exact pinned URL and logs only the rejection event", async t => {
+  const { env, inbound } = fixture();
+  const warn = t.mock.method(console, "warn", () => {});
+  env.NODE_ENV = "production";
+  delete env.TWILIO_WEBHOOK_URL;
+  assert.equal((await inbound("STOP")).code, 403);
+  env.TWILIO_WEBHOOK_URL = url + "?other=1";
+  assert.equal((await inbound("STOP")).code, 403);
+  env.TWILIO_WEBHOOK_URL = url;
+  assert.equal((await inbound("STOP", {}, false)).code, 403);
+  assert.equal((await inbound("STOP")).code, 200);
+  assert.equal(warn.mock.callCount(), 3);
+  for (const call of warn.mock.calls) {
+    assert.deepEqual(call.arguments, [{ event: "sms_webhook_signature_rejected" }]);
+  }
+});
+
+test("suppression survives deletion and covers unknown numbers until START", async () => {
+  const { rows, sender, inbound } = fixture();
+  const send = sender(() => "accepted");
+  await inbound("STOP");
+  rows.length = 0;
+  rows.push({ phoneNumber: "3035550123" });
+  assert.deepEqual(await send(rows[0].phoneNumber, "storm"), skipped);
+  rows.length = 0;
+  await inbound("START");
+  await inbound("STOP");
+  rows.push({ phoneNumber: "13035550123" });
+  assert.deepEqual(await send(from, "storm"), skipped);
+  await inbound("START");
+  assert.equal(await send(from, "storm"), "accepted");
+});
+
+test("an in-flight 21610 preserves the webhook audit on both records", async () => {
+  const { rows, sender, inbound, records } = fixture();
+  let audit;
+  const send = sender(async () => {
+    await inbound("Please stop");
+    audit = { ...records.get(from) };
+    throw Object.assign(new Error(), { code: 21610 });
+  });
+  assert.deepEqual(await send(from, "storm"), skipped);
+  assert.equal(audit.smsOptOutKeyword, "STOP");
+  assert.deepEqual(records.get(from), audit);
+  assert.deepEqual(rows[0], { phoneNumber: from, smsOptedOut: true, ...audit });
+});
+
+test("international destinations keep their country code and blank numbers fail closed", async () => {
+  const { sender } = fixture();
+  const send = sender(({ to }) => to);
+  assert.equal(await send("44 7700 900123", "storm"), "+447700900123");
+  await assert.rejects(send("", "storm"), /Invalid SMS destination/);
+});
+
+test("failed user writes leave the phone blocked for STOP and START", async () => {
+  const { users, inbound, sender } = fixture();
+  const send = sender(() => assert.fail("unexpected SMS"));
+  users.updateMany = () => { throw new Error("database"); };
+  for (const message of ["STOP", "START"]) {
+    assert.equal((await inbound(message)).code, 500);
+    assert.deepEqual(await send(from, "storm"), skipped);
+  }
+});
+
+test("a failed phone lookup prevents sending", async () => {
+  const { blocks, sender } = fixture();
+  blocks.exists = () => { throw new Error("lookup failed"); };
+  const send = sender(() => assert.fail("unexpected SMS"));
+  await assert.rejects(send(from, "storm"), /lookup failed/);
 });
