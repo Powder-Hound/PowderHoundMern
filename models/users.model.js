@@ -35,6 +35,15 @@ const userSchema = new mongoose.Schema(
       required: true,
       unique: true,
     },
+    smsOptedOut: { type: Boolean, default: false, index: true },
+    smsOptedOutAt: { type: Date, index: true },
+    smsOptOutSource: {
+      type: String,
+      enum: ["twilio_webhook", "twilio_21610", "user_settings", "admin"],
+    },
+    smsOptOutKeyword: String,
+    smsOptedInAt: Date,
+    smsOptOutErrorCode: Number,
     phoneVerifySID: {
       type: String,
       required: true,

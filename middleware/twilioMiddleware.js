@@ -73,17 +73,7 @@ export const verifyOTP = async (req, res) => {
   }
 };
 
-export const sendTextMessage = (number, message) => {
-  try {
-    client.messages.create({
-      body: message,
-      to: e164Phone(number) || number,
-      from: process.env.TWILIO_PHONE_NUMBER || "+18554267058",
-    });
-  } catch (error) {
-    console.log("❌ Error sending SMS:", error);
-  }
-};
+export { sendTextMessage } from "../utils/twilioService.js";
 
 export const validatePhoneNumber = createValidatePhoneNumber((to) =>
   client.lookups.v2.phoneNumbers(to).fetch()

@@ -9,7 +9,17 @@ import { queueKitSync } from "../services/kitSync.js";
 import { applySignupAttribution } from "../utils/kitProfile.js";
 dotenv.config();
 
+const SMS_CONSENT_FIELDS = [
+  "smsOptedOut",
+  "smsOptedOutAt",
+  "smsOptOutSource",
+  "smsOptOutKeyword",
+  "smsOptedInAt",
+  "smsOptOutErrorCode",
+];
+
 const SERVER_OWNED_USER_FIELDS = [
+  ...SMS_CONSENT_FIELDS,
   "permissions",
   "emailMarketingConsentAt",
   "phoneVerifySID",
@@ -36,7 +46,8 @@ const hashPassword = async (password) => {
 };
 
 export const createUser = async (req, res) => {
-  const user = req.body || {};
+  const user = { ...req.body };
+  for (const field of SMS_CONSENT_FIELDS) delete user[field];
   const phoneNumber = digitsPhone(user.phoneNumber);
 
   if (!phoneNumber || !user.phoneVerifySID) {

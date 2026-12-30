@@ -1,30 +1,30 @@
-import dotenv from "dotenv";
-import path from "path";
 import twilio from "twilio";
+import { User } from "../models/users.model.js";
+import { e164Phone } from "./phone.js";
+import { recordOptOut, smsPhoneFilter } from "./smsConsent.js";
 
-dotenv.config({ path: path.resolve(process.cwd(), ".env") });
+export function createSmsSender(users, send) {
+  return async (phone, body, user) => {
+    const filter = smsPhoneFilter(phone);
+    const skipped = { skipped: true, reason: "sms_opted_out" };
+    if (user?.smsOptedOut === true || await users.exists({ smsOptedOut: true, ...filter })) {
+      console.info({ event: "sms_suppressed", userId: user?._id, reason: skipped.reason });
+      return skipped;
+    }
 
-// Ensure Twilio credentials exist before initializing the client
-if (!process.env.TWILIO_ACCOUNT_SID || !process.env.TWILIO_AUTH_TOKEN) {
-  throw new Error("❌ Twilio credentials are missing in .env file.");
+    try {
+      return await send({ to: e164Phone(phone), body });
+    } catch (error) {
+      if (Number(error.code) !== 21610) throw error;
+      await recordOptOut(users, filter);
+      console.info({ event: "sms_suppressed", userId: user?._id, code: 21610 });
+      return skipped;
+    }
+  };
 }
 
-const client = twilio(
-  process.env.TWILIO_ACCOUNT_SID,
-  process.env.TWILIO_AUTH_TOKEN
-);
-
-export const sendTextMessage = async (to, message) => {
-  try {
-    const response = await client.messages.create({
-      body: message,
-      from: process.env.TWILIO_PHONE_NUMBER,
-      to,
-    });
-    console.log(`📩 Text message sent to ${to}: ${response.sid}`);
-    return response;
-  } catch (error) {
-    console.error("❌ Error sending SMS:", error.message, error.stack);
-    throw error; // Rethrow so calling functions can handle the failure
-  }
-};
+let client;
+export const sendTextMessage = createSmsSender(User, (message) => {
+  client ??= twilio(process.env.TWILIO_ACCOUNT_SID, process.env.TWILIO_AUTH_TOKEN);
+  return client.messages.create({ ...message, from: process.env.TWILIO_PHONE_NUMBER });
+});

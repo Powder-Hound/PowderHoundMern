@@ -1,5 +1,6 @@
 import dotenv from "dotenv";
 import express from "express";
+import { inboundSms } from "./controllers/twilioSms.controller.js";
 import cors from "cors";
 import morgan from "morgan";
 import { dirname, join } from "node:path";
@@ -47,6 +48,7 @@ const swaggerDocs = swaggerJsDoc(swaggerOptions);
 // Render sits behind a proxy. OTP rate limits must key on the visitor IP.
 app.set("trust proxy", 1);
 app.use(morgan()); // Logs requests to the console
+app.post("/api/webhooks/twilio/sms", express.urlencoded({ extended: false }), inboundSms);
 app.use(cors(corsOptions));
 // The nightly deals upload can be larger than the default JSON cap.
 // Registered before the global parser so this path keeps a 256kb limit.

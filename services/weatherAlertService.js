@@ -71,7 +71,7 @@ export const fetchVisualCrossingAlerts = async () => {
           { "notificationsActive.pushNotification": true },
         ],
       },
-      "resortPreference notificationsActive alertThreshold areaCode phoneNumber email pushToken"
+      "resortPreference notificationsActive alertThreshold areaCode phoneNumber smsOptedOut email pushToken"
     );
 
     if (!users.length) {
@@ -182,9 +182,11 @@ export const fetchVisualCrossingAlerts = async () => {
         const smsSegments = splitAggregatedMessages([copy.sms]);
         for (const segment of smsSegments) {
           try {
-            await sendTextMessage(`${user.phoneNumber}`, segment);
+            const result = await sendTextMessage(user.phoneNumber, segment, user);
+            if (result.skipped) break;
           } catch (error) {
-            console.warn(`⚠️ SMS failed for ${user.phoneNumber} segment: ${error.message}`);
+            console.warn("Storm SMS failed", { userId: user._id, code: error.code });
+            break;
           }
         }
       }
