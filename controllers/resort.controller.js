@@ -1,4 +1,8 @@
 import { Resort } from "../models/resorts.model.js";
+import {
+  attachPublicForecastFields,
+  attachPublicForecastFieldsToList,
+} from "../utils/forecastPoint.js";
 
 export const createResort = async (req, res) => {
   if (req.permissions === "admin") {
@@ -22,7 +26,7 @@ export const getResort = async (req, res) => {
   try {
     const resort = await Resort.findById(req.params.id).populate("expediaLink");
     if (resort) {
-      res.status(200).send({ success: true, data: resort });
+      res.status(200).send({ success: true, data: attachPublicForecastFields(resort) });
     } else {
       res.status(404).send({ success: false, message: "Resort not found" });
     }
@@ -63,7 +67,10 @@ export const findResort = async (req, res) => {
     try {
       const resort = await Resort.find(query).populate("expediaLink");
       if (resort) {
-        res.status(200).send({ success: true, data: resort });
+        res.status(200).send({
+          success: true,
+          data: attachPublicForecastFieldsToList(resort),
+        });
       } else {
         res.status(404).send({ success: false, message: "Resort not found" });
       }
@@ -95,7 +102,10 @@ export const findListOfResorts = async (req, res) => {
     const resorts = await Resort.find({ _id: { $in: ids } }).populate(
       "expediaLink"
     );
-    res.status(200).send({ success: true, data: resorts });
+    res.status(200).send({
+      success: true,
+      data: attachPublicForecastFieldsToList(resorts),
+    });
   } catch (error) {
     res.status(500).send({ success: false, message: error.message || error });
   }
@@ -109,14 +119,36 @@ const HARVEST_RESORT_FIELDS = {
   Epic: 1,
   Indy: 1,
   "Mountain Collective": 1,
+  Latitude: 1,
+  Longitude: 1,
+  forecastPoint: 1,
+  baseElevationFt: 1,
 };
+
+// Public 15-day pages read this short list. Keep the original harvest keys
+// and add the same forecast elevation fields used on full resort documents.
+export function toHarvestResort(resort) {
+  const decorated = attachPublicForecastFields(resort);
+  return {
+    _id: decorated._id,
+    resortName: decorated.resortName,
+    State: decorated.State,
+    Ikon: decorated.Ikon,
+    Epic: decorated.Epic,
+    Indy: decorated.Indy,
+    "Mountain Collective": decorated["Mountain Collective"],
+    forecastElevationFt: decorated.forecastElevationFt,
+    forecastPointLabel: decorated.forecastPointLabel,
+  };
+}
 
 export const getHarvestResorts = async (req, res) => {
   try {
     const resorts = await Resort.find({}, HARVEST_RESORT_FIELDS).lean();
+    const data = resorts.map((resort) => toHarvestResort(resort));
     return res.status(200).send({
       success: true,
-      data: resorts,
+      data,
     });
   } catch (error) {
     res.status(500).send({
@@ -133,7 +165,7 @@ export const getAllResorts = async (req, res) => {
     return res.status(200).send({
       success: true,
       resorts: {
-        data: resorts,
+        data: attachPublicForecastFieldsToList(resorts),
       },
     });
   } catch (error) {

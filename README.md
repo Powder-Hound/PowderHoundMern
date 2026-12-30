@@ -38,3 +38,26 @@ node scripts/kitBackfill.js --write
 `GET /api/internal/stats/users` returns counts only (no user records). It is disabled unless `STATS_READ_TOKEN` is set and at least 32 characters. A disabled request is `404` and does not query Mongo. A configured request requires `Authorization: Bearer <STATS_READ_TOKEN>`.
 
 `npm run stats:users` (`scripts/user-stats.js`) prints the same JSON. It reads `MONGODB_URI` and does not use `STATS_READ_TOKEN`, so it can be run once in a Render shell. It only runs `countDocuments`.
+
+## Mid-mountain forecast points
+
+Forty resorts store an optional `forecastPoint` (`lat`, `lon`, `elevationFt`, `label`, `source`). Daily Visual Crossing ingest uses that coordinate when lat and lon are set, and otherwise keeps querying `Latitude`/`Longitude`. Base coordinates are not moved.
+
+Resort payloads used by the signed-in mountains page, `GET /api/resorts`, `GET /api/resorts/list`, and the public `GET /api/resorts/harvest` list include:
+
+- `forecastElevationFt` — elevation of the point used for the forecast
+- `forecastPointLabel` — `"mid-mountain"` or `"base"`
+
+Dry-run (default) reads `data/resorts.json` and writes nothing:
+
+```
+node scripts/migrateForecastPoints.js
+```
+
+Apply is idempotent. It needs `MONGODB_URI` and both flags:
+
+```
+MONGODB_URI="$MONGODB_URI" node scripts/migrateForecastPoints.js --apply --confirm
+```
+
+Rollout: deploy this API first, then run the migration, then let the next Visual Crossing ingest (06:30 MST cron, or `POST /api/visual-crossing/update-all`) fetch the new points. Until the migration runs, ingest stays on the base coordinate and the API reports `forecastPointLabel: "base"`.

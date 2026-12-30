@@ -24,6 +24,19 @@ const resortSchema = new Schema({
     start: { type: Date },
     end: { type: Date },
   },
+  // Elevation of Latitude/Longitude, in feet. Used when no mid-mountain
+  // forecast point is set. Optional; API responses can also fall back to
+  // data/resortBaseElevations.json.
+  baseElevationFt: { type: Number },
+  // Optional mid-mountain query point. Ingest uses it when lat and lon are
+  // set, and otherwise keeps using Latitude/Longitude. Absent on most resorts.
+  forecastPoint: {
+    lat: { type: Number },
+    lon: { type: Number },
+    elevationFt: { type: Number },
+    label: { type: String },
+    source: { type: String },
+  },
 });
 
 // Create a virtual property 'expediaLink' to populate ExpediaLink data
