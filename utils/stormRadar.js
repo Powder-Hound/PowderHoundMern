@@ -19,7 +19,7 @@ const MS_DAY = 24 * 60 * 60 * 1000;
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const DASHBOARD_URL = "https://powalert.com/dashboard";
 
-export const DEFAULT_STICK_INCHES = 12;
+export const DEFAULT_STICK_INCHES = 6;
 export const NEW_STORM_MIN_LEAD = 1;
 export const NEW_STORM_MAX_LEAD = 15;
 export const CHECKPOINT_COOLDOWN_DAYS = 3;
