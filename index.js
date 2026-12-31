@@ -26,6 +26,7 @@ import startVisualCrossingCron from "./cron/visualCrossingCron.js";
 import startObsArchiveCron from "./cron/obsArchiveCron.js";
 import startWelcomeSmsCron from "./cron/welcomeSmsCron.js";
 import { errorHandler } from "./middleware/errorMiddleware.js";
+import { backfillMissingSticks } from "./utils/stickBackfill.js";
 
 const publicDir = join(dirname(fileURLToPath(import.meta.url)), "public");
 
@@ -80,15 +81,27 @@ app.use("/admin", express.static(publicDir));
 // Error Handling Middleware
 app.use(errorHandler); // Always include after all routes
 
-// Start Server
-app.listen(port, () => {
-  connectDB(); // Initialize database connection
-  console.log(`Server running on port ${port}`);
+// Connect, preserve missing sticks at 12", then listen and schedule crons.
+// Alert sending must not see a missing stick as the new 6" default.
+async function startServer() {
+  await connectDB();
+  try {
+    await backfillMissingSticks();
+  } catch (error) {
+    console.error("Stick backfill failed:", error?.message || error);
+    process.exit(1);
+  }
 
-  // Start Visual Crossing Cron Job
-  startVisualCrossingCron();
-  // Observation archive stays unscheduled until ENABLE_OBS_ARCHIVE is "true".
-  startObsArchiveCron();
-  // Welcome MMS and 0-resort nudge stay unscheduled until their flags are "true".
-  startWelcomeSmsCron();
-});
+  app.listen(port, () => {
+    console.log(`Server running on port ${port}`);
+
+    // Start Visual Crossing Cron Job
+    startVisualCrossingCron();
+    // Observation archive stays unscheduled until ENABLE_OBS_ARCHIVE is "true".
+    startObsArchiveCron();
+    // Welcome MMS and 0-resort nudge stay unscheduled until their flags are "true".
+    startWelcomeSmsCron();
+  });
+}
+
+startServer();

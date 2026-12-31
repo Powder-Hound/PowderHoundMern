@@ -33,6 +33,18 @@ node scripts/kitBackfill.js
 node scripts/kitBackfill.js --write
 ```
 
+## Default stick and missing-stick backfill
+
+New users default to a 6" stick (`alertThreshold.preferredResorts`). Existing rows that never stored a finite number keep the old 12" behavior: the API backfills those rows to 12 at startup, after Mongo connects and before alert crons are scheduled. A stored number, including 6 or 12, is left unchanged. The write is idempotent.
+
+The same write can be run by hand:
+
+```
+npm run backfill:stick12
+```
+
+It reads `MONGODB_URI`, updates the raw `users` collection, and logs how many users it changed.
+
 ## User count stats
 
 `GET /api/internal/stats/users` returns counts only (no user records). It is disabled unless `STATS_READ_TOKEN` is set and at least 32 characters. A disabled request is `404` and does not query Mongo. A configured request requires `Authorization: Bearer <STATS_READ_TOKEN>`.

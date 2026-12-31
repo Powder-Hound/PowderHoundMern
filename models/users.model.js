@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 import { looseAttribution } from "../utils/kitProfile.js";
+import { DEFAULT_STICK_INCHES } from "../utils/stormRadar.js";
 
 const attributionPath = () => ({
   type: String,
@@ -187,7 +188,7 @@ const userSchema = new mongoose.Schema(
       snowboarding: { type: Boolean, default: false },
     },
     alertThreshold: {
-      preferredResorts: { type: Number, default: 12 },
+      preferredResorts: { type: Number, default: DEFAULT_STICK_INCHES },
       anyResort: { type: Number, default: 18 },
       snowfallPeriod: {
         type: Number,
