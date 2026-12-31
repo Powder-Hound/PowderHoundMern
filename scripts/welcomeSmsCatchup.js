@@ -4,8 +4,9 @@
  * Dry-run is the default. Live sending requires --live.
  * --live needs Colin's yes. Do not run it against production until that yes.
  *
- *   node scripts/welcomeSmsCatchup.js --wave=1
- *   node scripts/welcomeSmsCatchup.js --wave=1 --dry-run
+ *   node scripts/welcomeSmsCatchup.js --wave=1 --dry-run --batch-size 25
+ *   node scripts/welcomeSmsCatchup.js --wave=2 --dry-run --batch-size 25
+ *   node scripts/welcomeSmsCatchup.js --audience=zero-resorts --dry-run --batch-size 25
  *   node scripts/welcomeSmsCatchup.js --wave=2 --live
  */
 
@@ -28,12 +29,12 @@ import {
   isOptedOut,
   isPreviouslyFailedUnsubscribed,
   isWelcomeSmsEligible,
-  maskPhone,
   phoneAlertsOn,
   timestampSet,
 } from "../utils/welcomeSmsEligibility.js";
 import {
   CATCHUP_CONTACT_CARD_COPY,
+  EXISTING_ZERO_RESORT_COPY,
   ZERO_RESORT_NUDGE_COPY,
   vcardMediaUrl,
 } from "../utils/welcomeSmsCopy.js";
@@ -51,7 +52,9 @@ import { isRateLimitError } from "../utils/twilioPayload.js";
 export const SMS_SEGMENT_COST_USD = 0.0079;
 export const MMS_MESSAGE_COST_USD = 0.02;
 export const DEFAULT_CATCHUP_INTERVAL_MS = 1000;
+export const DEFAULT_BATCH_SIZE = 25;
 export const WAVE1_MIN_HOURS = 24;
+export const ZERO_RESORT_AUDIENCE = "zero-resorts";
 
 const SKIP_REASONS = [
   "opted_out",
@@ -66,37 +69,86 @@ const SKIP_REASONS = [
   "nudge_already_sent",
 ];
 
+function argValue(argv, name) {
+  const prefixed = argv.find((arg) => arg.startsWith(`${name}=`));
+  if (prefixed) return prefixed.slice(name.length + 1);
+  const index = argv.indexOf(name);
+  if (index >= 0) return argv[index + 1];
+  return undefined;
+}
+
+export function parseBatchSize(raw) {
+  if (raw == null || raw === "") return DEFAULT_BATCH_SIZE;
+  const size = Number(raw);
+  if (!Number.isInteger(size) || size < 1) return null;
+  return size;
+}
+
 export function parseCatchupArgs(argv = []) {
-  const waveArg = argv.find((arg) => arg.startsWith("--wave="));
-  const wave = waveArg ? Number(waveArg.slice("--wave=".length)) : 0;
+  const waveArg = argValue(argv, "--wave");
+  const wave = waveArg ? Number(waveArg) : 0;
+  const audienceRaw = argValue(argv, "--audience");
+  const audience = audienceRaw ? String(audienceRaw).trim() : "";
   return {
     live: argv.includes("--live"),
     dryRun: !argv.includes("--live") || argv.includes("--dry-run"),
     wave: wave === 1 || wave === 2 ? wave : 0,
+    audience: audience === ZERO_RESORT_AUDIENCE ? ZERO_RESORT_AUDIENCE : audience,
+    batchSize: parseBatchSize(argValue(argv, "--batch-size")),
     overrideStormWindow: argv.includes("--override-storm-window"),
     overrideQuietHours: argv.includes("--override-quiet-hours"),
   };
 }
 
-export function waveCopy(wave) {
+export function catchupMode({ wave = 0, audience = "" } = {}) {
+  if (audience === ZERO_RESORT_AUDIENCE) return ZERO_RESORT_AUDIENCE;
+  if (wave === 1 || wave === 2) return `wave-${wave}`;
+  return "";
+}
+
+export function waveCopy(wave, audience = "") {
+  if (audience === ZERO_RESORT_AUDIENCE) return EXISTING_ZERO_RESORT_COPY;
   return wave === 2 ? ZERO_RESORT_NUDGE_COPY : CATCHUP_CONTACT_CARD_COPY;
 }
 
-export function waveAttachesVcard(wave) {
-  return wave === 1;
+export function waveAttachesVcard(wave, audience = "") {
+  return audience !== ZERO_RESORT_AUDIENCE && wave === 1;
+}
+
+export function resortlessSegment(user) {
+  if (followedResortCount(user) !== 0) return "has_resorts";
+  if (timestampSet(user?.[NUDGE_FIELD])) return "zero_resorts_nudge_sent";
+  if (timestampSet(user?.[CONTACT_CARD_FIELD])) return "zero_resorts_contact_card_sent";
+  if (timestampSet(user?.[WELCOME_FIELD])) return "zero_resorts_welcome_sent";
+  return "zero_resorts_never_messaged";
+}
+
+export function chunkBatches(items, batchSize = DEFAULT_BATCH_SIZE) {
+  const size = Number.isInteger(batchSize) && batchSize > 0 ? batchSize : DEFAULT_BATCH_SIZE;
+  const batches = [];
+  for (let i = 0; i < items.length; i += size) {
+    batches.push(items.slice(i, i + size));
+  }
+  return batches;
 }
 
 export function emptySkipCounts() {
   return Object.fromEntries(SKIP_REASONS.map((reason) => [reason, 0]));
 }
 
-export function skipReasonForCatchup(user, wave, now = new Date()) {
+export function skipReasonForCatchup(user, wave, now = new Date(), audience = "") {
   if (isInternalOrTestAccount(user)) return "internal_or_test";
   if (isPreviouslyFailedUnsubscribed(user)) return "previously_failed";
   if (isOptedOut(user)) return "opted_out";
   if (!phoneAlertsOn(user)) return "alerts_off";
   if (!usE164Phone(user?.phoneNumber)) return "invalid_phone";
   if (!isWelcomeSmsEligible(user)) return "ineligible";
+
+  if (audience === ZERO_RESORT_AUDIENCE) {
+    if (timestampSet(user?.[NUDGE_FIELD])) return "nudge_already_sent";
+    if (followedResortCount(user) !== 0) return "has_resorts";
+    return null;
+  }
 
   if (wave === 1) {
     if (timestampSet(user?.[WELCOME_FIELD]) || timestampSet(user?.[CONTACT_CARD_FIELD])) {
@@ -114,23 +166,33 @@ export function skipReasonForCatchup(user, wave, now = new Date()) {
   return null;
 }
 
-export function summarizeCatchup(users, wave, now = new Date()) {
+export function summarizeCatchup(users, wave, now = new Date(), options = {}) {
+  const audience = options.audience || "";
+  const batchSize = options.batchSize || DEFAULT_BATCH_SIZE;
   const skipped = emptySkipCounts();
   const eligible = [];
   for (const user of users) {
-    const reason = skipReasonForCatchup(user, wave, now);
+    const reason = skipReasonForCatchup(user, wave, now, audience);
     if (reason) {
       skipped[reason] = (skipped[reason] || 0) + 1;
       continue;
     }
     eligible.push(user);
   }
-  const body = waveCopy(wave);
+  const body = waveCopy(wave, audience);
   const estimate = estimateSmsSegments(body);
-  const mms = waveAttachesVcard(wave);
+  const mms = waveAttachesVcard(wave, audience);
   const perMessageCost = mms ? MMS_MESSAGE_COST_USD : estimate.segments * SMS_SEGMENT_COST_USD;
+  const recipients = eligible.map((user) => ({
+    id: user._id ? String(user._id) : "",
+    segment: resortlessSegment(user),
+    body,
+  }));
   return {
     wave,
+    audience,
+    mode: catchupMode({ wave, audience }),
+    batchSize,
     body,
     gsm7: isGsm7(body),
     attachesVcard: mms,
@@ -141,20 +203,22 @@ export function summarizeCatchup(users, wave, now = new Date()) {
     encoding: estimate.encoding,
     characters: estimate.characters,
     totalSegments: eligible.length * estimate.segments,
-    samples: eligible.slice(0, 5).map((user) => ({
-      id: user._id ? String(user._id) : "",
-      phone: maskPhone(user.phoneNumber),
-    })),
+    batches: chunkBatches(recipients, batchSize),
     estimatedCostUsd: Number((eligible.length * perMessageCost).toFixed(4)),
   };
 }
 
 export function formatCatchupDryRun(summary) {
+  const title = summary.audience
+    ? `PowAlert catch-up dry-run audience ${summary.audience}`
+    : `PowAlert catch-up dry-run wave ${summary.wave}`;
   const lines = [
-    `PowAlert catch-up dry-run wave ${summary.wave}`,
+    title,
     `body: ${summary.body}`,
     `vcf attached: ${summary.attachesVcard ? "yes" : "no"}`,
+    `batch-size: ${summary.batchSize}`,
     `eligible: ${summary.eligibleCount}`,
+    `batches: ${summary.batches.length}`,
     "skipped:",
   ];
   for (const reason of SKIP_REASONS) {
@@ -165,13 +229,19 @@ export function formatCatchupDryRun(summary) {
     `characters: ${summary.characters}`,
     `segments per message: ${summary.segmentsPerMessage}`,
     `total segments: ${summary.totalSegments}`,
-    `estimated cost USD: ${summary.estimatedCostUsd}`,
-    "sample recipients:"
+    `estimated cost USD: ${summary.estimatedCostUsd}`
   );
-  if (!summary.samples.length) lines.push("  (none)");
-  for (const sample of summary.samples) {
-    lines.push(`  ${sample.phone}`);
+  if (!summary.batches.length) {
+    lines.push("batch 0/0 (0)");
+    lines.push("  (none)");
   }
+  summary.batches.forEach((batch, index) => {
+    lines.push(`batch ${index + 1}/${summary.batches.length} (${batch.length})`);
+    for (const recipient of batch) {
+      lines.push(`  user=${recipient.id} segment=${recipient.segment}`);
+      lines.push(`  message: ${recipient.body}`);
+    }
+  });
   lines.push("dry-run: no SMS or MMS sent");
   return lines.join("\n");
 }
@@ -222,6 +292,8 @@ async function defaultSend(to, body, options) {
 export async function runCatchupWave({
   users,
   wave,
+  audience = "",
+  batchSize = DEFAULT_BATCH_SIZE,
   live = false,
   now = new Date(),
   env = process.env,
@@ -230,72 +302,84 @@ export async function runCatchupWave({
   sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
   log = console.log,
 } = {}) {
-  const summary = summarizeCatchup(users, wave, now);
+  const summary = summarizeCatchup(users, wave, now, { audience, batchSize });
   if (!live) {
     return { summary, sent: 0, failed: 0, dryRun: true };
   }
 
   const intervalMs = envNumber(env, "WELCOME_SMS_CATCHUP_INTERVAL_MS", DEFAULT_CATCHUP_INTERVAL_MS);
-  const field = wave === 1 ? CONTACT_CARD_FIELD : NUDGE_FIELD;
-  const mediaUrl = wave === 1 ? [vcardMediaUrl(env)] : undefined;
+  const field = audience === ZERO_RESORT_AUDIENCE || wave === 2 ? NUDGE_FIELD : CONTACT_CARD_FIELD;
+  const mediaUrl = waveAttachesVcard(wave, audience) ? [vcardMediaUrl(env)] : undefined;
+  const label = audience === ZERO_RESORT_AUDIENCE ? `audience ${audience}` : `wave ${wave}`;
   let sent = 0;
   let failed = 0;
+  let processed = 0;
 
-  for (let i = 0; i < summary.eligible.length; i += 1) {
-    const user = summary.eligible[i];
-    const claimedAt = now;
-    const claimed = await claimTimestamp(UserModel, user._id, field, claimedAt);
-    if (!claimed) {
-      failed += 1;
-      continue;
-    }
+  for (let batchIndex = 0; batchIndex < summary.batches.length; batchIndex += 1) {
+    const batchUsers = summary.eligible.slice(
+      batchIndex * summary.batchSize,
+      batchIndex * summary.batchSize + summary.batches[batchIndex].length
+    );
+    log(`catch-up ${label} batch ${batchIndex + 1}/${summary.batches.length} size=${batchUsers.length}`);
 
-    const to = usE164Phone(claimed.phoneNumber || user.phoneNumber);
-    const body = waveCopy(wave);
-    let outcome;
-    try {
-      outcome = await sendWithBackoff(
-        () =>
-          sendClaimedSms({
-            UserModel,
-            user: claimed,
-            field,
-            claimedAt,
-            to,
-            body,
-            mediaUrl,
-            send,
-            now,
-            log,
-          }),
-        { sleep, log }
-      );
-    } catch (error) {
-      if (isUnsubscribedRecipientError(error)) {
-        outcome = { ok: false, unsubscribed: true, error };
-      } else {
-        await UserModel.findOneAndUpdate(
-          { _id: claimed._id, [field]: claimedAt },
-          { $set: { [field]: null } }
-        );
-        outcome = { ok: false, error };
+    for (let i = 0; i < batchUsers.length; i += 1) {
+      const user = batchUsers[i];
+      const claimedAt = now;
+      const claimed = await claimTimestamp(UserModel, user._id, field, claimedAt);
+      if (!claimed) {
+        failed += 1;
+        processed += 1;
+        continue;
       }
-    }
 
-    if (outcome?.ok) {
-      sent += 1;
-      log(
-        `catch-up wave ${wave} sid=${outcome.result?.sid || ""} status=${outcome.result?.status || ""} error=${outcome.result?.errorCode || ""}`
-      );
-    } else {
-      failed += 1;
-      log(
-        `catch-up wave ${wave} failed user=${claimed._id} code=${errorCode(outcome?.error)}`
-      );
-    }
+      const to = usE164Phone(claimed.phoneNumber || user.phoneNumber);
+      const body = waveCopy(wave, audience);
+      let outcome;
+      try {
+        outcome = await sendWithBackoff(
+          () =>
+            sendClaimedSms({
+              UserModel,
+              user: claimed,
+              field,
+              claimedAt,
+              to,
+              body,
+              mediaUrl,
+              send,
+              now,
+              log,
+            }),
+          { sleep, log }
+        );
+      } catch (error) {
+        if (isUnsubscribedRecipientError(error)) {
+          outcome = { ok: false, unsubscribed: true, error };
+        } else {
+          await UserModel.findOneAndUpdate(
+            { _id: claimed._id, [field]: claimedAt },
+            { $set: { [field]: null } }
+          );
+          outcome = { ok: false, error };
+        }
+      }
 
-    if (i < summary.eligible.length - 1 && intervalMs > 0) {
-      await sleep(intervalMs);
+      if (outcome?.ok) {
+        sent += 1;
+        log(
+          `catch-up ${label} sid=${outcome.result?.sid || ""} status=${outcome.result?.status || ""} error=${outcome.result?.errorCode || ""}`
+        );
+      } else {
+        failed += 1;
+        log(
+          `catch-up ${label} failed user=${claimed._id} code=${errorCode(outcome?.error)}`
+        );
+      }
+
+      processed += 1;
+      if (processed < summary.eligible.length && intervalMs > 0) {
+        await sleep(intervalMs);
+      }
     }
   }
 
@@ -311,8 +395,21 @@ export async function main(argv = process.argv.slice(2), {
   env = process.env,
 } = {}) {
   const args = parseCatchupArgs(argv);
-  if (args.wave !== 1 && args.wave !== 2) {
-    console.error("[sms] --wave=1 or --wave=2 is required");
+  const mode = catchupMode(args);
+  if (!mode) {
+    console.error("[sms] --wave=1, --wave=2, or --audience=zero-resorts is required");
+    return 1;
+  }
+  if (args.audience && args.audience !== ZERO_RESORT_AUDIENCE) {
+    console.error("[sms] --audience must be zero-resorts");
+    return 1;
+  }
+  if (args.wave && args.audience) {
+    console.error("[sms] pass either --wave or --audience, not both");
+    return 1;
+  }
+  if (args.batchSize == null) {
+    console.error("[sms] --batch-size must be a positive integer");
     return 1;
   }
   if (args.live && argv.includes("--dry-run")) {
@@ -351,6 +448,8 @@ export async function main(argv = process.argv.slice(2), {
     const result = await runCatchupWave({
       users,
       wave: args.wave,
+      audience: args.audience === ZERO_RESORT_AUDIENCE ? args.audience : "",
+      batchSize: args.batchSize,
       live: args.live,
       now,
       env,
@@ -360,7 +459,7 @@ export async function main(argv = process.argv.slice(2), {
       return 0;
     }
     console.log(
-      `[sms] wave ${args.wave} live sent=${result.sent} failed=${result.failed} eligible=${result.summary.eligibleCount}`
+      `[sms] ${mode} live sent=${result.sent} failed=${result.failed} eligible=${result.summary.eligibleCount}`
     );
     return 0;
   } finally {

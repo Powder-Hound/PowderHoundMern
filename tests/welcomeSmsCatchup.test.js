@@ -6,9 +6,12 @@ import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 import {
   CATCHUP_CONTACT_CARD_COPY,
+  EXISTING_ZERO_RESORT_COPY,
   ZERO_RESORT_NUDGE_COPY,
 } from "../utils/welcomeSmsCopy.js";
 import {
+  DEFAULT_BATCH_SIZE,
+  ZERO_RESORT_AUDIENCE,
   formatCatchupDryRun,
   isStormAlertWindow,
   liveSendBlockReason,
@@ -91,11 +94,16 @@ describe("catch-up args and dry-run", () => {
       live: false,
       dryRun: true,
       wave: 1,
+      audience: "",
+      batchSize: DEFAULT_BATCH_SIZE,
       overrideStormWindow: false,
       overrideQuietHours: false,
     });
     assert.equal(parseCatchupArgs(["--wave=2", "--live"]).live, true);
     assert.equal(parseCatchupArgs(["--wave=2", "--live"]).dryRun, false);
+    assert.equal(parseCatchupArgs(["--audience=zero-resorts", "--batch-size", "25"]).audience, ZERO_RESORT_AUDIENCE);
+    assert.equal(parseCatchupArgs(["--audience=zero-resorts", "--batch-size=10"]).batchSize, 10);
+    assert.equal(parseCatchupArgs(["--wave=1", "--batch-size", "0"]).batchSize, null);
   });
 
   it("prints every required dry-run field and sends nothing", async () => {
@@ -119,9 +127,14 @@ describe("catch-up args and dry-run", () => {
     assert.equal(summary.attachesVcard, true);
     assert.equal(summary.segmentsPerMessage, 2);
     assert.equal(summary.totalSegments, 2);
-    assert.equal(summary.samples[0].phone, "+1******0100");
+    assert.equal(summary.batchSize, 25);
+    assert.equal(summary.batches.length, 1);
+    assert.equal(summary.batches[0][0].id, "catch-1");
+    assert.equal(summary.batches[0][0].segment, "zero_resorts_never_messaged");
+    assert.equal(summary.batches[0][0].body, CATCHUP_CONTACT_CARD_COPY);
     assert.match(report, /wave 1/);
     assert.match(report, /vcf attached: yes/);
+    assert.match(report, /batch-size: 25/);
     assert.match(report, /eligible: 1/);
     assert.match(report, /opted_out: 1/);
     assert.match(report, /alerts_off: 1/);
@@ -131,10 +144,14 @@ describe("catch-up args and dry-run", () => {
     assert.match(report, /internal_or_test: 1/);
     assert.match(report, /segments per message: 2/);
     assert.match(report, /total segments: 2/);
-    assert.match(report, /\+1\*\*\*\*\*\*0100/);
+    assert.match(report, /batch 1\/1 \(1\)/);
+    assert.match(report, /user=catch-1 segment=zero_resorts_never_messaged/);
+    assert.match(report, new RegExp(`message: ${CATCHUP_CONTACT_CARD_COPY.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`));
     assert.match(report, /estimated cost USD:/);
     assert.match(report, /dry-run: no SMS or MMS sent/);
     assert.equal(report.includes(PHONE), false);
+    assert.equal(report.includes("+1******0100"), false);
+    assert.equal(/\+?1?\d{10}/.test(report), false);
 
     let sends = 0;
     const result = await runCatchupWave({
@@ -174,6 +191,48 @@ describe("catch-up args and dry-run", () => {
     assert.equal(summary.attachesVcard, false);
     assert.equal(summary.skipped.wave1_too_recent, 1);
     assert.equal(summary.skipped.has_resorts, 1);
+  });
+
+  it("prints zero-resort audience batches with user ids and the settings copy", () => {
+    const users = Array.from({ length: 26 }, (_, index) =>
+      user({
+        _id: `zr-${index + 1}`,
+        phoneNumber: `1720555${String(1000 + index).slice(-4)}`,
+      })
+    );
+    users.push(
+      user({
+        _id: "stop",
+        phoneNumber: "17205550199",
+        smsOptOut: { status: "out", keyword: "STOP" },
+      }),
+      user({
+        _id: "hills",
+        phoneNumber: "17205550198",
+        resortPreference: { resorts: ["vail"] },
+      })
+    );
+    const summary = summarizeCatchup(users, 0, NOW, {
+      audience: ZERO_RESORT_AUDIENCE,
+      batchSize: 25,
+    });
+    const report = formatCatchupDryRun(summary);
+    assert.equal(summary.eligibleCount, 26);
+    assert.equal(summary.body, EXISTING_ZERO_RESORT_COPY);
+    assert.equal(summary.attachesVcard, false);
+    assert.equal(summary.batches.length, 2);
+    assert.equal(summary.batches[0].length, 25);
+    assert.equal(summary.batches[1].length, 1);
+    assert.equal(summary.skipped.opted_out, 1);
+    assert.equal(summary.skipped.has_resorts, 1);
+    assert.match(report, /audience zero-resorts/);
+    assert.match(report, /batch 1\/2 \(25\)/);
+    assert.match(report, /batch 2\/2 \(1\)/);
+    assert.match(report, /user=zr-1 segment=zero_resorts_never_messaged/);
+    assert.match(report, /user=zr-26 segment=zero_resorts_never_messaged/);
+    assert.match(report, /powalert\.com\/settings\?section=hills/);
+    assert.equal(report.includes("1720555"), false);
+    assert.equal(report.includes("user=stop"), false);
   });
 });
 
@@ -294,9 +353,12 @@ describe("catch-up CLI", () => {
     assert.match(script, /Dry-run is the default/);
     assert.match(readme, /ENABLE_WELCOME_SMS_CRON/);
     assert.match(readme, /ENABLE_WELCOME_NUDGE_CRON/);
-    assert.match(readme, /node scripts\/welcomeSmsCatchup.js --wave=1/);
+    assert.match(readme, /node scripts\/welcomeSmsCatchup.js --wave=1 --dry-run --batch-size 25/);
+    assert.match(readme, /--audience=zero-resorts/);
+    assert.match(readme, /powalert\.com\/settings\?section=hills/);
+    assert.match(script, /DEFAULT_BATCH_SIZE = 25/);
 
-    const child = spawn(process.execPath, ["scripts/welcomeSmsCatchup.js", "--wave=1"], {
+    const child = spawn(process.execPath, ["scripts/welcomeSmsCatchup.js", "--audience=zero-resorts", "--dry-run", "--batch-size", "25"], {
       cwd: root,
       env: { PATH: process.env.PATH, HOME: process.env.HOME, MONGODB_URI: "" },
     });

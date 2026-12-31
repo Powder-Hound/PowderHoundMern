@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { User } from "../models/users.model.js";
 import {
   CATCHUP_CONTACT_CARD_COPY,
+  EXISTING_ZERO_RESORT_COPY,
   WELCOME_VCARD_BRANCH_A,
   WELCOME_VCARD_BRANCH_B,
   ZERO_RESORT_NUDGE_COPY,
@@ -157,6 +158,7 @@ describe("approved welcome SMS copy", () => {
       WELCOME_VCARD_BRANCH_B,
       ZERO_RESORT_NUDGE_COPY,
       CATCHUP_CONTACT_CARD_COPY,
+      EXISTING_ZERO_RESORT_COPY,
     ]) {
       assert.equal(isGsm7(body), true);
       assert.match(body, /STOP/);
@@ -166,12 +168,18 @@ describe("approved welcome SMS copy", () => {
     for (const body of [WELCOME_VCARD_BRANCH_A, WELCOME_VCARD_BRANCH_B, ZERO_RESORT_NUDGE_COPY]) {
       assert.match(body, /powalert\.com\/go/);
     }
+    assert.equal(
+      EXISTING_ZERO_RESORT_COPY,
+      "PowAlert: You're signed up, but you haven't picked a mountain yet, so we can't text you when a storm shows up. Pick yours in 30 seconds: powalert.com/settings?section=hills Reply STOP to opt out."
+    );
     assert.equal(WELCOME_VCARD_BRANCH_A.length, 218);
     assert.equal(WELCOME_VCARD_BRANCH_B.length, 215);
     assert.equal(ZERO_RESORT_NUDGE_COPY.length, 228);
     assert.equal(CATCHUP_CONTACT_CARD_COPY.length, 193);
+    assert.equal(EXISTING_ZERO_RESORT_COPY.length, 195);
     assert.equal(estimateSmsSegments(WELCOME_VCARD_BRANCH_A).segments, 2);
     assert.equal(estimateSmsSegments(ZERO_RESORT_NUDGE_COPY).segments, 2);
+    assert.equal(estimateSmsSegments(EXISTING_ZERO_RESORT_COPY).segments, 2);
     assert.equal(welcomeVcardCopy(1), WELCOME_VCARD_BRANCH_A);
     assert.equal(welcomeVcardCopy(0), WELCOME_VCARD_BRANCH_B);
   });

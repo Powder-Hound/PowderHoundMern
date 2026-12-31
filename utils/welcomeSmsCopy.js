@@ -17,6 +17,10 @@ export const ZERO_RESORT_NUDGE_COPY =
 export const CATCHUP_CONTACT_CARD_COPY =
   "PowAlert here. Tap the contact card and save us to your phone so storm alerts show up as PowAlert instead of a random number you ignore with the rest of your spam texts. (Reply STOP to opt out)";
 
+/** Existing users with phone alerts on and zero resorts picked. */
+export const EXISTING_ZERO_RESORT_COPY =
+  "PowAlert: You're signed up, but you haven't picked a mountain yet, so we can't text you when a storm shows up. Pick yours in 30 seconds: powalert.com/settings?section=hills Reply STOP to opt out.";
+
 export const DEFAULT_VCARD_URL = "https://powalert.com/powalert.vcf";
 
 export function vcardMediaUrl(env = process.env) {

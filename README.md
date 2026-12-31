@@ -102,16 +102,40 @@ These jobs stay off until their flags are exactly `true`. Do not set the flags i
 
 Welcome and nudge eligibility requires `notificationsActive.phone === true`, no recorded opt-out (`shouldSendStormSms`), and a valid US E.164 phone. Welcome and nudge bodies keep `powalert.com/go`. Every body keeps a STOP line.
 
-`scripts/welcomeSmsCatchup.js` is dry-run by default. `--dry-run` prints the wave, body, whether the `.vcf` is attached, eligible count, skip counts, GSM-7 segment counts, up to 5 masked sample phones, and estimated cost. It sends nothing.
+`scripts/welcomeSmsCatchup.js` is dry-run by default. `--batch-size` defaults to `25`. `--dry-run` prints each batch with the user id, the resort-less segment, and the exact message text. It never prints phone numbers and sends nothing.
+
+Resort-less segments:
+
+- `zero_resorts_never_messaged` — alerts on, 0 resorts, no welcome / contact-card / nudge timestamp
+- `zero_resorts_welcome_sent` — welcome MMS timestamp is set, still 0 resorts
+- `zero_resorts_contact_card_sent` — catch-up contact card timestamp is set, still 0 resorts
+- `zero_resorts_nudge_sent` — 0-resort nudge timestamp is set
+- `has_resorts` — at least one resort is picked
+
+`--audience=zero-resorts` is a separate audience for existing users who have phone alerts on and zero resorts picked. It uses:
 
 ```
-node scripts/welcomeSmsCatchup.js --wave=1
-node scripts/welcomeSmsCatchup.js --wave=2 --dry-run
+PowAlert: You're signed up, but you haven't picked a mountain yet, so we can't text you when a storm shows up. Pick yours in 30 seconds: powalert.com/settings?section=hills Reply STOP to opt out.
 ```
 
-`--live` sends sequentially. `--live` needs Colin's yes. Do not run it against production until that yes. Live sending refuses the 7:30 AM MT storm-alert window unless `--override-storm-window` is passed, and refuses hours outside 9 AM-7 PM America/Denver unless `--override-quiet-hours` is passed.
+That audience skips opted-out / STOP numbers, Twilio 21610 opt-outs, alerts-off rows, invalid phones, internal/test accounts, users who already have a resort, and users who already have `zero_resort_nudge_sent_at`.
+
+```
+node scripts/welcomeSmsCatchup.js --wave=1 --dry-run --batch-size 25
+node scripts/welcomeSmsCatchup.js --wave=2 --dry-run --batch-size 25
+node scripts/welcomeSmsCatchup.js --audience=zero-resorts --dry-run --batch-size 25
+```
+
+After this branch is deployed, run the dry-run from a Render Shell or an ephemeral shell on the API service. The process reads the service `MONGODB_URI`. Dry-run does not need Twilio credentials, `ENABLE_WELCOME_SMS_CRON`, `ENABLE_WELCOME_NUDGE_CRON`, or any other new env var. Do not pass `--live`.
+
+```
+node scripts/welcomeSmsCatchup.js --audience=zero-resorts --dry-run --batch-size 25
+```
+
+`--live` sends sequentially in the same batches. `--live` needs Colin's yes. Do not run it against production until that yes. Live sending refuses the 7:30 AM MT storm-alert window unless `--override-storm-window` is passed, and refuses hours outside 9 AM-7 PM America/Denver unless `--override-quiet-hours` is passed.
 
 ```
 node scripts/welcomeSmsCatchup.js --wave=1 --live
 node scripts/welcomeSmsCatchup.js --wave=2 --live
+node scripts/welcomeSmsCatchup.js --audience=zero-resorts --live --batch-size 25
 ```
