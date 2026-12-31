@@ -24,6 +24,7 @@ import { serveAdminHtml } from "./controllers/admin.controller.js";
 import { DEALS_FEED_MAX_BYTES } from "./utils/dealsFeed.js";
 import startVisualCrossingCron from "./cron/visualCrossingCron.js";
 import startObsArchiveCron from "./cron/obsArchiveCron.js";
+import startWelcomeSmsCron from "./cron/welcomeSmsCron.js";
 import { errorHandler } from "./middleware/errorMiddleware.js";
 import { backfillMissingSticks } from "./utils/stickBackfill.js";
 
@@ -98,6 +99,8 @@ async function startServer() {
     startVisualCrossingCron();
     // Observation archive stays unscheduled until ENABLE_OBS_ARCHIVE is "true".
     startObsArchiveCron();
+    // Welcome MMS and 0-resort nudge stay unscheduled until their flags are "true".
+    startWelcomeSmsCron();
   });
 }
 
