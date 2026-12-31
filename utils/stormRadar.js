@@ -45,7 +45,7 @@ const SMS_DETAIL_FLAGS = [
   { phrase: false, lead: false, weekday: false, shorten: true },
 ];
 
-export const DEFAULT_STICK_INCHES = 12;
+export const DEFAULT_STICK_INCHES = 6;
 export const NEW_STORM_MIN_LEAD = 1;
 export const NEW_STORM_MAX_LEAD = 15;
 export const CHECKPOINT_COOLDOWN_DAYS = 3;
