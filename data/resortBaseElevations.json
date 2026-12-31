@@ -1,0 +1,1962 @@
+{
+  "description": "Base-coordinate elevations in feet for PowAlert resorts. The 40 mid-mountain catalog resorts use data/forecastPoints.json current.elevationFt. Remaining US resorts use USGS EPQS at Latitude/Longitude. Remaining Canadian resorts use NRCan CDEM, converted from meters to feet and rounded to the nearest foot.",
+  "unit": "ft",
+  "byCoordinate": {
+    "48.3025,-117.5721": {
+      "elevationFt": 3945,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-117.5721&y=48.3025&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "49 Degrees North",
+      "resortId": "66eb1b97cbd1c8aacee63aa3"
+    },
+    "44.8546,-92.8502": {
+      "elevationFt": 925,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-92.8502&y=44.8546&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Afton Alps",
+      "resortId": null
+    },
+    "38.5559,-121.4215": {
+      "elevationFt": 37,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-121.4215&y=38.5559&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Alpental",
+      "resortId": null
+    },
+    "41.5261,-81.3009": {
+      "elevationFt": 1100,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-81.3009&y=41.5261&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Alpine Valley",
+      "resortId": null
+    },
+    "42.7364,-88.4237": {
+      "elevationFt": 827,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-88.4237&y=42.7364&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Alpine Valley Resort",
+      "resortId": "66eb1b97cbd1c8aacee63add"
+    },
+    "42.6652,-83.5529": {
+      "elevationFt": 1051,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-83.5529&y=42.6652&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Alpine Valley Ski Area",
+      "resortId": null
+    },
+    "40.5883,-111.638": {
+      "elevationFt": 8539,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-111.638&y=40.5883&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Alta Ski Area",
+      "resortId": "66eb1b97cbd1c8aacee63a6f"
+    },
+    "60.9701,-149.0986": {
+      "elevationFt": 281,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-149.0986&y=60.9701&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Alyeska Resort",
+      "resortId": "66eb1b97cbd1c8aacee63ae5"
+    },
+    "36.3934,-105.2859": {
+      "elevationFt": 8422,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-105.2859&y=36.3934&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Angel Fire Resort",
+      "resortId": "66eb1b97cbd1c8aacee63ab6"
+    },
+    "45.0465,-118.2276": {
+      "elevationFt": 6744,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-118.2276&y=45.0465&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Anthony Lakes Mountain Resort",
+      "resortId": "66eb1b97cbd1c8aacee63aa9"
+    },
+    "36.1746,-81.6626": {
+      "elevationFt": 3651,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-81.6626&y=36.1746&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Appalachian Ski Mountain",
+      "resortId": null
+    },
+    "39.6428,-105.8717": {
+      "elevationFt": 10858,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-105.8717&y=39.6428&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Arapahoe Basin",
+      "resortId": "66eb1b97cbd1c8aacee63a84"
+    },
+    "39.6425,-105.8719": {
+      "elevationFt": 10856,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-105.8719&y=39.6425&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Arapahoe Basin Ski Area",
+      "resortId": null
+    },
+    "61.2786,-149.6103": {
+      "elevationFt": 529,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-149.6103&y=61.2786&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Arctic Valley Ski Area",
+      "resortId": "66eb1b97cbd1c8aacee63ae7"
+    },
+    "35.3307,-111.7095": {
+      "elevationFt": 9351,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-111.7095&y=35.3307&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Arizona Snowbowl",
+      "resortId": null
+    },
+    "50.9629,-101.2499": {
+      "elevationFt": 1854,
+      "source": "https://geogratis.gc.ca/services/elevation/cdem/altitude?lat=50.9629&lon=-101.2499",
+      "resortName": "Asessippi Ski Area & Resort",
+      "resortId": "66eb1b97cbd1c8aacee63afd"
+    },
+    "39.207,-106.949": {
+      "elevationFt": 8521,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-106.949&y=39.207&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Aspen Snowmass",
+      "resortId": "66eb1b97cbd1c8aacee63a7b"
+    },
+    "44.0863,-71.2233": {
+      "elevationFt": 596,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-71.2233&y=44.0863&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Attitash",
+      "resortId": null
+    },
+    "37.6645,-119.6635": {
+      "elevationFt": 7254,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-119.6635&y=37.6645&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Badger Pass Ski Area",
+      "resortId": "66eb1b97cbd1c8aacee63a9a"
+    },
+    "40.4799,-75.6202": {
+      "elevationFt": 788,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-75.6202&y=40.4799&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Bear Creek Mountain Resort",
+      "resortId": null
+    },
+    "38.4896,-120.0386": {
+      "elevationFt": 8234,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-120.0386&y=38.4896&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Bear Valley",
+      "resortId": "66eb1b97cbd1c8aacee63a9b"
+    },
+    "39.6042,-106.5166": {
+      "elevationFt": 8082,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-106.5166&y=39.6042&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Beaver Creek",
+      "resortId": "66eb1b97cbd1c8aacee63a85"
+    },
+    "41.9684,-111.5417": {
+      "elevationFt": 7264,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-111.5417&y=41.9684&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Beaver Mountain",
+      "resortId": "66eb1b97cbd1c8aacee63a77"
+    },
+    "36.1949,-81.8723": {
+      "elevationFt": 4749,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-81.8723&y=36.1949&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Beech Mountain Resort",
+      "resortId": null
+    },
+    "42.1357,-74.5001": {
+      "elevationFt": 2107,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-74.5001&y=42.1357&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Belleayre",
+      "resortId": null
+    },
+    "42.6217,-72.8756": {
+      "elevationFt": 598,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-72.8756&y=42.6217&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Berkshire East Mountain Resort",
+      "resortId": "66eb1b97cbd1c8aacee63adb"
+    },
+    "34.227,-116.86": {
+      "elevationFt": 7164,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-116.86&y=34.227&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Big Bear Mountain Resort",
+      "resortId": "66eb1b97cbd1c8aacee63a93"
+    },
+    "41.0502,-75.6002": {
+      "elevationFt": 1799,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-75.6002&y=41.0502&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Big Boulder",
+      "resortId": null
+    },
+    "45.4979,-69.6619": {
+      "elevationFt": 1045,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-69.6619&y=45.4979&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Big Moose Mountain",
+      "resortId": null
+    },
+    "46.5155,-90.0991": {
+      "elevationFt": 1245,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-90.0991&y=46.5155&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Big Powderhorn Mountain",
+      "resortId": null
+    },
+    "45.284,-111.401": {
+      "elevationFt": 7529,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-111.401&y=45.284&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Big Sky Resort",
+      "resortId": "66eb1b97cbd1c8aacee63ac1"
+    },
+    "49.7212,-118.9306": {
+      "elevationFt": 5755,
+      "source": "https://geogratis.gc.ca/services/elevation/cdem/altitude?lat=49.7212&lon=-118.9306",
+      "resortName": "Big White Ski Resort",
+      "resortId": "66eb1b97cbd1c8aacee63af0"
+    },
+    "42.4827,-85.7221": {
+      "elevationFt": 798,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-85.7221&y=42.4827&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Bittersweet Ski Area",
+      "resortId": null
+    },
+    "44.1622,-71.1463": {
+      "elevationFt": 1657,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-71.1463&y=44.1622&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Black Mountain",
+      "resortId": null
+    },
+    "47.9753,-114.2883": {
+      "elevationFt": 4701,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-114.2883&y=47.9753&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Blacktail Mountain Ski Area",
+      "resortId": "66eb1b97cbd1c8aacee63acb"
+    },
+    "42.2181,-71.1108": {
+      "elevationFt": 391,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-71.1108&y=42.2181&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Blue Hills Ski Area",
+      "resortId": null
+    },
+    "40.2978,-78.5491": {
+      "elevationFt": 2655,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-78.5491&y=40.2978&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Blue Knob",
+      "resortId": null
+    },
+    "44.5008,-80.3163": {
+      "elevationFt": 981,
+      "source": "https://geogratis.gc.ca/services/elevation/cdem/altitude?lat=44.5008&lon=-80.3163",
+      "resortName": "Blue Mountain",
+      "resortId": "66eb1b97cbd1c8aacee63af7"
+    },
+    "40.8115,-75.5157": {
+      "elevationFt": 1184,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-75.5157&y=40.8115&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Blue Mountain Resort",
+      "resortId": null
+    },
+    "46.068,-117.8522": {
+      "elevationFt": 5413,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-117.8522&y=46.068&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Bluewood",
+      "resortId": null
+    },
+    "43.765,-116.1017": {
+      "elevationFt": 6255,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-116.1017&y=43.765&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Bogus Basin",
+      "resortId": "66eb1b97cbd1c8aacee63ab0"
+    },
+    "44.422,-72.85": {
+      "elevationFt": 2091,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-72.85&y=44.422&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Bolton Valley",
+      "resortId": null
+    },
+    "39.3369,-120.3509": {
+      "elevationFt": 7167,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-120.3509&y=39.3369&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Boreal Mountain Resort",
+      "resortId": null
+    },
+    "41.2492,-81.5553": {
+      "elevationFt": 669,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-81.5553&y=41.2492&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Boston Mills",
+      "resortId": null
+    },
+    "42.4237,-73.2636": {
+      "elevationFt": 1239,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-73.2636&y=42.4237&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Bousquet Ski Area",
+      "resortId": null
+    },
+    "45.1679,-84.9303": {
+      "elevationFt": 709,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-84.9303&y=45.1679&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Boyne Mountain Resort",
+      "resortId": "66eb1b97cbd1c8aacee63ae0"
+    },
+    "42.7647,-71.0683": {
+      "elevationFt": 34,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-71.0683&y=42.7647&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Bradford Ski Area",
+      "resortId": null
+    },
+    "41.2601,-81.5288": {
+      "elevationFt": 875,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-81.5288&y=41.2601&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Brandywine",
+      "resortId": null
+    },
+    "43.1927,-77.1544": {
+      "elevationFt": 483,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-77.1544&y=43.1927&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Brantling Ski Slopes",
+      "resortId": null
+    },
+    "39.4817,-106.0384": {
+      "elevationFt": 9732,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-106.0384&y=39.4817&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Breckenridge",
+      "resortId": "66eb1b97cbd1c8aacee63a7c"
+    },
+    "44.2549,-71.4519": {
+      "elevationFt": 1612,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-71.4519&y=44.2549&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Bretton Woods",
+      "resortId": "66eb1b97cbd1c8aacee63ad3"
+    },
+    "45.817,-110.8969": {
+      "elevationFt": 6123,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-110.8969&y=45.817&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Bridger Bowl",
+      "resortId": "66eb1b97cbd1c8aacee63ac4"
+    },
+    "40.5982,-111.5835": {
+      "elevationFt": 8795,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-111.5835&y=40.5982&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Brighton Resort",
+      "resortId": "66eb1b97cbd1c8aacee63a73"
+    },
+    "42.7465,-77.4054": {
+      "elevationFt": 1002,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-77.4054&y=42.7465&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Bristol Mountain",
+      "resortId": null
+    },
+    "43.2135,-72.9349": {
+      "elevationFt": 1972,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-72.9349&y=43.2135&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Bromley Mountain",
+      "resortId": null
+    },
+    "45.0045,-116.1451": {
+      "elevationFt": 6527,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-116.1451&y=45.0045&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Brundage Mountain Resort",
+      "resortId": "66eb1b97cbd1c8aacee63aae"
+    },
+    "38.8204,-78.7653": {
+      "elevationFt": 1323,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-78.7653&y=38.8204&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Bryce Resort",
+      "resortId": null
+    },
+    "44.7253,-93.2901": {
+      "elevationFt": 1069,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-93.2901&y=44.7253&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Buck Hill",
+      "resortId": null
+    },
+    "42.6724,-78.6825": {
+      "elevationFt": 1031,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-78.6825&y=42.6724&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Buffalo Ski Club Ski Area",
+      "resortId": null
+    },
+    "44.5871,-71.8912": {
+      "elevationFt": 1893,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-71.8912&y=44.5871&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Burke Mountain",
+      "resortId": null
+    },
+    "44.2469,-85.7248": {
+      "elevationFt": 1138,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-85.7248&y=44.2469&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Caberfae Peaks",
+      "resortId": null
+    },
+    "44.248,-69.1398": {
+      "elevationFt": 347,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-69.1398&y=44.248&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Camden Snow Bowl",
+      "resortId": null
+    },
+    "41.0524,-75.3559": {
+      "elevationFt": 1352,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-75.3559&y=41.0524&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Camelback Mountain Resort",
+      "resortId": null
+    },
+    "39.0264,-79.4463": {
+      "elevationFt": 3277,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-79.4463&y=39.0264&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Canaan Valley Resort",
+      "resortId": "66eb1b97cbd1c8aacee63b00"
+    },
+    "44.1568,-71.6983": {
+      "elevationFt": 4053,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-71.6983&y=44.1568&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Cannon Mountain",
+      "resortId": "66eb1b97cbd1c8aacee63ad2"
+    },
+    "43.0521,-85.4878": {
+      "elevationFt": 767,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-85.4878&y=43.0521&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Cannonsburg",
+      "resortId": null
+    },
+    "43.5087,-89.53": {
+      "elevationFt": 790,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-89.53&y=43.5087&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Cascade Mountain",
+      "resortId": null
+    },
+    "35.5637,-83.0895": {
+      "elevationFt": 4465,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-83.0895&y=35.5637&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Cataloochee Ski Area",
+      "resortId": null
+    },
+    "42.1693,-73.488": {
+      "elevationFt": 1311,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-73.488&y=42.1693&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Catamount",
+      "resortId": null
+    },
+    "41.9661,-111.7576": {
+      "elevationFt": 5538,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-111.7576&y=41.9661&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Cherry Peak Resort",
+      "resortId": "66eb1b97cbd1c8aacee63a79"
+    },
+    "42.3196,-90.3936": {
+      "elevationFt": 1008,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-90.3936&y=42.3196&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Chestnut Mountain Resort",
+      "resortId": null
+    },
+    "37.2417,-119.1675": {
+      "elevationFt": 7108,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-119.1675&y=37.2417&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "China Peak Mountain Resort",
+      "resortId": "66eb1b97cbd1c8aacee63a9c"
+    },
+    "39.3605,-106.3015": {
+      "elevationFt": 10571,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-106.3015&y=39.3605&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Cooper",
+      "resortId": null
+    },
+    "39.5022,-106.1497": {
+      "elevationFt": 9721,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-106.1497&y=39.5022&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Copper Mountain",
+      "resortId": "66eb1b97cbd1c8aacee63a82"
+    },
+    "46.0453,-116.3547": {
+      "elevationFt": 3584,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-116.3547&y=46.0453&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Cottonwood Butte",
+      "resortId": "66eb1b97cbd1c8aacee63ab4"
+    },
+    "44.0585,-71.0972": {
+      "elevationFt": 1316,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-71.0972&y=44.0585&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Cranmore Mountain Resort",
+      "resortId": null
+    },
+    "38.8697,-106.9878": {
+      "elevationFt": 8912,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-106.9878&y=38.8697&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Crested Butte Mountain Resort",
+      "resortId": "66eb1b97cbd1c8aacee63a8c"
+    },
+    "43.0115,-71.8791": {
+      "elevationFt": 1079,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-71.8791&y=43.0115&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Crotched Mountain",
+      "resortId": null
+    },
+    "46.9357,-121.4745": {
+      "elevationFt": 4385,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-121.4745&y=46.9357&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Crystal Mountain",
+      "resortId": "66eb1b97cbd1c8aacee63a9d"
+    },
+    "44.5208,-85.9878": {
+      "elevationFt": 812,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-85.9878&y=44.5208&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Crystal Mountain",
+      "resortId": "66eb1b97cbd1c8aacee63ae1"
+    },
+    "43.7749,-72.0807": {
+      "elevationFt": 1762,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-72.0807&y=43.7749&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Dartmouth Skiway",
+      "resortId": null
+    },
+    "40.6374,-111.4783": {
+      "elevationFt": 7217,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-111.4783&y=40.6374&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Deer Valley Resort",
+      "resortId": "66eb1b97cbd1c8aacee63a71"
+    },
+    "43.4143,-89.6195": {
+      "elevationFt": 964,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-89.6195&y=43.4143&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Devils Head",
+      "resortId": null
+    },
+    "39.2557,-119.9267": {
+      "elevationFt": 7066,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-119.9267&y=39.2557&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Diamond Peak Ski Resort",
+      "resortId": "66eb1b97cbd1c8aacee63aec"
+    },
+    "46.2569,-113.2397": {
+      "elevationFt": 7341,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-113.2397&y=46.2569&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Discovery Ski Area",
+      "resortId": "66eb1b97cbd1c8aacee63ac5"
+    },
+    "38.1907,-119.9544": {
+      "elevationFt": 6634,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-119.9544&y=38.1907&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Dodge Ridge",
+      "resortId": "66eb1b97cbd1c8aacee63a99"
+    },
+    "39.3166,-120.3306": {
+      "elevationFt": 7015,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-120.3306&y=39.3166&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Donner Ski Ranch",
+      "resortId": null
+    },
+    "43.922,-75.9336": {
+      "elevationFt": 630,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-75.9336&y=43.922&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Dry Hill Ski Area",
+      "resortId": null
+    },
+    "38.3208,-112.3839": {
+      "elevationFt": 9654,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-112.3839&y=38.3208&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Eagle Point Resort",
+      "resortId": "66eb1b97cbd1c8aacee63a78"
+    },
+    "58.2964,-134.5133": {
+      "elevationFt": 2866,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-134.5133&y=58.2964&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Eaglecrest Ski Area",
+      "resortId": "66eb1b97cbd1c8aacee63ae6"
+    },
+    "39.937,-105.5824": {
+      "elevationFt": 9361,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-105.5824&y=39.937&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Eldora Mountain Resort",
+      "resortId": null
+    },
+    "41.7204,-75.5753": {
+      "elevationFt": 1809,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-75.5753&y=41.7204&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Elk Mountain Ski Resort",
+      "resortId": null
+    },
+    "49.4631,-115.0884": {
+      "elevationFt": 3547,
+      "source": "https://geogratis.gc.ca/services/elevation/cdem/altitude?lat=49.4631&lon=-115.0884",
+      "resortName": "Fernie Alpine Resort",
+      "resortId": "66eb1b97cbd1c8aacee63af9"
+    },
+    "47.5822,-92.3032": {
+      "elevationFt": 1413,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-92.3032&y=47.5822&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Giants Ridge Resort",
+      "resortId": null
+    },
+    "43.6735,-73.9841": {
+      "elevationFt": 1405,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-73.9841&y=43.6735&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Gore Mountain",
+      "resortId": "66eb1b97cbd1c8aacee63ad9"
+    },
+    "42.6227,-88.4063": {
+      "elevationFt": 825,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-88.4063&y=42.6227&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Grand Geneva",
+      "resortId": null
+    },
+    "43.7889,-110.9586": {
+      "elevationFt": 7955,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-110.9586&y=43.7889&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Grand Targhee Resort",
+      "resortId": "66eb1b97cbd1c8aacee63abd"
+    },
+    "44.9312,-89.6304": {
+      "elevationFt": 1199,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-89.6304&y=44.9312&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Granite Peak Ski Area",
+      "resortId": "66eb1b97cbd1c8aacee63adc"
+    },
+    "46.6658,-112.3034": {
+      "elevationFt": 5744,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-112.3034&y=46.6658&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Great Divide Ski Area",
+      "resortId": "66eb1b97cbd1c8aacee63ac6"
+    },
+    "42.5085,-76.1379": {
+      "elevationFt": 1373,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-76.1379&y=42.5085&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Greek Peak",
+      "resortId": null
+    },
+    "43.5425,-71.3638": {
+      "elevationFt": 922,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-71.3638&y=43.5425&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Gunstock",
+      "resortId": null
+    },
+    "35.9384,-82.5284": {
+      "elevationFt": 3554,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-82.5284&y=35.9384&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Hatley Pointe",
+      "resortId": null
+    },
+    "38.935,-119.939": {
+      "elevationFt": 6685,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-119.939&y=38.935&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Heavenly Mountain Resort",
+      "resortId": "66eb1b97cbd1c8aacee63a8f"
+    },
+    "38.5334,-90.6465": {
+      "elevationFt": 669,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-90.6465&y=38.5334&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Hidden Valley Ski Area",
+      "resortId": null
+    },
+    "61.1718,-149.7728": {
+      "elevationFt": 251,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-149.7728&y=61.1718&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Hilltop Ski Area",
+      "resortId": "66eb1b97cbd1c8aacee63ae8"
+    },
+    "42.7731,-106.3616": {
+      "elevationFt": 6176,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-106.3616&y=42.7731&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Hogadon Basin Ski Area",
+      "resortId": "66eb1b97cbd1c8aacee63abf"
+    },
+    "41.6551,-74.6378": {
+      "elevationFt": 1357,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-74.6378&y=41.6551&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Holiday Mountain",
+      "resortId": null
+    },
+    "42.2662,-78.6694": {
+      "elevationFt": 1658,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-78.6694&y=42.2662&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Holiday Valley",
+      "resortId": null
+    },
+    "42.2692,-78.6849": {
+      "elevationFt": 2022,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-78.6849&y=42.2692&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Holimont Ski Area",
+      "resortId": null
+    },
+    "44.4023,-121.8721": {
+      "elevationFt": 5224,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-121.8721&y=44.4023&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Hoodoo Ski Area",
+      "resortId": "66eb1b97cbd1c8aacee63aa8"
+    },
+    "44.5355,-79.6894": {
+      "elevationFt": 1119,
+      "source": "https://geogratis.gc.ca/services/elevation/cdem/altitude?lat=44.5355&lon=-79.6894",
+      "resortName": "Horseshoe Resort",
+      "resortId": "66eb1b97cbd1c8aacee63afc"
+    },
+    "40.4834,-106.8322": {
+      "elevationFt": 6716,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-106.8322&y=40.4834&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Howelsen Hill",
+      "resortId": null
+    },
+    "46.6163,-100.7542": {
+      "elevationFt": 2251,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-100.7542&y=46.6163&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Huff Hills Ski Area",
+      "resortId": "66eb1b97cbd1c8aacee63ae3"
+    },
+    "42.7114,-77.3775": {
+      "elevationFt": 1319,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-77.3775&y=42.7114&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Hunt Hollow Ski Club",
+      "resortId": null
+    },
+    "42.2076,-74.2324": {
+      "elevationFt": 2118,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-74.2324&y=42.2076&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Hunter Mountain",
+      "resortId": "66eb1b97cbd1c8aacee63ad8"
+    },
+    "47.9714,-123.4982": {
+      "elevationFt": 5190,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-123.4982&y=47.9714&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Hurricane Ridge Ski & Snowboard Area",
+      "resortId": "66eb1b97cbd1c8aacee63aa4"
+    },
+    "44.8323,-93.378": {
+      "elevationFt": 839,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-93.378&y=44.8323&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Hyland Ski & Snowboard Area",
+      "resortId": null
+    },
+    "41.105,-75.6027": {
+      "elevationFt": 1620,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-75.6027&y=41.105&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Jack Frost",
+      "resortId": null
+    },
+    "43.5875,-110.8274": {
+      "elevationFt": 6310,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-110.8274&y=43.5875&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Jackson Hole Mountain Resort",
+      "resortId": "66eb1b97cbd1c8aacee63abc"
+    },
+    "44.9376,-72.5045": {
+      "elevationFt": 1850,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-72.5045&y=44.9376&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Jay Peak Resort",
+      "resortId": "66eb1b97cbd1c8aacee63acf"
+    },
+    "42.5579,-73.2928": {
+      "elevationFt": 1175,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-73.2928&y=42.5579&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Jiminy Peak Mountain Resort",
+      "resortId": "66eb1b97cbd1c8aacee63ada"
+    },
+    "37.765,-119.09": {
+      "elevationFt": 7761,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-119.09&y=37.765&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "June Mountain",
+      "resortId": "66eb1b97cbd1c8aacee63a96"
+    },
+    "43.6352,-111.6834": {
+      "elevationFt": 5005,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-111.6834&y=43.6352&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Kelly Canyon Ski Area",
+      "resortId": null
+    },
+    "39.6052,-105.9437": {
+      "elevationFt": 9322,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-105.9437&y=39.6052&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Keystone",
+      "resortId": "66eb1b97cbd1c8aacee63a7e"
+    },
+    "51.2982,-117.0478": {
+      "elevationFt": 4137,
+      "source": "https://geogratis.gc.ca/services/elevation/cdem/altitude?lat=51.2982&lon=-117.0478",
+      "resortName": "Kicking Horse Mountain Resort",
+      "resortId": "66eb1b97cbd1c8aacee63af8"
+    },
+    "43.6266,-72.7967": {
+      "elevationFt": 2175,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-72.7967&y=43.6266&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Killington Resort",
+      "resortId": "66eb1b97cbd1c8aacee63acd"
+    },
+    "43.889,-71.0924": {
+      "elevationFt": 925,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-71.0924&y=43.889&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "King Pine",
+      "resortId": null
+    },
+    "38.684,-120.065": {
+      "elevationFt": 7805,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-120.065&y=38.684&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Kirkwood Mountain Resort",
+      "resortId": "66eb1b97cbd1c8aacee63a91"
+    },
+    "42.5983,-78.6796": {
+      "elevationFt": 1617,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-78.6796&y=42.5983&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Kissing Bridge",
+      "resortId": null
+    },
+    "51.4411,-116.1637": {
+      "elevationFt": 5446,
+      "source": "https://api.open-meteo.com/v1/elevation?latitude=51.4411&longitude=-116.1637",
+      "resortName": "Lake Louise Ski Resort",
+      "resortId": "66eb1b97cbd1c8aacee63af3"
+    },
+    "47.3222,-70.5967": {
+      "elevationFt": 1722,
+      "source": "https://geogratis.gc.ca/services/elevation/cdem/altitude?lat=47.3222&lon=-70.5967",
+      "resortName": "Le Massif de Charlevoix",
+      "resortId": "66eb1b97cbd1c8aacee63af6"
+    },
+    "36.3098,-115.6781": {
+      "elevationFt": 8479,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-115.6781&y=36.3098&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Lee Canyon",
+      "resortId": "66eb1b97cbd1c8aacee63aed"
+    },
+    "39.7646,-77.375": {
+      "elevationFt": 588,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-77.375&y=39.7646&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Liberty",
+      "resortId": null
+    },
+    "43.3366,-88.2791": {
+      "elevationFt": 1120,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-88.2791&y=43.3366&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Little Switzerland",
+      "resortId": null
+    },
+    "47.4559,-115.6958": {
+      "elevationFt": 4717,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-115.6958&y=47.4559&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Lookout Pass Ski Area",
+      "resortId": "66eb1b97cbd1c8aacee63ab2"
+    },
+    "44.0453,-71.6271": {
+      "elevationFt": 1783,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-71.6271&y=44.0453&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Loon Mountain Resort",
+      "resortId": "66eb1b97cbd1c8aacee63ad1"
+    },
+    "45.6934,-113.9539": {
+      "elevationFt": 7060,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-113.9539&y=45.6934&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Lost Trail - Powder Mtn",
+      "resortId": null
+    },
+    "45.6923,-113.9426": {
+      "elevationFt": 7015,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-113.9426&y=45.6923&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Lost Trail Powder Mountain",
+      "resortId": "66eb1b97cbd1c8aacee63ac7"
+    },
+    "44.1527,-70.2911": {
+      "elevationFt": 341,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-70.2911&y=44.1527&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Lost Valley",
+      "resortId": null
+    },
+    "39.6803,-105.8971": {
+      "elevationFt": 10869,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-105.8971&y=39.6803&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Loveland Ski Area",
+      "resortId": "66eb1b97cbd1c8aacee63a89"
+    },
+    "47.6539,-90.7135": {
+      "elevationFt": 1067,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-90.7135&y=47.6539&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Lutsen Mountains",
+      "resortId": "66eb1b97cbd1c8aacee63ade"
+    },
+    "44.2021,-72.9173": {
+      "elevationFt": 1639,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-72.9173&y=44.2021&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Mad River Glen",
+      "resortId": null
+    },
+    "40.3151,-83.5337": {
+      "elevationFt": 1090,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-83.5337&y=40.3151&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Mad River Mountain",
+      "resortId": null
+    },
+    "43.2063,-72.772": {
+      "elevationFt": 1332,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-72.772&y=43.2063&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Magic Mountain",
+      "resortId": null
+    },
+    "42.3329,-114.2945": {
+      "elevationFt": 5253,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-114.2945&y=42.3329&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Magic Mountain Ski Area",
+      "resortId": null
+    },
+    "37.6308,-119.0325": {
+      "elevationFt": 11031,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-119.0325&y=37.6308&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Mammoth Mountain",
+      "resortId": "66eb1b97cbd1c8aacee63a8d"
+    },
+    "42.8442,-73.9971": {
+      "elevationFt": 288,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-73.9971&y=42.8442&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Maple Ski Ridge",
+      "resortId": null
+    },
+    "46.5135,-87.4752": {
+      "elevationFt": 1227,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-87.4752&y=46.5135&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Marquette Mountain",
+      "resortId": null
+    },
+    "38.4065,-78.7367": {
+      "elevationFt": 1501,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-78.7367&y=38.4065&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Massanutten Resort",
+      "resortId": "66eb1b97cbd1c8aacee63b03"
+    },
+    "45.3909,-113.1146": {
+      "elevationFt": 6471,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-113.1146&y=45.3909&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Maverick Mountain",
+      "resortId": "66eb1b97cbd1c8aacee63ac9"
+    },
+    "43.7197,-74.9857": {
+      "elevationFt": 1735,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-74.9857&y=43.7197&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "McCauley Mountain Ski Center",
+      "resortId": null
+    },
+    "44.1255,-107.3777": {
+      "elevationFt": 5697,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-107.3777&y=44.1255&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Meadowlark Ski Lodge",
+      "resortId": "66eb1b97cbd1c8aacee63ac0"
+    },
+    "47.2925,-120.3993": {
+      "elevationFt": 4595,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-120.3993&y=47.2925&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Mission Ridge Ski & Board Resort",
+      "resortId": "66eb1b97cbd1c8aacee63aa2"
+    },
+    "41.8457,-73.3259": {
+      "elevationFt": 810,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-73.3259&y=41.8457&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Mohawk Mountain",
+      "resortId": null
+    },
+    "38.5127,-106.3333": {
+      "elevationFt": 10858,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-106.3333&y=38.5127&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Monarch Mountain",
+      "resortId": "66eb1b97cbd1c8aacee63a8a"
+    },
+    "47.1263,-88.5685": {
+      "elevationFt": 607,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-88.5685&y=47.1263&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Mont Ripley",
+      "resortId": null
+    },
+    "46.2109,-74.5856": {
+      "elevationFt": 771,
+      "source": "https://geogratis.gc.ca/services/elevation/cdem/altitude?lat=46.2109&lon=-74.5856",
+      "resortName": "Mont Tremblant",
+      "resortId": "66eb1b97cbd1c8aacee63af5"
+    },
+    "41.3547,-75.6633": {
+      "elevationFt": 1293,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-75.6633&y=41.3547&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Montage Mountain",
+      "resortId": null
+    },
+    "47.0243,-113.9954": {
+      "elevationFt": 5912,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-113.9954&y=47.0243&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Montana Snowbowl",
+      "resortId": null
+    },
+    "64.8964,-147.8199": {
+      "elevationFt": 685,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-147.8199&y=64.8964&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Moose Mountain Ski Resort",
+      "resortId": "66eb1b97cbd1c8aacee63ae9"
+    },
+    "48.8588,-121.6827": {
+      "elevationFt": 4369,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-121.6827&y=48.8588&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Mount Baker",
+      "resortId": "66eb1b97cbd1c8aacee63a9f"
+    },
+    "47.3717,-88.0375": {
+      "elevationFt": 623,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-88.0375&y=47.3717&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Mount Bohemia",
+      "resortId": "66eb1b97cbd1c8aacee63ae2"
+    },
+    "60.5519,-145.7522": {
+      "elevationFt": 442,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-145.7522&y=60.5519&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Mount Eyak Ski Area",
+      "resortId": "66eb1b97cbd1c8aacee63aea"
+    },
+    "42.7896,-83.5698": {
+      "elevationFt": 974,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-83.5698&y=42.7896&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Mount Holly",
+      "resortId": null
+    },
+    "43.751,-91.1611": {
+      "elevationFt": 766,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-91.1611&y=43.751&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Mount La Crosse",
+      "resortId": null
+    },
+    "41.239,-74.2861": {
+      "elevationFt": 808,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-74.2861&y=41.239&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Mount Peter Ski Area",
+      "resortId": null
+    },
+    "41.883,-80.1113": {
+      "elevationFt": 1295,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-80.1113&y=41.883&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Mount Pleasant of Edinboro",
+      "resortId": null
+    },
+    "42.9606,-72.9209": {
+      "elevationFt": 3538,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-72.9209&y=42.9606&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Mount Snow",
+      "resortId": null
+    },
+    "41.5829,-72.9038": {
+      "elevationFt": 203,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-72.9038&y=41.5829&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Mount Southington Ski Area",
+      "resortId": null
+    },
+    "43.3266,-72.0802": {
+      "elevationFt": 1553,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-72.0802&y=43.3266&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Mount Sunapee",
+      "resortId": null
+    },
+    "41.1898,-74.5084": {
+      "elevationFt": 593,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-74.5084&y=41.1898&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Mountain Creek Resort",
+      "resortId": null
+    },
+    "34.377,-117.693": {
+      "elevationFt": 6919,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-117.693&y=34.377&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Mountain High",
+      "resortId": "66eb1b97cbd1c8aacee63a95"
+    },
+    "44.3817,-70.7134": {
+      "elevationFt": 983,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-70.7134&y=44.3817&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Mt. Abram Ski Resort",
+      "resortId": null
+    },
+    "42.0831,-122.7162": {
+      "elevationFt": 7182,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-122.7162&y=42.0831&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Mt. Ashland",
+      "resortId": "66eb1b97cbd1c8aacee63aaa"
+    },
+    "43.9794,-121.6882": {
+      "elevationFt": 9031,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-121.6882&y=43.9794&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Mt. Bachelor",
+      "resortId": "66eb1b97cbd1c8aacee63aa5"
+    },
+    "48.8584,-121.8147": {
+      "elevationFt": 5069,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-121.8147&y=48.8584&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Mt. Baker",
+      "resortId": null
+    },
+    "42.5419,-83.8265": {
+      "elevationFt": 986,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-83.8265&y=42.5419&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Mt. Brighton",
+      "resortId": null
+    },
+    "41.4254,-95.8626": {
+      "elevationFt": 1131,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-95.8626&y=41.4254&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Mt. Crescent Ski Area",
+      "resortId": null
+    },
+    "45.3312,-121.6629": {
+      "elevationFt": 5337,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-121.6629&y=45.3312&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Mt. Hood Meadows",
+      "resortId": "66eb1b97cbd1c8aacee63aa7"
+    },
+    "45.3033,-121.7757": {
+      "elevationFt": 3674,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-121.7757&y=45.3033&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Mt. Hood Skibowl",
+      "resortId": null
+    },
+    "39.3288,-119.8855": {
+      "elevationFt": 8255,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-119.8855&y=39.3288&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Mt. Rose - Ski Tahoe",
+      "resortId": null
+    },
+    "39.3289,-119.8833": {
+      "elevationFt": 8155,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-119.8833&y=39.3289&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Mt. Rose Ski Tahoe",
+      "resortId": "66eb1b97cbd1c8aacee63aeb"
+    },
+    "41.3225,-122.2032": {
+      "elevationFt": 5525,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-122.2032&y=41.3225&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Mt. Shasta Ski Park",
+      "resortId": "66eb1b97cbd1c8aacee63a98"
+    },
+    "47.9218,-117.0982": {
+      "elevationFt": 4479,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-117.0982&y=47.9218&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Mt. Spokane Ski and Snowboard Park",
+      "resortId": null
+    },
+    "50.9449,-115.1507": {
+      "elevationFt": 4987,
+      "source": "https://geogratis.gc.ca/services/elevation/cdem/altitude?lat=50.9449&lon=-115.1507",
+      "resortName": "Nakiska Ski Area",
+      "resortId": "66eb1b97cbd1c8aacee63afa"
+    },
+    "42.5444,-71.4248": {
+      "elevationFt": 188,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-71.4248&y=42.5444&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Nashoba Valley",
+      "resortId": null
+    },
+    "44.7681,-68.925": {
+      "elevationFt": 126,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-68.925&y=44.7681&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "New Hermon Mountain",
+      "resortId": null
+    },
+    "44.1655,-89.1979": {
+      "elevationFt": 903,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-89.1979&y=44.1655&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Nordic Mountain",
+      "resortId": null
+    },
+    "41.3106,-111.8704": {
+      "elevationFt": 5628,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-111.8704&y=41.3106&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Nordic Valley",
+      "resortId": "66eb1b97cbd1c8aacee63a7a"
+    },
+    "41.3108,-111.8388": {
+      "elevationFt": 4973,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-111.8388&y=41.3108&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Nordic Valley Resort",
+      "resortId": null
+    },
+    "39.274,-120.1209": {
+      "elevationFt": 6381,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-120.1209&y=39.274&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Northstar California",
+      "resortId": "66eb1b97cbd1c8aacee63a90"
+    },
+    "45.7985,-87.9047": {
+      "elevationFt": 984,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-87.9047&y=45.7985&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Norway Mountain",
+      "resortId": null
+    },
+    "45.4646,-84.9266": {
+      "elevationFt": 749,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-84.9266&y=45.4646&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Nubs Nob Ski Area",
+      "resortId": null
+    },
+    "35.7037,-83.5244": {
+      "elevationFt": 1351,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-83.5244&y=35.7037&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Ober Mountain Ski Area & Adventure Park",
+      "resortId": null
+    },
+    "43.4014,-72.7179": {
+      "elevationFt": 1308,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-72.7179&y=43.4014&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Okemo Mountain Resort",
+      "resortId": "66eb1b97cbd1c8aacee63ad0"
+    },
+    "42.2052,-73.1053": {
+      "elevationFt": 1408,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-73.1053&y=42.2052&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Otis Ridge Ski Area",
+      "resortId": null
+    },
+    "35.8828,-106.3914": {
+      "elevationFt": 9904,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-106.3914&y=35.8828&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Pajarito Mountain Ski Area",
+      "resortId": "66eb1b97cbd1c8aacee63aba"
+    },
+    "38.5559,-86.4675": {
+      "elevationFt": 619,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-86.4675&y=38.5559&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Paoli Peaks",
+      "resortId": "66eb1b97cbd1c8aacee63b05"
+    },
+    "40.6514,-111.5077": {
+      "elevationFt": 6979,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-111.5077&y=40.6514&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Park City Mountain Resort",
+      "resortId": "66eb1b97cbd1c8aacee63a72"
+    },
+    "43.1631,-71.7986": {
+      "elevationFt": 600,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-71.7986&y=43.1631&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Pats Peak",
+      "resortId": null
+    },
+    "42.7798,-112.1594": {
+      "elevationFt": 6635,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-112.1594&y=42.7798&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Pebble Creek Ski Area",
+      "resortId": "66eb1b97cbd1c8aacee63ab3"
+    },
+    "42.0673,-79.7351": {
+      "elevationFt": 1412,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-79.7351&y=42.0673&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Peek'n Peak",
+      "resortId": null
+    },
+    "39.1633,-84.8515": {
+      "elevationFt": 708,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-84.8515&y=39.1633&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Perfect North Slopes",
+      "resortId": null
+    },
+    "43.6631,-72.8421": {
+      "elevationFt": 1993,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-72.8421&y=43.6631&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Pico Mountain",
+      "resortId": null
+    },
+    "42.7473,-83.3708": {
+      "elevationFt": 1064,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-83.3708&y=42.7473&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Pine Knob Ski Resort",
+      "resortId": null
+    },
+    "45.8423,-88.0703": {
+      "elevationFt": 1127,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-88.0703&y=45.8423&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Pine Mountain",
+      "resortId": null
+    },
+    "44.058,-70.8125": {
+      "elevationFt": 497,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-70.8125&y=44.058&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Pleasant Mountain",
+      "resortId": null
+    },
+    "42.3072,-113.609": {
+      "elevationFt": 8622,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-113.609&y=42.3072&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Pomerelle Mountain Resort",
+      "resortId": null
+    },
+    "46.8153,-89.6875": {
+      "elevationFt": 1235,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-89.6875&y=46.8153&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Porcupine Mountains Winter Sports Complex",
+      "resortId": null
+    },
+    "41.3797,-111.7837": {
+      "elevationFt": 8256,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-111.7837&y=41.3797&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Powder Mountain",
+      "resortId": "66eb1b97cbd1c8aacee63a75"
+    },
+    "41.5124,-72.7061": {
+      "elevationFt": 220,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-72.7061&y=41.5124&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Powder Ridge Park",
+      "resortId": null
+    },
+    "45.3357,-94.2975": {
+      "elevationFt": 1155,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-94.2975&y=45.3357&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Powder Ridge Ski Area",
+      "resortId": null
+    },
+    "39.0696,-108.1505": {
+      "elevationFt": 8203,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-108.1505&y=39.0696&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Powderhorn",
+      "resortId": null
+    },
+    "37.6275,-107.814": {
+      "elevationFt": 8964,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-107.814&y=37.6275&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Purgatory Resort",
+      "resortId": "66eb1b97cbd1c8aacee63a8b"
+    },
+    "43.4893,-71.8474": {
+      "elevationFt": 1093,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-71.8474&y=43.4893&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Ragged Mountain Resort",
+      "resortId": null
+    },
+    "45.1852,-109.2954": {
+      "elevationFt": 6087,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-109.2954&y=45.1852&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Red Lodge Mountain",
+      "resortId": "66eb1b97cbd1c8aacee63ac3"
+    },
+    "36.7085,-105.4061": {
+      "elevationFt": 8653,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-105.4061&y=36.7085&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Red River",
+      "resortId": null
+    },
+    "36.7078,-105.4052": {
+      "elevationFt": 8659,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-105.4052&y=36.7078&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Red River Ski Area",
+      "resortId": "66eb1b97cbd1c8aacee63ab8"
+    },
+    "51.0217,-118.1973": {
+      "elevationFt": 2402,
+      "source": "https://geogratis.gc.ca/services/elevation/cdem/altitude?lat=51.0217&lon=-118.1973",
+      "resortName": "Revelstoke Mountain Resort",
+      "resortId": "66eb1b97cbd1c8aacee63aef"
+    },
+    "40.1116,-76.9271": {
+      "elevationFt": 958,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-76.9271&y=40.1116&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Roundtop Mountain Resort",
+      "resortId": null
+    },
+    "44.9364,-70.5322": {
+      "elevationFt": 2948,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-70.5322&y=44.9364&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Saddleback Mountain",
+      "resortId": "66eb1b97cbd1c8aacee63ad6"
+    },
+    "35.2094,-106.4142": {
+      "elevationFt": 8747,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-106.4142&y=35.2094&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Sandia Peak Ski Area",
+      "resortId": "66eb1b97cbd1c8aacee63abb"
+    },
+    "43.6873,-72.5494": {
+      "elevationFt": 1521,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-72.5494&y=43.6873&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Saskadena Six",
+      "resortId": null
+    },
+    "44.9482,-85.1004": {
+      "elevationFt": 978,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-85.1004&y=44.9482&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Schuss Mountain at Shanty Creek",
+      "resortId": null
+    },
+    "48.3706,-116.6223": {
+      "elevationFt": 4791,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-116.6223&y=48.3706&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Schweitzer Mountain Resort",
+      "resortId": "66eb1b97cbd1c8aacee63aad"
+    },
+    "42.0405,-93.9263": {
+      "elevationFt": 876,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-93.9263&y=42.0405&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Seven Oaks",
+      "resortId": null
+    },
+    "40.0222,-79.2951": {
+      "elevationFt": 2484,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-79.2951&y=40.0222&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Seven Springs",
+      "resortId": null
+    },
+    "41.0403,-75.0664": {
+      "elevationFt": 904,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-75.0664&y=41.0403&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Shawnee Mountain Ski Area",
+      "resortId": null
+    },
+    "46.8377,-110.7066": {
+      "elevationFt": 7406,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-110.7066&y=46.8377&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Showdown Montana",
+      "resortId": "66eb1b97cbd1c8aacee63ac8"
+    },
+    "38.8005,-120.0807": {
+      "elevationFt": 7299,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-120.0807&y=38.8005&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Sierra-at-Tahoe",
+      "resortId": "66eb1b97cbd1c8aacee63a97"
+    },
+    "47.5396,-116.1332": {
+      "elevationFt": 2288,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-116.1332&y=47.5396&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Silver Mountain",
+      "resortId": "66eb1b97cbd1c8aacee63ab1"
+    },
+    "50.3605,-119.0593": {
+      "elevationFt": 5295,
+      "source": "https://geogratis.gc.ca/services/elevation/cdem/altitude?lat=50.3605&lon=-119.0593",
+      "resortName": "SilverStar Mountain Resort",
+      "resortId": "66eb1b97cbd1c8aacee63af2"
+    },
+    "37.8844,-107.6649": {
+      "elevationFt": 10362,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-107.6649&y=37.8844&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Silverton Mountain",
+      "resortId": null
+    },
+    "36.1542,-105.5397": {
+      "elevationFt": 8937,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-105.5397&y=36.1542&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Sipapu Ski & Summer Resort",
+      "resortId": "66eb1b97cbd1c8aacee63ab9"
+    },
+    "36.1538,-105.2158": {
+      "elevationFt": 8500,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-105.2158&y=36.1538&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Sipapu Ski Resort",
+      "resortId": null
+    },
+    "41.5231,-75.0441": {
+      "elevationFt": 1346,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-75.0441&y=41.5231&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Ski Big Bear",
+      "resortId": null
+    },
+    "46.4583,-88.6456": {
+      "elevationFt": 1598,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-88.6456&y=46.4583&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Ski Brule",
+      "resortId": null
+    },
+    "42.184,-73.3164": {
+      "elevationFt": 867,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-73.3164&y=42.184&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Ski Butternut",
+      "resortId": null
+    },
+    "40.0442,-105.9039": {
+      "elevationFt": 8398,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-105.9039&y=40.0442&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Ski Granby Ranch",
+      "resortId": null
+    },
+    "35.7964,-105.8025": {
+      "elevationFt": 10331,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-105.8025&y=35.7964&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Ski Santa Fe",
+      "resortId": "66eb1b97cbd1c8aacee63ab7"
+    },
+    "41.8844,-72.9687": {
+      "elevationFt": 507,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-72.9687&y=41.8844&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Ski Sundown",
+      "resortId": null
+    },
+    "42.2983,-71.7354": {
+      "elevationFt": 438,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-71.7354&y=42.2983&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Ski Ward",
+      "resortId": null
+    },
+    "34.9913,-83.3306": {
+      "elevationFt": 3305,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-83.3306&y=34.9913&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Sky Valley Resort",
+      "resortId": "66eb1b97cbd1c8aacee63b04"
+    },
+    "44.5881,-72.7903": {
+      "elevationFt": 1084,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-72.7903&y=44.5881&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Smugglers' Notch Resort",
+      "resortId": null
+    },
+    "43.4779,-110.7581": {
+      "elevationFt": 6251,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-110.7581&y=43.4779&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Snow King Mountain Resort",
+      "resortId": "66eb1b97cbd1c8aacee63abe"
+    },
+    "43.6255,-75.4093": {
+      "elevationFt": 1261,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-75.4093&y=43.6255&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Snow Ridge",
+      "resortId": null
+    },
+    "44.0358,-84.7546": {
+      "elevationFt": 1132,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-84.7546&y=44.0358&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Snow Snake Mountain Ski Area",
+      "resortId": null
+    },
+    "34.228,-116.89": {
+      "elevationFt": 7605,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-116.89&y=34.228&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Snow Summit",
+      "resortId": "66eb1b97cbd1c8aacee63a94"
+    },
+    "40.672,-82.5575": {
+      "elevationFt": 1212,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-82.5575&y=40.672&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Snow Trails",
+      "resortId": null
+    },
+    "34.2255,-117.036": {
+      "elevationFt": 6726,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-117.036&y=34.2255&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Snow Valley",
+      "resortId": null
+    },
+    "41.2157,-111.8561": {
+      "elevationFt": 6417,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-111.8561&y=41.2157&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Snowbasin Resort",
+      "resortId": "66eb1b97cbd1c8aacee63a76"
+    },
+    "40.582,-111.656": {
+      "elevationFt": 8146,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-111.656&y=40.582&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Snowbird",
+      "resortId": "66eb1b97cbd1c8aacee63a70"
+    },
+    "46.4895,-89.9787": {
+      "elevationFt": 1656,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-89.9787&y=46.4895&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Snowriver Mountain Resort",
+      "resortId": null
+    },
+    "38.4109,-79.9943": {
+      "elevationFt": 4760,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-79.9943&y=38.4109&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Snowshoe Mountain Resort",
+      "resortId": "66eb1b97cbd1c8aacee63aff"
+    },
+    "41.3453,-106.1752": {
+      "elevationFt": 9089,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-106.1752&y=41.3453&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Snowy Range Ski & Recreation Area",
+      "resortId": null
+    },
+    "39.3383,-120.3805": {
+      "elevationFt": 7210,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-120.3805&y=39.3383&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Soda Springs",
+      "resortId": null
+    },
+    "40.6219,-111.593": {
+      "elevationFt": 8171,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-111.593&y=40.6219&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Solitude Mountain Resort",
+      "resortId": "66eb1b97cbd1c8aacee63a74"
+    },
+    "46.7183,-92.2172": {
+      "elevationFt": 1172,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-92.2172&y=46.7183&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Spirit Mountain",
+      "resortId": "66eb1b97cbd1c8aacee63adf"
+    },
+    "40.2726,-75.4579": {
+      "elevationFt": 144,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-75.4579&y=40.2726&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Spring Mountain Ski Area",
+      "resortId": null
+    },
+    "39.197,-120.235": {
+      "elevationFt": 6222,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-120.235&y=39.197&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Squaw Valley Alpine Meadows (Palisades Tahoe)",
+      "resortId": "66eb1b97cbd1c8aacee63a8e"
+    },
+    "40.485,-106.8317": {
+      "elevationFt": 6732,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-106.8317&y=40.485&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Steamboat",
+      "resortId": "66eb1b97cbd1c8aacee63a80"
+    },
+    "47.7444,-121.0894": {
+      "elevationFt": 4098,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-121.0894&y=47.7444&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Stevens Pass",
+      "resortId": "66eb1b97cbd1c8aacee63a9e"
+    },
+    "47.7446,-121.0898": {
+      "elevationFt": 4097,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-121.0898&y=47.7446&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Stevens Pass Resort",
+      "resortId": null
+    },
+    "47.1109,-71.4039": {
+      "elevationFt": 1480,
+      "source": "https://geogratis.gc.ca/services/elevation/cdem/altitude?lat=47.1109&lon=-71.4039",
+      "resortName": "Stoneham Mountain Resort",
+      "resortId": "66eb1b97cbd1c8aacee63afb"
+    },
+    "44.535,-72.7801": {
+      "elevationFt": 1837,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-72.7801&y=44.535&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Stowe Mountain Resort",
+      "resortId": "66eb1b97cbd1c8aacee63acc"
+    },
+    "43.1147,-72.9089": {
+      "elevationFt": 2062,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-72.9089&y=43.1147&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Stratton Mountain",
+      "resortId": null
+    },
+    "39.304,-120.333": {
+      "elevationFt": 6994,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-120.333&y=39.304&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Sugar Bowl Resort",
+      "resortId": "66eb1b97cbd1c8aacee63a92"
+    },
+    "36.128,-81.8704": {
+      "elevationFt": 4710,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-81.8704&y=36.128&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Sugar Mountain Resort",
+      "resortId": null
+    },
+    "44.135,-72.8946": {
+      "elevationFt": 1623,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-72.8946&y=44.135&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Sugarbush Resort",
+      "resortId": "66eb1b97cbd1c8aacee63ace"
+    },
+    "45.0316,-70.3134": {
+      "elevationFt": 4230,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-70.3134&y=45.0316&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Sugarloaf Mountain",
+      "resortId": "66eb1b97cbd1c8aacee63ad4"
+    },
+    "50.8842,-119.8857": {
+      "elevationFt": 4134,
+      "source": "https://geogratis.gc.ca/services/elevation/cdem/altitude?lat=50.8842&lon=-119.8857",
+      "resortName": "Sun Peaks Resort",
+      "resortId": "66eb1b97cbd1c8aacee63af1"
+    },
+    "43.695,-114.354": {
+      "elevationFt": 5940,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-114.354&y=43.695&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Sun Valley",
+      "resortId": "66eb1b97cbd1c8aacee63aac"
+    },
+    "43.4842,-88.2311": {
+      "elevationFt": 1094,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-88.2311&y=43.4842&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Sunburst",
+      "resortId": null
+    },
+    "40.392,-111.5817": {
+      "elevationFt": 6150,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-111.5817&y=40.392&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Sundance",
+      "resortId": null
+    },
+    "44.4739,-70.856": {
+      "elevationFt": 981,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-70.856&y=44.4739&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Sunday River",
+      "resortId": "66eb1b97cbd1c8aacee63ad5"
+    },
+    "42.521,-90.7824": {
+      "elevationFt": 826,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-90.7824&y=42.521&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Sundown Mountain",
+      "resortId": null
+    },
+    "39.3995,-107.3169": {
+      "elevationFt": 7945,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-107.3169&y=39.3995&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Sunlight Mountain Resort",
+      "resortId": null
+    },
+    "33.9701,-109.561": {
+      "elevationFt": 9502,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-109.561&y=33.9701&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Sunrise Park Resort",
+      "resortId": null
+    },
+    "51.1155,-115.7634": {
+      "elevationFt": 5551,
+      "source": "https://geogratis.gc.ca/services/elevation/cdem/altitude?lat=51.1155&lon=-115.7634",
+      "resortName": "Sunshine Village",
+      "resortId": "66eb1b97cbd1c8aacee63af4"
+    },
+    "42.48,-77.8565": {
+      "elevationFt": 1317,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-77.8565&y=42.48&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Swain",
+      "resortId": null
+    },
+    "41.9279,-85.7965": {
+      "elevationFt": 999,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-85.7965&y=41.9279&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Swiss Valley",
+      "resortId": null
+    },
+    "39.3542,-120.2308": {
+      "elevationFt": 6515,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-120.2308&y=39.3542&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Tahoe Donner",
+      "resortId": null
+    },
+    "44.6695,-116.1233": {
+      "elevationFt": 4970,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-116.1233&y=44.6695&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Tamarack Resort",
+      "resortId": "66eb1b97cbd1c8aacee63aaf"
+    },
+    "36.5969,-105.4545": {
+      "elevationFt": 9338,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-105.4545&y=36.5969&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Taos Ski Valley",
+      "resortId": "66eb1b97cbd1c8aacee63ab5"
+    },
+    "37.9375,-107.8123": {
+      "elevationFt": 8789,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-107.8123&y=37.9375&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Telluride Ski Resort",
+      "resortId": "66eb1b97cbd1c8aacee63a7f"
+    },
+    "44.3514,-103.8312": {
+      "elevationFt": 5998,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-103.8312&y=44.3514&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Terry Peak Ski Area",
+      "resortId": "66eb1b97cbd1c8aacee63ae4"
+    },
+    "47.9367,-112.9833": {
+      "elevationFt": 6228,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-112.9833&y=47.9367&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Teton Pass Ski Resort",
+      "resortId": null
+    },
+    "45.4641,-84.9303": {
+      "elevationFt": 748,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-84.9303&y=45.4641&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "The Highlands",
+      "resortId": null
+    },
+    "47.4281,-121.4135": {
+      "elevationFt": 3019,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-121.4135&y=47.4281&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "The Summit at Snoqualmie",
+      "resortId": "66eb1b97cbd1c8aacee63aa0"
+    },
+    "41.5104,-73.5679": {
+      "elevationFt": 1043,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-73.5679&y=41.5104&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Thunder Ridge",
+      "resortId": null
+    },
+    "42.3739,-85.7623": {
+      "elevationFt": 722,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-85.7623&y=42.3739&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Timber Ridge",
+      "resortId": null
+    },
+    "45.3312,-121.7117": {
+      "elevationFt": 5948,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-121.7117&y=45.3312&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Timberline Lodge",
+      "resortId": "66eb1b97cbd1c8aacee63aa6"
+    },
+    "39.0436,-79.4007": {
+      "elevationFt": 3269,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-79.4007&y=39.0436&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Timberline Mountain",
+      "resortId": "66eb1b97cbd1c8aacee63b01"
+    },
+    "44.8482,-74.2881": {
+      "elevationFt": 720,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-74.2881&y=44.8482&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Titus Mountain",
+      "resortId": null
+    },
+    "45.0302,-84.6127": {
+      "elevationFt": 1343,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-84.6127&y=45.0302&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Treetops Resort",
+      "resortId": null
+    },
+    "45.356,-92.6303": {
+      "elevationFt": 944,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-92.6303&y=45.356&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Trollhaugen",
+      "resortId": null
+    },
+    "40.7683,-77.7741": {
+      "elevationFt": 1480,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-77.7741&y=40.7683&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Tussey Mountain",
+      "resortId": null
+    },
+    "43.0212,-89.8369": {
+      "elevationFt": 1372,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-89.8369&y=43.0212&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Tyrol Basin",
+      "resortId": null
+    },
+    "39.6403,-106.3742": {
+      "elevationFt": 8176,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-106.3742&y=39.6403&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Vail",
+      "resortId": "66eb1b97cbd1c8aacee63a7d"
+    },
+    "42.5013,-71.8862": {
+      "elevationFt": 1042,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-71.8862&y=42.5013&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Wachusett Mountain Ski Area",
+      "resortId": null
+    },
+    "43.9506,-71.4942": {
+      "elevationFt": 1662,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-71.4942&y=43.9506&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Waterville Valley",
+      "resortId": null
+    },
+    "44.5641,-92.7312": {
+      "elevationFt": 707,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-92.7312&y=44.5641&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Welch Village",
+      "resortId": null
+    },
+    "43.2874,-73.7154": {
+      "elevationFt": 392,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-73.7154&y=43.2874&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "West Mountain",
+      "resortId": null
+    },
+    "43.608,-72.1854": {
+      "elevationFt": 1130,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-72.1854&y=43.608&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Whaleback Mountain",
+      "resortId": null
+    },
+    "50.1163,-122.9574": {
+      "elevationFt": 2205,
+      "source": "https://api.open-meteo.com/v1/elevation?latitude=50.1163&longitude=-122.9574",
+      "resortName": "Whistler Blackcomb",
+      "resortId": "66eb1b97cbd1c8aacee63aee"
+    },
+    "46.6362,-121.3916": {
+      "elevationFt": 4516,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-121.3916&y=46.6362&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "White Pass Ski Resort",
+      "resortId": "66eb1b97cbd1c8aacee63aa1"
+    },
+    "43.034,-109.7576": {
+      "elevationFt": 7657,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-109.7576&y=43.034&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "White Pine Ski Area",
+      "resortId": null
+    },
+    "46.4092,-90.3934": {
+      "elevationFt": 1463,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-90.3934&y=46.4092&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Whitecap Mountain",
+      "resortId": null
+    },
+    "44.3653,-73.919": {
+      "elevationFt": 3411,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-73.919&y=44.3653&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Whiteface Mountain",
+      "resortId": "66eb1b97cbd1c8aacee63ad7"
+    },
+    "44.3657,-73.9039": {
+      "elevationFt": 4709,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-73.9039&y=44.3657&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Whiteface Mountain Resort",
+      "resortId": null
+    },
+    "48.4814,-114.3506": {
+      "elevationFt": 4494,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-114.3506&y=48.4814&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Whitefish Mountain Resort",
+      "resortId": "66eb1b97cbd1c8aacee63ac2"
+    },
+    "39.7452,-77.9338": {
+      "elevationFt": 978,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-77.9338&y=39.7452&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Whitetail Resort",
+      "resortId": null
+    },
+    "45.4836,-92.6813": {
+      "elevationFt": 893,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-92.6813&y=45.4836&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Wild Mountain Ski & Snowboard Area",
+      "resortId": null
+    },
+    "44.2582,-71.2031": {
+      "elevationFt": 4317,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-71.2031&y=44.2582&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Wildcat Mountain",
+      "resortId": null
+    },
+    "43.6016,-122.0365": {
+      "elevationFt": 5135,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-122.0365&y=43.6016&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Willamette Pass Resort",
+      "resortId": "66eb1b97cbd1c8aacee63aab"
+    },
+    "43.1228,-73.4303": {
+      "elevationFt": 748,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-73.4303&y=43.1228&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Willard Mountain",
+      "resortId": null
+    },
+    "42.4982,-88.1841": {
+      "elevationFt": 752,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-88.1841&y=42.4982&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Wilmot Mountain",
+      "resortId": null
+    },
+    "42.299,-74.2562": {
+      "elevationFt": 1680,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-74.2562&y=42.299&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Windham Mountain",
+      "resortId": null
+    },
+    "39.8917,-105.7631": {
+      "elevationFt": 9038,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-105.7631&y=39.8917&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Winter Park Resort",
+      "resortId": "66eb1b97cbd1c8aacee63a83"
+    },
+    "37.9119,-78.9427": {
+      "elevationFt": 3279,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-78.9427&y=37.9119&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Wintergreen Resort",
+      "resortId": "66eb1b97cbd1c8aacee63b02"
+    },
+    "37.5967,-81.1195": {
+      "elevationFt": 3163,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-81.1195&y=37.5967&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Winterplace Ski Resort",
+      "resortId": null
+    },
+    "39.5579,-79.374": {
+      "elevationFt": 2515,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-79.374&y=39.5579&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Wisp",
+      "resortId": null
+    },
+    "37.4729,-106.7938": {
+      "elevationFt": 10647,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-106.7938&y=37.4729&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Wolf Creek Ski Area",
+      "resortId": null
+    },
+    "43.3025,-75.3591": {
+      "elevationFt": 948,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-75.3591&y=43.3025&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Woods Valley Ski Area",
+      "resortId": null
+    },
+    "41.5167,-71.596": {
+      "elevationFt": 123,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-71.596&y=41.5167&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Yawgoo Valley",
+      "resortId": null
+    },
+    "45.2257,-111.3799": {
+      "elevationFt": 7668,
+      "source": "https://epqs.nationalmap.gov/v1/json?x=-111.3799&y=45.2257&units=Feet&wkid=4326&includeDate=false",
+      "resortName": "Yellowstone Club",
+      "resortId": "66eb1b97cbd1c8aacee63aca"
+    }
+  }
+}
