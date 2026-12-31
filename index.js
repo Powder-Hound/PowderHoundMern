@@ -21,6 +21,7 @@ import dealsRouter from "./api/deals.routes.js";
 import statsRouter from "./api/stats.routes.js";
 import smsRouter from "./api/sms.routes.js";
 import { serveAdminHtml } from "./controllers/admin.controller.js";
+import { DEALS_FEED_MAX_BYTES } from "./utils/dealsFeed.js";
 import startVisualCrossingCron from "./cron/visualCrossingCron.js";
 import startObsArchiveCron from "./cron/obsArchiveCron.js";
 import startWelcomeSmsCron from "./cron/welcomeSmsCron.js";
@@ -51,8 +52,8 @@ app.set("trust proxy", 1);
 app.use(morgan()); // Logs requests to the console
 app.use(cors(corsOptions));
 // The nightly deals upload can be larger than the default JSON cap.
-// Registered before the global parser so this path keeps a 256kb limit.
-app.use("/api/deals/feed", express.json({ limit: "256kb" }));
+// Registered before the global parser so this path keeps a 2 MB limit.
+app.use("/api/deals/feed", express.json({ limit: DEALS_FEED_MAX_BYTES }));
 app.use(express.json());
 // Twilio inbound SMS is form-encoded. Limited to this path so JSON routes stay as they are.
 app.use("/api/sms", express.urlencoded({ extended: false }));

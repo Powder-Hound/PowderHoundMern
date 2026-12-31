@@ -1,12 +1,16 @@
 import assert from "node:assert/strict";
+import { Buffer } from "node:buffer";
 import { readFileSync } from "node:fs";
+import { createServer } from "node:http";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, it } from "node:test";
+import express from "express";
 import { createMemoryStore } from "../utils/otpRateLimit.js";
 import { createDealsHandlers } from "../utils/dealsHandlers.js";
 import {
   bearerMatches,
+  DEALS_FEED_MAX_BYTES,
   publicFeed,
   validateDealsFeed,
 } from "../utils/dealsFeed.js";
@@ -82,12 +86,103 @@ describe("deals feed auth and shape", () => {
     assert.equal(validateDealsFeed(kind).ok, false);
   });
 
+  it("accepts a feed larger than 256 KB and rejects one over 2 MB", () => {
+    assert.equal(DEALS_FEED_MAX_BYTES, 2 * 1024 * 1024);
+
+    const grown = sample();
+    grown.archiveNote = "x".repeat(300 * 1024);
+    const grownBytes = Buffer.byteLength(JSON.stringify(grown));
+    assert.equal(grownBytes > 256 * 1024, true);
+    assert.equal(grownBytes < DEALS_FEED_MAX_BYTES, true);
+    assert.equal(validateDealsFeed(grown).ok, true);
+
+    const oversized = sample();
+    oversized.archiveNote = "x".repeat(DEALS_FEED_MAX_BYTES);
+    const verdict = validateDealsFeed(oversized);
+    assert.equal(verdict.ok, false);
+    assert.deepEqual(verdict.errors, ["body exceeds 2mb"]);
+  });
+
   it("returns 503 when the token env is unset", async () => {
     const { postFeed } = createDealsHandlers({ env: {}, store: createMemoryStore() });
     const res = mockRes();
     await postFeed({ get: () => "Bearer x", headers: {}, ip: "1.1.1.1" }, res);
     assert.equal(res.statusCode, 503);
     assert.equal(res.body.error, "feed_token_unconfigured");
+  });
+
+  it("stores a feed larger than 256 KB and rejects one over 2 MB", async () => {
+    let writes = 0;
+    const { postFeed } = createDealsHandlers({
+      env: { DEALS_FEED_TOKEN: "night-token" },
+      store: createMemoryStore(),
+      replace: async () => {
+        writes += 1;
+      },
+    });
+
+    const grown = sample();
+    grown.archiveNote = "x".repeat(300 * 1024);
+    const grownRes = mockRes();
+    await postFeed(
+      { get: () => "Bearer night-token", headers: {}, ip: "203.0.113.9", body: grown },
+      grownRes
+    );
+    assert.equal(grownRes.statusCode, 200);
+    assert.equal(writes, 1);
+
+    const oversized = sample();
+    oversized.archiveNote = "x".repeat(DEALS_FEED_MAX_BYTES);
+    const oversizedRes = mockRes();
+    await postFeed(
+      { get: () => "Bearer night-token", headers: {}, ip: "203.0.113.9", body: oversized },
+      oversizedRes
+    );
+    assert.equal(oversizedRes.statusCode, 400);
+    assert.equal(oversizedRes.body.error, "invalid_feed");
+    assert.deepEqual(oversizedRes.body.details, ["body exceeds 2mb"]);
+    assert.equal(writes, 1);
+  });
+
+  it("parses deals feed JSON up to 2 MB and rejects a larger body", async () => {
+    const app = express();
+    app.use("/api/deals/feed", express.json({ limit: DEALS_FEED_MAX_BYTES }));
+    app.post("/api/deals/feed", (req, res) => {
+      res.status(200).json({ bytes: Buffer.byteLength(JSON.stringify(req.body)) });
+    });
+    app.use((err, _req, res, _next) => {
+      res.status(err.status || 500).json({ type: err.type });
+    });
+
+    const server = createServer(app);
+    await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+    const { port } = server.address();
+
+    async function post(body) {
+      const res = await fetch(`http://127.0.0.1:${port}/api/deals/feed`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body,
+      });
+      return { status: res.status, json: await res.json() };
+    }
+
+    try {
+      const grown = sample();
+      grown.archiveNote = "x".repeat(300 * 1024);
+      const grownBody = JSON.stringify(grown);
+      assert.equal(Buffer.byteLength(grownBody) > 256 * 1024, true);
+      const accepted = await post(grownBody);
+      assert.equal(accepted.status, 200);
+
+      const oversizedBody = JSON.stringify({ pad: "x".repeat(DEALS_FEED_MAX_BYTES) });
+      const rejected = await post(oversizedBody);
+      assert.equal(rejected.status, 413);
+    } finally {
+      await new Promise((resolve, reject) => {
+        server.close((err) => (err ? reject(err) : resolve()));
+      });
+    }
   });
 
   it("returns 401 for a wrong token and does not store", async () => {
@@ -195,5 +290,8 @@ describe("deals feed auth and shape", () => {
     const index = readFileSync(join(root, "index.js"), "utf8");
     assert.match(index, /dealsRouter/);
     assert.match(index, /\/api\/deals/);
+    assert.match(index, /DEALS_FEED_MAX_BYTES/);
+    assert.match(index, /express\.json\(\{\s*limit:\s*DEALS_FEED_MAX_BYTES\s*\}\)/);
+    assert.doesNotMatch(index, /256kb/);
   });
 });

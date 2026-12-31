@@ -39,6 +39,29 @@ node scripts/kitBackfill.js --write
 
 `npm run stats:users` (`scripts/user-stats.js`) prints the same JSON. It reads `MONGODB_URI` and does not use `STATS_READ_TOKEN`, so it can be run once in a Render shell. It only runs `countDocuments`.
 
+## Mid-mountain forecast points
+
+Forty resorts store an optional `forecastPoint` (`lat`, `lon`, `elevationFt`, `label`, `source`). Daily Visual Crossing ingest uses that coordinate when lat and lon are set, and otherwise keeps querying `Latitude`/`Longitude`. Base coordinates are not moved.
+
+Resort payloads used by the signed-in mountains page, `GET /api/resorts`, `GET /api/resorts/list`, and the public `GET /api/resorts/harvest` list include:
+
+- `forecastElevationFt` — elevation of the point used for the forecast
+- `forecastPointLabel` — `"mid-mountain"` or `"base"`
+
+Dry-run (default) reads `data/resorts.json` and writes nothing:
+
+```
+node scripts/migrateForecastPoints.js
+```
+
+Apply is idempotent. It needs `MONGODB_URI` and both flags:
+
+```
+MONGODB_URI="$MONGODB_URI" node scripts/migrateForecastPoints.js --apply --confirm
+```
+
+Rollout: deploy this API first, then run the migration, then let the next Visual Crossing ingest (06:30 MST cron, or `POST /api/visual-crossing/update-all`) fetch the new points. Until the migration runs, ingest stays on the base coordinate and the API reports `forecastPointLabel: "base"`.
+
 ## Inbound SMS (STOP / START)
 
 The morning storm text does not include a STOP line. Consent on `/go` already says to reply STOP. When someone texts a keyword, Twilio should POST it here so the app records the opt-out and stops the next morning's SMS.
