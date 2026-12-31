@@ -4,7 +4,11 @@ import {
   buildPowderAlertSms,
   estimateSmsSegments,
   isGsm7,
+  pickSmsWithinBudget,
   splitAggregatedMessages,
+  stormSmsBudget,
+  ONE_SEGMENT_SMS_BUDGET,
+  TWO_SEGMENT_SMS_BUDGET,
 } from "../utils/smsUtils.js";
 import {
   EXPECTED_THREE_HILL_SMS,
@@ -26,7 +30,7 @@ const FORBIDDEN_SMS_SNIPPETS = [
 ];
 
 describe("buildPowderAlertSms", () => {
-  it("builds one short GSM-7 body for Vail / Aspen / Park City with a single dashboard URL", () => {
+  it("builds one short GSM-7 body for Vail / Aspen / Park City with the public forecast hub", () => {
     const body = buildPowderAlertSms(VAIL_ASPEN_PARK_CITY_ALERTS);
     const estimate = estimateSmsSegments(body);
     const segments = splitAggregatedMessages([body]);
@@ -41,7 +45,9 @@ describe("buildPowderAlertSms", () => {
     assert.equal(estimate.segments, 1);
     assert.equal(segments.length, 1);
     assert.equal(segments[0], body);
-    assert.equal((body.match(/https:\/\/powalert\.com\/dashboard/g) || []).length, 1);
+    assert.equal((body.match(/https:\/\/powalert\.com\/forecast/g) || []).length, 1);
+    assert.equal(body.includes("utm_"), false);
+    assert.equal(body.includes("/dashboard"), false);
 
     for (const snippet of FORBIDDEN_SMS_SNIPPETS) {
       assert.equal(
@@ -56,8 +62,8 @@ describe("buildPowderAlertSms", () => {
     const body = buildPowderAlertSms([VAIL_ASPEN_PARK_CITY_ALERTS[1]]);
     const expected = [
       "New PowAlerts!",
-      'Vail 18" Feb 14',
-      "Open -> https://powalert.com/dashboard",
+      'Vail 18" Sat Feb 14',
+      "Send to your ski crew: https://powalert.com/forecast",
     ].join("\n");
     const estimate = estimateSmsSegments(body);
 
@@ -88,12 +94,12 @@ describe("buildPowderAlertSms", () => {
     const body = buildPowderAlertSms(alerts);
     const expected = [
       "New PowAlerts!",
-      'Vail 18" Feb 14',
-      'Aspen 14" Feb 14',
-      'Park City 12" Feb 14',
-      'Breckenridge 9" Feb 14',
+      'Vail 18" Sat Feb 14',
+      'Aspen 14" Sat Feb 14',
+      'Park City 12" Sat Feb 14',
+      'Breckenridge 9" Sat Feb 14',
       "+1 more",
-      "Open -> https://powalert.com/dashboard",
+      "https://powalert.com/forecast",
     ].join("\n");
     const estimate = estimateSmsSegments(body);
 
@@ -126,8 +132,8 @@ describe("buildPowderAlertSms", () => {
       body,
       [
         "New PowAlerts!",
-        'Vail 18" Feb 14-15',
-        "Open -> https://powalert.com/dashboard",
+        'Vail 18" Sat Feb 14-15, 28" total.',
+        "Send to your ski crew: https://powalert.com/forecast",
       ].join("\n")
     );
     assert.equal(body.includes("10"), false);
@@ -135,7 +141,7 @@ describe("buildPowderAlertSms", () => {
 
   it("stays at 1 GSM-7 segment while a Unicode arrow body would be 2 UCS-2 segments", () => {
     const body = buildPowderAlertSms(VAIL_ASPEN_PARK_CITY_ALERTS);
-    const unicodeArrowBody = body.replace("->", "→");
+    const unicodeArrowBody = body.replace("Send", "Send\u2192");
     const gsm = estimateSmsSegments(body);
     const ucs2 = estimateSmsSegments(unicodeArrowBody);
 
@@ -146,5 +152,23 @@ describe("buildPowderAlertSms", () => {
     assert.equal(gsm.segments, 1);
     assert.equal(ucs2.encoding, "ucs2");
     assert.equal(ucs2.segments, 2);
+  });
+});
+
+describe("storm SMS length guard", () => {
+  it("keeps one-hill texts on a 160 budget and several-hill texts on 160 or 306", () => {
+    assert.equal(stormSmsBudget("short", { oneHill: true }), ONE_SEGMENT_SMS_BUDGET);
+    assert.equal(stormSmsBudget("x".repeat(400), { oneHill: true }), ONE_SEGMENT_SMS_BUDGET);
+    assert.equal(stormSmsBudget("short legacy", { oneHill: false }), ONE_SEGMENT_SMS_BUDGET);
+    assert.equal(stormSmsBudget("x".repeat(200), { oneHill: false }), TWO_SEGMENT_SMS_BUDGET);
+    assert.equal(TWO_SEGMENT_SMS_BUDGET, 306);
+  });
+
+  it("picks the first GSM-7 candidate that fits and skips a UCS-2 body", () => {
+    const picked = pickSmsWithinBudget(["y".repeat(180), "fits"], 160);
+    assert.equal(picked, "fits");
+    const gsm = pickSmsWithinBudget(["\u2192".repeat(40), "plain"], 160);
+    assert.equal(gsm, "plain");
+    assert.equal(isGsm7(gsm), true);
   });
 });

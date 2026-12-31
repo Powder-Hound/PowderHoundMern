@@ -31,8 +31,9 @@ export const VAIL_ASPEN_PARK_CITY_ALERTS = [
 
 export const EXPECTED_THREE_HILL_SMS = [
   "New PowAlerts!",
-  'Vail 18" Feb 14',
-  'Aspen 14" Feb 14',
-  'Park City 12" Feb 14',
-  "Open -> https://powalert.com/dashboard",
+  'Vail 18" Sat Feb 14',
+  'Aspen 14" Sat Feb 14',
+  'Park City 12" Sat Feb 14',
+  "Send to your ski crew:",
+  "https://powalert.com/forecast",
 ].join("\n");
