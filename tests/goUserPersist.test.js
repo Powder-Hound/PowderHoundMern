@@ -6,6 +6,7 @@ import { describe, it } from "node:test";
 import mongoose from "mongoose";
 import { digitsPhone, e164Phone, usE164Phone, isPlausibleUsPhone } from "../utils/phone.js";
 import { User } from "../models/users.model.js";
+import { DEFAULT_STICK_INCHES, stickInches } from "../utils/stormRadar.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -90,9 +91,36 @@ describe("existing users collection + /go persist fields", () => {
       phoneVerifySID: "VE_TEST_SID",
     });
     assert.equal(user.alertThreshold.snowfallPeriod, 24);
-    assert.equal(user.alertThreshold.preferredResorts, 12);
+    assert.equal(user.alertThreshold.preferredResorts, 6);
+    assert.equal(user.alertThreshold.preferredResorts, DEFAULT_STICK_INCHES);
     assert.equal(user.alertThreshold.anyResort, 18);
     assert.equal(user.notificationsActive.phone, true);
+  });
+
+  it("keeps a saved stick of 12 and falls back to 6 when none is stored", () => {
+    const saved = User.hydrate({
+      _id: new mongoose.Types.ObjectId(),
+      phoneNumber: "17205550100",
+      phoneVerifySID: "VE_TEST_SID",
+      alertThreshold: {
+        preferredResorts: 12,
+        anyResort: 18,
+        snowfallPeriod: 24,
+        uom: "in",
+      },
+    });
+    assert.equal(saved.alertThreshold.preferredResorts, 12);
+    assert.equal(stickInches(saved), 12);
+
+    const missing = User.hydrate({
+      _id: new mongoose.Types.ObjectId(),
+      phoneNumber: "17205550101",
+      phoneVerifySID: "VE_TEST_SID",
+    });
+    assert.equal(missing.alertThreshold.preferredResorts, 6);
+    assert.equal(stickInches(missing), 6);
+    assert.equal(stickInches({}), 6);
+    assert.equal(stickInches({ alertThreshold: {} }), 6);
   });
 
   it("rejects a bad zip instead of dropping the row", () => {

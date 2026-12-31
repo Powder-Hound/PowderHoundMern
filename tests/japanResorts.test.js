@@ -188,6 +188,7 @@ describe("Japan resort API fields", () => {
       "utf8"
     );
     assert.match(controller, /Country: 1/);
+    assert.match(controller, /Country: decorated\.Country/);
     assert.match(controller, /query\.Country = req\.query\.country/);
     assert.match(
       controller,
@@ -201,7 +202,8 @@ describe("Japan resort API fields", () => {
       "utf8"
     );
     const helper = readFileSync(join(root, "utils/mongoResortHelper.js"), "utf8");
-    assert.match(updateWeather, /fetchFn\(resort\.Latitude, resort\.Longitude\)/);
+    assert.match(updateWeather, /selectIngestCoordinates\(resort\)/);
+    assert.match(updateWeather, /fetchFn\(point\.lat, point\.lon\)/);
     assert.doesNotMatch(updateWeather, /Longitude\s*<\s*0|Country === ["']United States["']/);
     assert.doesNotMatch(helper, /Country === ["']United States["']|Longitude\s*<\s*0/);
   });
