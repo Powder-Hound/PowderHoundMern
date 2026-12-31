@@ -11,9 +11,11 @@ import {
   addUtcDays,
   buildStormMessages,
   daysBetween,
+  DEFAULT_STICK_INCHES,
   formatStormDate,
   groupQualifyingDays,
   planMorningAlert,
+  stickInches,
   stormsForResort,
   utcDay,
 } from "../utils/stormRadar.js";
@@ -55,6 +57,21 @@ function storm({
 function sendsOn(log) {
   return log.filter((entry) => entry.send);
 }
+
+describe("default stick", () => {
+  it("starts at 6 inches when the user has no saved stick", () => {
+    assert.equal(DEFAULT_STICK_INCHES, 6);
+    assert.equal(stickInches(undefined), 6);
+    assert.equal(stickInches({}), 6);
+    assert.equal(stickInches({ alertThreshold: {} }), 6);
+  });
+
+  it("keeps a saved stick, including the old 12 inch default", () => {
+    assert.equal(stickInches({ alertThreshold: { preferredResorts: 12 } }), 12);
+    assert.equal(stickInches({ alertThreshold: { preferredResorts: 8 } }), 8);
+    assert.equal(stickInches({ alertThreshold: { preferredResorts: 6 } }), 6);
+  });
+});
 
 describe("storm grouping", () => {
   it("groups day 15 + day 16 as one storm and stays silent on a below-threshold day 14", () => {
