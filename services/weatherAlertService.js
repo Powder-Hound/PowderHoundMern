@@ -188,22 +188,24 @@ export const fetchVisualCrossingAlerts = async () => {
         const smsSegments = splitAggregatedMessages([copy.sms]);
         for (const segment of smsSegments) {
           try {
-            await sendTextMessage(`${user.phoneNumber}`, segment);
+            const result = await sendTextMessage(String(user.phoneNumber), segment, {});
+            if (result?.skipped) break;
           } catch (error) {
             if (isUnsubscribedRecipientError(error)) {
               try {
                 await User.updateOne(
-                  { _id: user._id },
+                  { _id: user._id, "smsOptOut.status": { $ne: "out" } },
                   smsUnsubscribedUpdate(new Date())
                 );
               } catch (optOutError) {
                 console.error(
-                  `❌ Failed to record 21610 opt-out for user ${user._id}:`,
-                  optOutError
+                  "Failed to record 21610 opt-out",
+                  { userId: user._id, code: optOutError.code }
                 );
               }
             }
-            console.warn(`⚠️ SMS failed for ${user.phoneNumber} segment: ${error.message}`);
+            console.warn("Storm SMS failed", { userId: user._id, code: error.code });
+            break;
           }
         }
       }
@@ -212,7 +214,7 @@ export const fetchVisualCrossingAlerts = async () => {
         const emailSegments = splitAggregatedEmailMessages([copy.email]);
         for (const segment of emailSegments) {
           try {
-            await sendEmail(user.email, copy.pushTitle || "New PowAlerts!", segment);
+            await sendEmail(user.email, copy.pushTitle || "New PowAlerts!", segment, copy.emailHtml);
           } catch (error) {
             console.warn(`⚠️ Email failed for ${user.email} segment: ${error.message}`);
           }
