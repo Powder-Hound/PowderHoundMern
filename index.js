@@ -1,5 +1,7 @@
+import process from 'node:process';
 import dotenv from "dotenv";
 import express from "express";
+import { mountTripPlanner } from "./api/trips.routes.js";
 import cors from "cors";
 import morgan from "morgan";
 import { dirname, join } from "node:path";
@@ -63,6 +65,7 @@ app.use("/api/sms", express.urlencoded({ extended: false }));
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerDocs));
 
 // Routes
+mountTripPlanner(app, process.env);
 app.use("/api/auth", authRouter);
 app.use("/api/users", userRouter);
 app.use("/api/resorts", resortRouter);
