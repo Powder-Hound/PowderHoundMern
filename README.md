@@ -82,7 +82,7 @@ Rollout: deploy this API first, then run the migration, then let the next Visual
 
 ## Inbound SMS (STOP / START)
 
-The morning storm text does not include a STOP line. Consent on `/go` already says to reply STOP. When someone texts a keyword, Twilio should POST it here so the app records the opt-out and stops the next morning's SMS.
+Every morning storm text ends with `Reply STOP to opt out`. Consent on `/go` also says to reply STOP. When someone texts a keyword, Twilio should POST it here so the app records the opt-out and stops the next morning's SMS. Storm SMS is notifications only: no lodging, affiliate, or booking links.
 
 In the Twilio console, on the PowAlert sender, set **A message comes in** to:
 
