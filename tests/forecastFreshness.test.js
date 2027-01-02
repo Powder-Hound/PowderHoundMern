@@ -603,7 +603,8 @@ describe("GET /api/health/forecast-freshness", () => {
     assert.match(cron, /30 14 \* \* \*/);
     assert.doesNotMatch(cron, /ENABLE_POWDER_ALERT_CRON\s*=\s*"true"/);
     assert.match(updateWeather, /summarizeForecastBatch/);
-    assert.match(updateWeather, /fetchFn\(resort\.Latitude, resort\.Longitude\)/);
+    assert.match(updateWeather, /selectIngestCoordinates\(resort\)/);
+    assert.match(updateWeather, /fetchFn\(point\.lat, point\.lon\)/);
     assert.equal(updateWeather.match(/fetchFn\(/g).length, 1);
     assert.doesNotMatch(monitor, /fetchVisualCrossing|ENABLE_POWDER_ALERT_CRON|weatherAlertService|stormAlertGate/);
     assert.match(gate, /ENABLE_POWDER_ALERT_CRON === "true"/);

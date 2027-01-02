@@ -20,11 +20,14 @@ import archiveRouter from "./api/archive.routes.js";
 import dealsRouter from "./api/deals.routes.js";
 import statsRouter from "./api/stats.routes.js";
 import stickerRequestRouter from "./api/stickerRequest.routes.js";
+import smsRouter from "./api/sms.routes.js";
 import { serveAdminHtml } from "./controllers/admin.controller.js";
 import { DEALS_FEED_MAX_BYTES } from "./utils/dealsFeed.js";
 import startVisualCrossingCron from "./cron/visualCrossingCron.js";
 import startObsArchiveCron from "./cron/obsArchiveCron.js";
+import startWelcomeSmsCron from "./cron/welcomeSmsCron.js";
 import { errorHandler } from "./middleware/errorMiddleware.js";
+import { backfillMissingSticks } from "./utils/stickBackfill.js";
 
 const publicDir = join(dirname(fileURLToPath(import.meta.url)), "public");
 
@@ -54,6 +57,8 @@ app.use(cors(corsOptions));
 // Registered before the global parser so this path keeps a 2 MB limit.
 app.use("/api/deals/feed", express.json({ limit: DEALS_FEED_MAX_BYTES }));
 app.use(express.json());
+// Twilio inbound SMS is form-encoded. Limited to this path so JSON routes stay as they are.
+app.use("/api/sms", express.urlencoded({ extended: false }));
 
 // Swagger UI
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerDocs));
@@ -71,19 +76,34 @@ app.use("/api/archive", archiveRouter);
 app.use("/api/deals", dealsRouter);
 app.use("/api/internal/stats", statsRouter);
 app.use("/api/sticker-requests", stickerRequestRouter);
+app.use("/api/sms", smsRouter);
 app.get("/admin", serveAdminHtml);
 app.use("/admin", express.static(publicDir));
 
 // Error Handling Middleware
 app.use(errorHandler); // Always include after all routes
 
-// Start Server
-app.listen(port, () => {
-  connectDB(); // Initialize database connection
-  console.log(`Server running on port ${port}`);
+// Connect, preserve missing sticks at 12", then listen and schedule crons.
+// Alert sending must not see a missing stick as the new 6" default.
+async function startServer() {
+  await connectDB();
+  try {
+    await backfillMissingSticks();
+  } catch (error) {
+    console.error("Stick backfill failed:", error?.message || error);
+    process.exit(1);
+  }
 
-  // Start Visual Crossing Cron Job
-  startVisualCrossingCron();
-  // Observation archive stays unscheduled until ENABLE_OBS_ARCHIVE is "true".
-  startObsArchiveCron();
-});
+  app.listen(port, () => {
+    console.log(`Server running on port ${port}`);
+
+    // Start Visual Crossing Cron Job
+    startVisualCrossingCron();
+    // Observation archive stays unscheduled until ENABLE_OBS_ARCHIVE is "true".
+    startObsArchiveCron();
+    // Welcome MMS and 0-resort nudge stay unscheduled until their flags are "true".
+    startWelcomeSmsCron();
+  });
+}
+
+startServer();
