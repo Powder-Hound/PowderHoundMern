@@ -138,6 +138,24 @@ describe("user writes queue kit sync after the response", () => {
     assert.equal(attributed.body.user.ref, "");
     assert.equal(attributed.body.user.from.length, 64);
     assert.notEqual(attributed.body.user.emailSource, "go");
+
+    const pole = resCapture();
+    await createUser(
+      {
+        body: {
+          phoneNumber: "7205550103",
+          phoneVerifySID: "VE_TEST",
+          name: "Ada",
+          utm_source: "pole_sticker",
+          from: "pole",
+        },
+      },
+      pole
+    );
+    assert.equal(pole.statusCode, 201);
+    assert.equal(pole.body.user.utm_source, "pole_sticker");
+    assert.equal(pole.body.user.from, "pole");
+    assert.equal(pole.body.user.signupSource, "go");
   });
 
   it("preference and user updates queue a change, a clear, and not a consent unsubscribe", async () => {
