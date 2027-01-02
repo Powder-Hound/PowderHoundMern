@@ -44,6 +44,7 @@ export function japanResortDocument(resort) {
     Indy: Boolean(resort.Indy),
     Country: JAPAN_COUNTRY,
     Image: resort.Image || "",
+    forecastPoint: resort.forecastPoint || null,
   };
 }
 
@@ -114,7 +115,20 @@ function needsUpdate(existing, next) {
     Number(existing.Longitude) !== next.Longitude ||
     existing.Country !== next.Country ||
     (existing.Image || "") !== next.Image ||
-    !samePassFlags(existing, next)
+    !samePassFlags(existing, next) ||
+    !sameForecastPoint(existing.forecastPoint, next.forecastPoint)
+  );
+}
+
+function sameForecastPoint(left, right) {
+  if (!left && !right) return true;
+  if (!left || !right) return false;
+  return (
+    left.lat === right.lat &&
+    left.lon === right.lon &&
+    left.elevationFt === right.elevationFt &&
+    left.label === right.label &&
+    left.source === right.source
   );
 }
 

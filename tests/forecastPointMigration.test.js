@@ -14,15 +14,33 @@ const catalog = JSON.parse(readFileSync(join(root, "data/forecastPoints.json"), 
 const seed = JSON.parse(readFileSync(join(root, "data/resorts.json"), "utf8"));
 
 describe("forecast point migration", () => {
-  it("matches all 40 seed resorts by id and name and changes each once", () => {
+  it("matches every catalog resort by id and name and changes each once", () => {
     const plan = planForecastPointMigration(seed, catalog.resorts);
-    assert.equal(catalog.resorts.length, 40);
-    assert.equal(plan.changes.length, 40);
+    assert.equal(catalog.resorts.length, 343);
+    assert.equal(plan.changes.length, 343);
     assert.equal(plan.unchanged.length, 0);
     assert.equal(plan.missing.length, 0);
     assert.equal(plan.nameMismatches.length, 0);
-    assert.equal(catalog.skipped.length, 1);
-    assert.equal(catalog.skipped[0].resortName, "The Summit at Snoqualmie");
+    assert.equal(catalog.skipped.length, 3);
+    assert.deepEqual(
+      catalog.skipped.map((row) => row.resortName).sort(),
+      ["Moose Mountain Ski Resort", "Sky Valley Resort", "The Summit at Snoqualmie"]
+    );
+    assert.equal(
+      catalog.resorts.filter((row) => row.country === "Japan").length,
+      19
+    );
+    assert.ok(
+      catalog.resorts.every(
+        (row) =>
+          row.forecastPoint.label === "mid-mountain" &&
+          Number.isFinite(row.forecastPoint.lat) &&
+          Number.isFinite(row.forecastPoint.lon) &&
+          Number.isFinite(row.forecastPoint.elevationFt) &&
+          typeof row.forecastPoint.source === "string" &&
+          row.forecastPoint.source.includes("OpenStreetMap")
+      )
+    );
   });
 
   it("is idempotent and does not move the stored base coordinates", () => {
@@ -37,7 +55,7 @@ describe("forecast point migration", () => {
       applyForecastPoint(resort, targets.get(resort._id.$oid))
     );
 
-    assert.equal(once.length, 40);
+    assert.equal(once.length, 343);
     once.forEach((resort, index) => {
       assert.equal(resort.Latitude, resorts[index].Latitude);
       assert.equal(resort.Longitude, resorts[index].Longitude);
@@ -47,7 +65,7 @@ describe("forecast point migration", () => {
 
     const again = planForecastPointMigration(once, catalog.resorts);
     assert.equal(again.changes.length, 0);
-    assert.equal(again.unchanged.length, 40);
+    assert.equal(again.unchanged.length, 343);
     assert.equal(again.missing.length, 0);
   });
 

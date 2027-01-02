@@ -8,7 +8,7 @@
  *   node scripts/migrateForecastPoints.js
  *
  * Writing requires --apply and --confirm, plus MONGODB_URI. The write is
- * idempotent: a second run matches the same 40 resorts and changes nothing
+ * idempotent: a second run matches the same catalog resorts and changes nothing
  * once forecastPoint and baseElevationFt already match the catalog.
  *
  *   MONGODB_URI="$MONGODB_URI" node scripts/migrateForecastPoints.js --apply --confirm

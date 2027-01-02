@@ -1856,7 +1856,7 @@
     },
     "resortName": "Le Massif de Charlevoix",
     "State": "Quebec",
-    "City": "Petite-Rivière-Saint-François",
+    "City": "Petite-Rivi\u00e8re-Saint-Fran\u00e7ois",
     "Website": "https://www.lemassif.com/",
     "snowStick": "https://www.lemassif.com/en/ski-ride/snow-report/",
     "Latitude": 47.3222,
@@ -2634,7 +2634,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4465"
+    }
   },
   {
     "resortName": "Alpental",
@@ -2649,7 +2652,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4466"
+    }
   },
   {
     "resortName": "Alpine Valley",
@@ -2664,7 +2670,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4467"
+    }
   },
   {
     "resortName": "Alpine Valley Ski Area",
@@ -2679,7 +2688,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4468"
+    }
   },
   {
     "resortName": "Appalachian Ski Mountain",
@@ -2694,7 +2706,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4469"
+    }
   },
   {
     "resortName": "Arapahoe Basin Ski Area",
@@ -2709,7 +2724,10 @@
     "Mountain Collective": true,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea446a"
+    }
   },
   {
     "resortName": "Arizona Snowbowl",
@@ -2724,7 +2742,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea446b"
+    }
   },
   {
     "resortName": "Attitash",
@@ -2739,7 +2760,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea446c"
+    }
   },
   {
     "resortName": "Bear Creek Mountain Resort",
@@ -2754,7 +2778,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea446d"
+    }
   },
   {
     "resortName": "Beech Mountain Resort",
@@ -2769,7 +2796,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea446e"
+    }
   },
   {
     "resortName": "Belleayre",
@@ -2784,7 +2814,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea446f"
+    }
   },
   {
     "resortName": "Big Boulder",
@@ -2799,7 +2832,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4470"
+    }
   },
   {
     "resortName": "Big Moose Mountain",
@@ -2814,7 +2850,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4471"
+    }
   },
   {
     "resortName": "Big Powderhorn Mountain",
@@ -2829,7 +2868,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4472"
+    }
   },
   {
     "resortName": "Bittersweet Ski Area",
@@ -2844,7 +2886,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4473"
+    }
   },
   {
     "resortName": "Black Mountain",
@@ -2859,7 +2904,10 @@
     "Mountain Collective": false,
     "Indy": true,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4474"
+    }
   },
   {
     "resortName": "Blue Hills Ski Area",
@@ -2874,7 +2922,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4475"
+    }
   },
   {
     "resortName": "Blue Knob",
@@ -2889,7 +2940,10 @@
     "Mountain Collective": false,
     "Indy": true,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4476"
+    }
   },
   {
     "resortName": "Blue Mountain Resort",
@@ -2904,7 +2958,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4477"
+    }
   },
   {
     "resortName": "Bluewood",
@@ -2919,7 +2976,10 @@
     "Mountain Collective": false,
     "Indy": true,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4478"
+    }
   },
   {
     "resortName": "Bolton Valley",
@@ -2934,7 +2994,10 @@
     "Mountain Collective": false,
     "Indy": true,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4479"
+    }
   },
   {
     "resortName": "Boreal Mountain Resort",
@@ -2949,7 +3012,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea447a"
+    }
   },
   {
     "resortName": "Boston Mills",
@@ -2964,7 +3030,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea447b"
+    }
   },
   {
     "resortName": "Bousquet Ski Area",
@@ -2979,7 +3048,10 @@
     "Mountain Collective": false,
     "Indy": true,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea447c"
+    }
   },
   {
     "resortName": "Bradford Ski Area",
@@ -2994,7 +3066,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea447d"
+    }
   },
   {
     "resortName": "Brandywine",
@@ -3009,7 +3084,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea447e"
+    }
   },
   {
     "resortName": "Brantling Ski Slopes",
@@ -3024,7 +3102,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea447f"
+    }
   },
   {
     "resortName": "Brian Head Resort",
@@ -3039,7 +3120,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4480"
+    }
   },
   {
     "resortName": "Bristol Mountain",
@@ -3054,7 +3138,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4481"
+    }
   },
   {
     "resortName": "Bromley Mountain",
@@ -3069,7 +3156,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4482"
+    }
   },
   {
     "resortName": "Bryce Resort",
@@ -3084,7 +3174,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4483"
+    }
   },
   {
     "resortName": "Buck Hill",
@@ -3099,7 +3192,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4484"
+    }
   },
   {
     "resortName": "Buffalo Ski Club Ski Area",
@@ -3114,7 +3210,10 @@
     "Mountain Collective": false,
     "Indy": true,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4485"
+    }
   },
   {
     "resortName": "Burke Mountain",
@@ -3129,7 +3228,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4486"
+    }
   },
   {
     "resortName": "Caberfae Peaks",
@@ -3144,7 +3246,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4487"
+    }
   },
   {
     "resortName": "Camden Snow Bowl",
@@ -3159,7 +3264,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4488"
+    }
   },
   {
     "resortName": "Camelback Mountain Resort",
@@ -3174,7 +3282,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4489"
+    }
   },
   {
     "resortName": "Cannonsburg",
@@ -3189,7 +3300,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea448a"
+    }
   },
   {
     "resortName": "Cascade Mountain",
@@ -3204,7 +3318,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea448b"
+    }
   },
   {
     "resortName": "Cataloochee Ski Area",
@@ -3219,7 +3336,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea448c"
+    }
   },
   {
     "resortName": "Catamount",
@@ -3234,7 +3354,10 @@
     "Mountain Collective": false,
     "Indy": true,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea448d"
+    }
   },
   {
     "resortName": "Chestnut Mountain Resort",
@@ -3249,7 +3372,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea448e"
+    }
   },
   {
     "resortName": "Cooper",
@@ -3264,7 +3390,10 @@
     "Mountain Collective": false,
     "Indy": true,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea448f"
+    }
   },
   {
     "resortName": "Cranmore Mountain Resort",
@@ -3279,7 +3408,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4490"
+    }
   },
   {
     "resortName": "Crotched Mountain",
@@ -3294,7 +3426,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4491"
+    }
   },
   {
     "resortName": "Dartmouth Skiway",
@@ -3309,7 +3444,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4492"
+    }
   },
   {
     "resortName": "Devils Head",
@@ -3324,7 +3462,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4493"
+    }
   },
   {
     "resortName": "Donner Ski Ranch",
@@ -3339,7 +3480,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4494"
+    }
   },
   {
     "resortName": "Dry Hill Ski Area",
@@ -3354,7 +3498,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4495"
+    }
   },
   {
     "resortName": "Eldora Mountain Resort",
@@ -3369,7 +3516,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4496"
+    }
   },
   {
     "resortName": "Elk Mountain Ski Resort",
@@ -3384,7 +3534,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4497"
+    }
   },
   {
     "resortName": "Giants Ridge Resort",
@@ -3399,7 +3552,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4498"
+    }
   },
   {
     "resortName": "Grand Geneva",
@@ -3414,7 +3570,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4499"
+    }
   },
   {
     "resortName": "Greek Peak",
@@ -3429,7 +3588,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea449a"
+    }
   },
   {
     "resortName": "Gunstock",
@@ -3444,7 +3606,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea449b"
+    }
   },
   {
     "resortName": "Hatley Pointe",
@@ -3459,7 +3624,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea449c"
+    }
   },
   {
     "resortName": "Hidden Valley Ski Area",
@@ -3474,7 +3642,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea449d"
+    }
   },
   {
     "resortName": "Holiday Mountain",
@@ -3489,7 +3660,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea449e"
+    }
   },
   {
     "resortName": "Holiday Valley",
@@ -3504,7 +3678,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea449f"
+    }
   },
   {
     "resortName": "Holimont Ski Area",
@@ -3519,7 +3696,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44a0"
+    }
   },
   {
     "resortName": "Howelsen Hill",
@@ -3534,7 +3714,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44a1"
+    }
   },
   {
     "resortName": "Hunt Hollow Ski Club",
@@ -3549,7 +3732,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44a2"
+    }
   },
   {
     "resortName": "Hyland Ski & Snowboard Area",
@@ -3564,7 +3750,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44a3"
+    }
   },
   {
     "resortName": "Jack Frost",
@@ -3579,7 +3768,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44a4"
+    }
   },
   {
     "resortName": "Kelly Canyon Ski Area",
@@ -3594,7 +3786,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44a5"
+    }
   },
   {
     "resortName": "King Pine",
@@ -3609,7 +3804,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44a6"
+    }
   },
   {
     "resortName": "Kissing Bridge",
@@ -3624,7 +3822,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44a7"
+    }
   },
   {
     "resortName": "Liberty",
@@ -3639,7 +3840,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44a8"
+    }
   },
   {
     "resortName": "Little Switzerland",
@@ -3654,7 +3858,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44a9"
+    }
   },
   {
     "resortName": "Lost Trail - Powder Mtn",
@@ -3669,7 +3876,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44aa"
+    }
   },
   {
     "resortName": "Lost Valley",
@@ -3684,7 +3894,10 @@
     "Mountain Collective": false,
     "Indy": true,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44ab"
+    }
   },
   {
     "resortName": "Mad River Glen",
@@ -3699,7 +3912,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44ac"
+    }
   },
   {
     "resortName": "Mad River Mountain",
@@ -3714,7 +3930,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44ad"
+    }
   },
   {
     "resortName": "Magic Mountain",
@@ -3729,7 +3948,10 @@
     "Mountain Collective": false,
     "Indy": true,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44ae"
+    }
   },
   {
     "resortName": "Magic Mountain Ski Area",
@@ -3744,7 +3966,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44af"
+    }
   },
   {
     "resortName": "Maple Ski Ridge",
@@ -3759,7 +3984,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44b0"
+    }
   },
   {
     "resortName": "Marquette Mountain",
@@ -3774,7 +4002,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44b1"
+    }
   },
   {
     "resortName": "McCauley Mountain Ski Center",
@@ -3789,7 +4020,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44b2"
+    }
   },
   {
     "resortName": "Mohawk Mountain",
@@ -3804,7 +4038,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44b3"
+    }
   },
   {
     "resortName": "Mont Ripley",
@@ -3819,7 +4056,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44b4"
+    }
   },
   {
     "resortName": "Montage Mountain",
@@ -3834,7 +4074,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44b5"
+    }
   },
   {
     "resortName": "Montana Snowbowl",
@@ -3849,7 +4092,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44b6"
+    }
   },
   {
     "resortName": "Mount Holly",
@@ -3864,7 +4110,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44b7"
+    }
   },
   {
     "resortName": "Mount La Crosse",
@@ -3879,7 +4128,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44b8"
+    }
   },
   {
     "resortName": "Mount Peter Ski Area",
@@ -3894,7 +4146,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44b9"
+    }
   },
   {
     "resortName": "Mount Pleasant of Edinboro",
@@ -3909,7 +4164,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44ba"
+    }
   },
   {
     "resortName": "Mount Snow",
@@ -3924,7 +4182,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44bb"
+    }
   },
   {
     "resortName": "Mount Southington Ski Area",
@@ -3939,7 +4200,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44bc"
+    }
   },
   {
     "resortName": "Mount Sunapee",
@@ -3954,7 +4218,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44bd"
+    }
   },
   {
     "resortName": "Mountain Creek Resort",
@@ -3969,7 +4236,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44be"
+    }
   },
   {
     "resortName": "Mt. Abram Ski Resort",
@@ -3984,7 +4254,10 @@
     "Mountain Collective": false,
     "Indy": true,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44bf"
+    }
   },
   {
     "resortName": "Mt. Baker",
@@ -3999,7 +4272,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44c0"
+    }
   },
   {
     "resortName": "Mt. Brighton",
@@ -4014,7 +4290,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44c1"
+    }
   },
   {
     "resortName": "Mt. Crescent Ski Area",
@@ -4029,7 +4308,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44c2"
+    }
   },
   {
     "resortName": "Mt. Hood Skibowl",
@@ -4044,7 +4326,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44c3"
+    }
   },
   {
     "resortName": "Mt. Rose - Ski Tahoe",
@@ -4059,7 +4344,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44c4"
+    }
   },
   {
     "resortName": "Mt. Spokane Ski and Snowboard Park",
@@ -4074,7 +4362,10 @@
     "Mountain Collective": false,
     "Indy": true,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44c5"
+    }
   },
   {
     "resortName": "Nashoba Valley",
@@ -4089,7 +4380,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44c6"
+    }
   },
   {
     "resortName": "New Hermon Mountain",
@@ -4104,7 +4398,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44c7"
+    }
   },
   {
     "resortName": "Nordic Mountain",
@@ -4119,7 +4416,10 @@
     "Mountain Collective": false,
     "Indy": true,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44c8"
+    }
   },
   {
     "resortName": "Nordic Valley Resort",
@@ -4134,7 +4434,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44c9"
+    }
   },
   {
     "resortName": "Norway Mountain",
@@ -4149,7 +4452,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44ca"
+    }
   },
   {
     "resortName": "Nubs Nob Ski Area",
@@ -4164,7 +4470,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44cb"
+    }
   },
   {
     "resortName": "Ober Mountain Ski Area & Adventure Park",
@@ -4179,7 +4488,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44cc"
+    }
   },
   {
     "resortName": "Otis Ridge Ski Area",
@@ -4194,7 +4506,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44cd"
+    }
   },
   {
     "resortName": "Pats Peak",
@@ -4209,7 +4524,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44ce"
+    }
   },
   {
     "resortName": "Peek'n Peak",
@@ -4224,7 +4542,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44cf"
+    }
   },
   {
     "resortName": "Perfect North Slopes",
@@ -4239,7 +4560,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44d0"
+    }
   },
   {
     "resortName": "Pico Mountain",
@@ -4254,7 +4578,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44d1"
+    }
   },
   {
     "resortName": "Pine Knob Ski Resort",
@@ -4269,7 +4596,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44d2"
+    }
   },
   {
     "resortName": "Pine Mountain",
@@ -4284,7 +4614,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44d3"
+    }
   },
   {
     "resortName": "Pleasant Mountain",
@@ -4299,7 +4632,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44d4"
+    }
   },
   {
     "resortName": "Pomerelle Mountain Resort",
@@ -4314,7 +4650,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44d5"
+    }
   },
   {
     "resortName": "Porcupine Mountains Winter Sports Complex",
@@ -4329,7 +4668,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44d6"
+    }
   },
   {
     "resortName": "Powder Ridge Park",
@@ -4344,7 +4686,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44d7"
+    }
   },
   {
     "resortName": "Powder Ridge Ski Area",
@@ -4359,7 +4704,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44d8"
+    }
   },
   {
     "resortName": "Powderhorn",
@@ -4374,7 +4722,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44d9"
+    }
   },
   {
     "resortName": "Ragged Mountain Resort",
@@ -4389,7 +4740,10 @@
     "Mountain Collective": false,
     "Indy": true,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44da"
+    }
   },
   {
     "resortName": "Red River",
@@ -4404,7 +4758,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44db"
+    }
   },
   {
     "resortName": "Roundtop Mountain Resort",
@@ -4419,7 +4776,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44dc"
+    }
   },
   {
     "resortName": "Saskadena Six",
@@ -4434,7 +4794,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44dd"
+    }
   },
   {
     "resortName": "Schuss Mountain at Shanty Creek",
@@ -4449,7 +4812,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44de"
+    }
   },
   {
     "resortName": "Seven Oaks",
@@ -4464,7 +4830,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44df"
+    }
   },
   {
     "resortName": "Seven Springs",
@@ -4479,7 +4848,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44e0"
+    }
   },
   {
     "resortName": "Shawnee Mountain Ski Area",
@@ -4494,7 +4866,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44e1"
+    }
   },
   {
     "resortName": "Silverton Mountain",
@@ -4509,7 +4884,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44e2"
+    }
   },
   {
     "resortName": "Sipapu Ski Resort",
@@ -4524,7 +4902,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44e3"
+    }
   },
   {
     "resortName": "Ski Big Bear",
@@ -4539,7 +4920,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44e4"
+    }
   },
   {
     "resortName": "Ski Brule",
@@ -4554,7 +4938,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44e5"
+    }
   },
   {
     "resortName": "Ski Butternut",
@@ -4569,7 +4956,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44e6"
+    }
   },
   {
     "resortName": "Ski Granby Ranch",
@@ -4584,7 +4974,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44e7"
+    }
   },
   {
     "resortName": "Ski Sundown",
@@ -4599,7 +4992,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44e8"
+    }
   },
   {
     "resortName": "Ski Ward",
@@ -4614,7 +5010,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44e9"
+    }
   },
   {
     "resortName": "Smugglers' Notch Resort",
@@ -4629,7 +5028,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44ea"
+    }
   },
   {
     "resortName": "Snow Ridge",
@@ -4644,7 +5046,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44eb"
+    }
   },
   {
     "resortName": "Snow Snake Mountain Ski Area",
@@ -4659,7 +5064,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44ec"
+    }
   },
   {
     "resortName": "Snow Trails",
@@ -4674,7 +5082,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44ed"
+    }
   },
   {
     "resortName": "Snow Valley",
@@ -4689,7 +5100,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44ee"
+    }
   },
   {
     "resortName": "Snowriver Mountain Resort",
@@ -4704,7 +5118,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44ef"
+    }
   },
   {
     "resortName": "Snowy Range Ski & Recreation Area",
@@ -4719,7 +5136,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44f0"
+    }
   },
   {
     "resortName": "Soda Springs",
@@ -4734,7 +5154,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44f1"
+    }
   },
   {
     "resortName": "Spring Mountain Ski Area",
@@ -4749,7 +5172,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44f2"
+    }
   },
   {
     "resortName": "Stevens Pass Resort",
@@ -4764,7 +5190,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44f3"
+    }
   },
   {
     "resortName": "Stratton Mountain",
@@ -4779,7 +5208,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44f4"
+    }
   },
   {
     "resortName": "Sugar Mountain Resort",
@@ -4794,7 +5226,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44f5"
+    }
   },
   {
     "resortName": "Sunburst",
@@ -4809,7 +5244,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44f6"
+    }
   },
   {
     "resortName": "Sundance",
@@ -4824,7 +5262,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44f7"
+    }
   },
   {
     "resortName": "Sundown Mountain",
@@ -4839,7 +5280,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44f8"
+    }
   },
   {
     "resortName": "Sunlight Mountain Resort",
@@ -4854,7 +5298,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44f9"
+    }
   },
   {
     "resortName": "Sunrise Park Resort",
@@ -4869,7 +5316,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44fa"
+    }
   },
   {
     "resortName": "Swain",
@@ -4884,7 +5334,10 @@
     "Mountain Collective": false,
     "Indy": true,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44fb"
+    }
   },
   {
     "resortName": "Swiss Valley",
@@ -4899,7 +5352,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44fc"
+    }
   },
   {
     "resortName": "Tahoe Donner",
@@ -4914,7 +5370,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44fd"
+    }
   },
   {
     "resortName": "Teton Pass Ski Resort",
@@ -4929,7 +5388,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44fe"
+    }
   },
   {
     "resortName": "The Highlands",
@@ -4944,7 +5406,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea44ff"
+    }
   },
   {
     "resortName": "Thunder Ridge",
@@ -4959,7 +5424,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4500"
+    }
   },
   {
     "resortName": "Timber Ridge",
@@ -4974,7 +5442,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4501"
+    }
   },
   {
     "resortName": "Titus Mountain",
@@ -4989,7 +5460,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4502"
+    }
   },
   {
     "resortName": "Treetops Resort",
@@ -5004,7 +5478,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4503"
+    }
   },
   {
     "resortName": "Trollhaugen",
@@ -5019,7 +5496,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4504"
+    }
   },
   {
     "resortName": "Tussey Mountain",
@@ -5034,7 +5514,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4505"
+    }
   },
   {
     "resortName": "Tyrol Basin",
@@ -5049,7 +5532,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4506"
+    }
   },
   {
     "resortName": "Wachusett Mountain Ski Area",
@@ -5064,7 +5550,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4507"
+    }
   },
   {
     "resortName": "Waterville Valley",
@@ -5079,7 +5568,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4508"
+    }
   },
   {
     "resortName": "Welch Village",
@@ -5094,7 +5586,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4509"
+    }
   },
   {
     "resortName": "West Mountain",
@@ -5109,7 +5604,10 @@
     "Mountain Collective": false,
     "Indy": true,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea450a"
+    }
   },
   {
     "resortName": "Whaleback Mountain",
@@ -5124,7 +5622,10 @@
     "Mountain Collective": false,
     "Indy": true,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea450b"
+    }
   },
   {
     "resortName": "White Pine Ski Area",
@@ -5139,7 +5640,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea450c"
+    }
   },
   {
     "resortName": "Whitecap Mountain",
@@ -5154,7 +5658,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea450d"
+    }
   },
   {
     "resortName": "Whiteface Mountain Resort",
@@ -5169,7 +5676,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea450e"
+    }
   },
   {
     "resortName": "Whitetail Resort",
@@ -5184,7 +5694,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea450f"
+    }
   },
   {
     "resortName": "Wild Mountain Ski & Snowboard Area",
@@ -5199,7 +5712,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4510"
+    }
   },
   {
     "resortName": "Wildcat Mountain",
@@ -5214,7 +5730,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4511"
+    }
   },
   {
     "resortName": "Willard Mountain",
@@ -5229,7 +5748,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4512"
+    }
   },
   {
     "resortName": "Wilmot Mountain",
@@ -5244,7 +5766,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4513"
+    }
   },
   {
     "resortName": "Windham Mountain",
@@ -5259,7 +5784,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4514"
+    }
   },
   {
     "resortName": "Winterplace Ski Resort",
@@ -5274,7 +5802,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4515"
+    }
   },
   {
     "resortName": "Wisp",
@@ -5289,7 +5820,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4516"
+    }
   },
   {
     "resortName": "Wolf Creek Ski Area",
@@ -5304,7 +5838,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4517"
+    }
   },
   {
     "resortName": "Woods Valley Ski Area",
@@ -5319,7 +5856,10 @@
     "Mountain Collective": false,
     "Indy": true,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4518"
+    }
   },
   {
     "resortName": "Yawgoo Valley",
@@ -5334,7 +5874,10 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "United States",
-    "Image": ""
+    "Image": "",
+    "_id": {
+      "$oid": "67b0fae68ff4e2851cea4519"
+    }
   },
   {
     "_id": {
@@ -5352,7 +5895,14 @@
     "Mountain Collective": true,
     "Indy": false,
     "Country": "Japan",
-    "Image": ""
+    "Image": "",
+    "forecastPoint": {
+      "lat": 42.8572172,
+      "lon": 140.6749138,
+      "elevationFt": 2457,
+      "label": "mid-mountain",
+      "source": "OpenStreetMap way 22650208 (\u30cb\u30bb\u30b3\u30b4\u30f3\u30c9\u30e9, Niseko Gondola, gondola); DEM open-meteo https://api.open-meteo.com/v1/elevation?latitude=42.8572172&longitude=140.6749138"
+    }
   },
   {
     "_id": {
@@ -5370,7 +5920,14 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "Japan",
-    "Image": ""
+    "Image": "",
+    "forecastPoint": {
+      "lat": 43.3271172,
+      "lon": 142.3334461,
+      "elevationFt": 2382,
+      "label": "mid-mountain",
+      "source": "OpenStreetMap way 475431614 (\u5bcc\u826f\u91ce\u30ed\u30fc\u30d7\u30a6\u30a7\u30fc, Furano Ropeway, cable_car); DEM open-meteo https://api.open-meteo.com/v1/elevation?latitude=43.3271172&longitude=142.3334461"
+    }
   },
   {
     "_id": {
@@ -5388,7 +5945,14 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "Japan",
-    "Image": ""
+    "Image": "",
+    "forecastPoint": {
+      "lat": 42.7515107,
+      "lon": 140.8880923,
+      "elevationFt": 2320,
+      "label": "mid-mountain",
+      "source": "OpenStreetMap way 207464652 (\u30a6\u30a8\u30b9\u30c8\u30b4\u30f3\u30c9\u30e9, West Gondola, gondola); DEM open-meteo https://api.open-meteo.com/v1/elevation?latitude=42.7515107&longitude=140.8880923"
+    }
   },
   {
     "_id": {
@@ -5406,7 +5970,14 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "Japan",
-    "Image": ""
+    "Image": "",
+    "forecastPoint": {
+      "lat": 43.0518676,
+      "lon": 141.0060502,
+      "elevationFt": 2841,
+      "label": "mid-mountain",
+      "source": "OpenStreetMap way 278755619 (\u4f59\u5e02\u7b2c\uff12\u30ea\u30d5\u30c8, Yoichi No2 Lift, chair_lift); DEM open-meteo https://api.open-meteo.com/v1/elevation?latitude=43.0518676&longitude=141.0060502"
+    }
   },
   {
     "_id": {
@@ -5424,7 +5995,14 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "Japan",
-    "Image": ""
+    "Image": "",
+    "forecastPoint": {
+      "lat": 43.0742185,
+      "lon": 142.6041456,
+      "elevationFt": 2956,
+      "label": "mid-mountain",
+      "source": "OpenStreetMap way 303766870 (\u96f2\u6d77\u30c6\u30e9\u30b9\u30b4\u30f3\u30c9\u30e9, Unkai Gondola, gondola); DEM open-meteo https://api.open-meteo.com/v1/elevation?latitude=43.0742185&longitude=142.6041456"
+    }
   },
   {
     "_id": {
@@ -5442,7 +6020,14 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "Japan",
-    "Image": ""
+    "Image": "",
+    "forecastPoint": {
+      "lat": 43.6582702,
+      "lon": 142.8141189,
+      "elevationFt": 4347,
+      "label": "mid-mountain",
+      "source": "OpenStreetMap way 28242117 (\u5927\u96ea\u5c71\u65ed\u5cb3\u30ed\u30fc\u30d7\u30a6\u30a7\u30a4, Daisetsuzan Asahidake Ropeway, cable_car); DEM open-meteo https://api.open-meteo.com/v1/elevation?latitude=43.6582702&longitude=142.8141189"
+    }
   },
   {
     "_id": {
@@ -5460,7 +6045,14 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "Japan",
-    "Image": ""
+    "Image": "",
+    "forecastPoint": {
+      "lat": 43.0820664,
+      "lon": 141.2008305,
+      "elevationFt": 2028,
+      "label": "mid-mountain",
+      "source": "OpenStreetMap way 967607026 (unnamed cable_car, cable_car); DEM open-meteo https://api.open-meteo.com/v1/elevation?latitude=43.0820664&longitude=141.2008305"
+    }
   },
   {
     "_id": {
@@ -5478,7 +6070,14 @@
     "Mountain Collective": false,
     "Indy": true,
     "Country": "Japan",
-    "Image": ""
+    "Image": "",
+    "forecastPoint": {
+      "lat": 43.7061685,
+      "lon": 142.2075314,
+      "elevationFt": 1391,
+      "label": "mid-mountain",
+      "source": "OpenStreetMap way 173009701 (\u7b2c5\u30da\u30a2\u30ea\u30d5\u30c8, Double Chair #5, chair_lift); DEM open-meteo https://api.open-meteo.com/v1/elevation?latitude=43.7061685&longitude=142.2075314"
+    }
   },
   {
     "_id": {
@@ -5496,7 +6095,14 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "Japan",
-    "Image": ""
+    "Image": "",
+    "forecastPoint": {
+      "lat": 36.6981988,
+      "lon": 137.8192216,
+      "elevationFt": 4262,
+      "label": "mid-mountain",
+      "source": "OpenStreetMap way 31895856 (\u516b\u65b9\u30b4\u30f3\u30c9\u30e9\u30ea\u30d5\u30c8\u300c\u30a2\u30c0\u30e0\u300d, Gondola Adam, gondola); DEM open-meteo https://api.open-meteo.com/v1/elevation?latitude=36.6981988&longitude=137.8192216"
+    }
   },
   {
     "_id": {
@@ -5514,7 +6120,14 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "Japan",
-    "Image": ""
+    "Image": "",
+    "forecastPoint": {
+      "lat": 36.9242231,
+      "lon": 138.4709345,
+      "elevationFt": 3668,
+      "label": "mid-mountain",
+      "source": "OpenStreetMap way 309721888 (\u30d1\u30e9\u30c0\u30a4\u30b9\u30d5\u30a9\u30fc, Paradise Four, chair_lift); DEM open-meteo https://api.open-meteo.com/v1/elevation?latitude=36.9242231&longitude=138.4709345"
+    }
   },
   {
     "_id": {
@@ -5532,7 +6145,14 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "Japan",
-    "Image": ""
+    "Image": "",
+    "forecastPoint": {
+      "lat": 36.714367,
+      "lon": 138.4891784,
+      "elevationFt": 4967,
+      "label": "mid-mountain",
+      "source": "OpenStreetMap way 309503828 (\u4e38\u6c60\u7b2c1\u30c8\u30ea\u30d7\u30eb, Maruike 1st Triple, chair_lift); DEM open-meteo https://api.open-meteo.com/v1/elevation?latitude=36.714367&longitude=138.4891784"
+    }
   },
   {
     "_id": {
@@ -5550,7 +6170,14 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "Japan",
-    "Image": ""
+    "Image": "",
+    "forecastPoint": {
+      "lat": 36.899463,
+      "lon": 138.1671332,
+      "elevationFt": 3031,
+      "label": "mid-mountain",
+      "source": "OpenStreetMap way 455394424 (unnamed chair_lift, chair_lift); DEM open-meteo https://api.open-meteo.com/v1/elevation?latitude=36.899463&longitude=138.1671332"
+    }
   },
   {
     "_id": {
@@ -5568,7 +6195,14 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "Japan",
-    "Image": ""
+    "Image": "",
+    "forecastPoint": {
+      "lat": 36.8626949,
+      "lon": 138.1281609,
+      "elevationFt": 4390,
+      "label": "mid-mountain",
+      "source": "OpenStreetMap way 455516963 (\u4e09\u7530\u539f\u7b2c2\u9ad8\u901f\u30ea\u30d5\u30c8, chair_lift); DEM open-meteo https://api.open-meteo.com/v1/elevation?latitude=36.8626949&longitude=138.1281609"
+    }
   },
   {
     "_id": {
@@ -5586,7 +6220,14 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "Japan",
-    "Image": ""
+    "Image": "",
+    "forecastPoint": {
+      "lat": 36.9897514,
+      "lon": 138.1535064,
+      "elevationFt": 2644,
+      "label": "mid-mountain",
+      "source": "OpenStreetMap way 554316915 (\u5c0f\u6bdb\u7121\u30ea\u30d5\u30c8, Kokenashi Lift, chair_lift); DEM open-meteo https://api.open-meteo.com/v1/elevation?latitude=36.9897514&longitude=138.1535064"
+    }
   },
   {
     "_id": {
@@ -5604,7 +6245,14 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "Japan",
-    "Image": ""
+    "Image": "",
+    "forecastPoint": {
+      "lat": 36.8441024,
+      "lon": 138.2793077,
+      "elevationFt": 3763,
+      "label": "mid-mountain",
+      "source": "OpenStreetMap way 993979149 (Super Quad, chair_lift); DEM open-meteo https://api.open-meteo.com/v1/elevation?latitude=36.8441024&longitude=138.2793077"
+    }
   },
   {
     "_id": {
@@ -5622,7 +6270,14 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "Japan",
-    "Image": ""
+    "Image": "",
+    "forecastPoint": {
+      "lat": 39.9870262,
+      "lon": 140.9622026,
+      "elevationFt": 2969,
+      "label": "mid-mountain",
+      "source": "OpenStreetMap way 261598043 (\u30bb\u30f3\u30c8\u30e9\u30eb\u7b2c3\u30ea\u30d5\u30c8, Central Third Lift, chair_lift); DEM open-meteo https://api.open-meteo.com/v1/elevation?latitude=39.9870262&longitude=140.9622026"
+    }
   },
   {
     "_id": {
@@ -5640,7 +6295,14 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "Japan",
-    "Image": ""
+    "Image": "",
+    "forecastPoint": {
+      "lat": 38.1719485,
+      "lon": 140.418297,
+      "elevationFt": 4075,
+      "label": "mid-mountain",
+      "source": "OpenStreetMap way 310636837 (\u30c0\u30a4\u30e4\u30e2\u30f3\u30c9\u7b2c\uff11\u30da\u30a2, chair_lift); DEM open-meteo https://api.open-meteo.com/v1/elevation?latitude=38.1719485&longitude=140.418297"
+    }
   },
   {
     "_id": {
@@ -5658,7 +6320,14 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "Japan",
-    "Image": ""
+    "Image": "",
+    "forecastPoint": {
+      "lat": 36.7890246,
+      "lon": 138.7709085,
+      "elevationFt": 4439,
+      "label": "mid-mountain",
+      "source": "OpenStreetMap way 391863929 (\u30d7\u30ea\u30f3\u30b9\u7b2c2\u30b4\u30f3\u30c9\u30e9, Prince Gondola No. 2, gondola); DEM open-meteo https://api.open-meteo.com/v1/elevation?latitude=36.7890246&longitude=138.7709085"
+    }
   },
   {
     "_id": {
@@ -5676,6 +6345,13 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "Japan",
-    "Image": ""
+    "Image": "",
+    "forecastPoint": {
+      "lat": 36.8671009,
+      "lon": 138.7282348,
+      "elevationFt": 4656,
+      "label": "mid-mountain",
+      "source": "OpenStreetMap way 92592834 (\u304b\u3050\u3089\u7b2c1\u9ad8\u901f\u30ea\u30d5\u30c8, chair_lift); DEM open-meteo https://api.open-meteo.com/v1/elevation?latitude=36.8671009&longitude=138.7282348"
+    }
   }
 ]

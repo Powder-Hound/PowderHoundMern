@@ -1,6 +1,8 @@
 [
   {
-    "_id": { "$oid": "67c8a1010000000000000001" },
+    "_id": {
+      "$oid": "67c8a1010000000000000001"
+    },
     "resortName": "Niseko United",
     "State": "Hokkaido",
     "City": "Kutchan",
@@ -13,10 +15,19 @@
     "Mountain Collective": true,
     "Indy": false,
     "Country": "Japan",
-    "Image": ""
+    "Image": "",
+    "forecastPoint": {
+      "lat": 42.8572172,
+      "lon": 140.6749138,
+      "elevationFt": 2457,
+      "label": "mid-mountain",
+      "source": "OpenStreetMap way 22650208 (\u30cb\u30bb\u30b3\u30b4\u30f3\u30c9\u30e9, Niseko Gondola, gondola); DEM open-meteo https://api.open-meteo.com/v1/elevation?latitude=42.8572172&longitude=140.6749138"
+    }
   },
   {
-    "_id": { "$oid": "67c8a1010000000000000002" },
+    "_id": {
+      "$oid": "67c8a1010000000000000002"
+    },
     "resortName": "Furano Ski Resort",
     "State": "Hokkaido",
     "City": "Furano",
@@ -29,10 +40,19 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "Japan",
-    "Image": ""
+    "Image": "",
+    "forecastPoint": {
+      "lat": 43.3271172,
+      "lon": 142.3334461,
+      "elevationFt": 2382,
+      "label": "mid-mountain",
+      "source": "OpenStreetMap way 475431614 (\u5bcc\u826f\u91ce\u30ed\u30fc\u30d7\u30a6\u30a7\u30fc, Furano Ropeway, cable_car); DEM open-meteo https://api.open-meteo.com/v1/elevation?latitude=43.3271172&longitude=142.3334461"
+    }
   },
   {
-    "_id": { "$oid": "67c8a1010000000000000003" },
+    "_id": {
+      "$oid": "67c8a1010000000000000003"
+    },
     "resortName": "Rusutsu Resort",
     "State": "Hokkaido",
     "City": "Rusutsu",
@@ -45,10 +65,19 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "Japan",
-    "Image": ""
+    "Image": "",
+    "forecastPoint": {
+      "lat": 42.7515107,
+      "lon": 140.8880923,
+      "elevationFt": 2320,
+      "label": "mid-mountain",
+      "source": "OpenStreetMap way 207464652 (\u30a6\u30a8\u30b9\u30c8\u30b4\u30f3\u30c9\u30e9, West Gondola, gondola); DEM open-meteo https://api.open-meteo.com/v1/elevation?latitude=42.7515107&longitude=140.8880923"
+    }
   },
   {
-    "_id": { "$oid": "67c8a1010000000000000004" },
+    "_id": {
+      "$oid": "67c8a1010000000000000004"
+    },
     "resortName": "Kiroro Resort",
     "State": "Hokkaido",
     "City": "Akaigawa",
@@ -61,10 +90,19 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "Japan",
-    "Image": ""
+    "Image": "",
+    "forecastPoint": {
+      "lat": 43.0518676,
+      "lon": 141.0060502,
+      "elevationFt": 2841,
+      "label": "mid-mountain",
+      "source": "OpenStreetMap way 278755619 (\u4f59\u5e02\u7b2c\uff12\u30ea\u30d5\u30c8, Yoichi No2 Lift, chair_lift); DEM open-meteo https://api.open-meteo.com/v1/elevation?latitude=43.0518676&longitude=141.0060502"
+    }
   },
   {
-    "_id": { "$oid": "67c8a1010000000000000005" },
+    "_id": {
+      "$oid": "67c8a1010000000000000005"
+    },
     "resortName": "Hoshino Resorts Tomamu",
     "State": "Hokkaido",
     "City": "Shimukappu",
@@ -77,10 +115,19 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "Japan",
-    "Image": ""
+    "Image": "",
+    "forecastPoint": {
+      "lat": 43.0742185,
+      "lon": 142.6041456,
+      "elevationFt": 2956,
+      "label": "mid-mountain",
+      "source": "OpenStreetMap way 303766870 (\u96f2\u6d77\u30c6\u30e9\u30b9\u30b4\u30f3\u30c9\u30e9, Unkai Gondola, gondola); DEM open-meteo https://api.open-meteo.com/v1/elevation?latitude=43.0742185&longitude=142.6041456"
+    }
   },
   {
-    "_id": { "$oid": "67c8a1010000000000000006" },
+    "_id": {
+      "$oid": "67c8a1010000000000000006"
+    },
     "resortName": "Asahidake",
     "State": "Hokkaido",
     "City": "Higashikawa",
@@ -93,10 +140,19 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "Japan",
-    "Image": ""
+    "Image": "",
+    "forecastPoint": {
+      "lat": 43.6582702,
+      "lon": 142.8141189,
+      "elevationFt": 4347,
+      "label": "mid-mountain",
+      "source": "OpenStreetMap way 28242117 (\u5927\u96ea\u5c71\u65ed\u5cb3\u30ed\u30fc\u30d7\u30a6\u30a7\u30a4, Daisetsuzan Asahidake Ropeway, cable_car); DEM open-meteo https://api.open-meteo.com/v1/elevation?latitude=43.6582702&longitude=142.8141189"
+    }
   },
   {
-    "_id": { "$oid": "67c8a1010000000000000007" },
+    "_id": {
+      "$oid": "67c8a1010000000000000007"
+    },
     "resortName": "Sapporo Teine",
     "State": "Hokkaido",
     "City": "Sapporo",
@@ -109,10 +165,19 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "Japan",
-    "Image": ""
+    "Image": "",
+    "forecastPoint": {
+      "lat": 43.0820664,
+      "lon": 141.2008305,
+      "elevationFt": 2028,
+      "label": "mid-mountain",
+      "source": "OpenStreetMap way 967607026 (unnamed cable_car, cable_car); DEM open-meteo https://api.open-meteo.com/v1/elevation?latitude=43.0820664&longitude=141.2008305"
+    }
   },
   {
-    "_id": { "$oid": "67c8a1010000000000000008" },
+    "_id": {
+      "$oid": "67c8a1010000000000000008"
+    },
     "resortName": "Kamui Ski Links",
     "State": "Hokkaido",
     "City": "Asahikawa",
@@ -125,10 +190,19 @@
     "Mountain Collective": false,
     "Indy": true,
     "Country": "Japan",
-    "Image": ""
+    "Image": "",
+    "forecastPoint": {
+      "lat": 43.7061685,
+      "lon": 142.2075314,
+      "elevationFt": 1391,
+      "label": "mid-mountain",
+      "source": "OpenStreetMap way 173009701 (\u7b2c5\u30da\u30a2\u30ea\u30d5\u30c8, Double Chair #5, chair_lift); DEM open-meteo https://api.open-meteo.com/v1/elevation?latitude=43.7061685&longitude=142.2075314"
+    }
   },
   {
-    "_id": { "$oid": "67c8a1010000000000000009" },
+    "_id": {
+      "$oid": "67c8a1010000000000000009"
+    },
     "resortName": "Hakuba Valley (Happo-One)",
     "State": "Nagano",
     "City": "Hakuba",
@@ -141,10 +215,19 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "Japan",
-    "Image": ""
+    "Image": "",
+    "forecastPoint": {
+      "lat": 36.6981988,
+      "lon": 137.8192216,
+      "elevationFt": 4262,
+      "label": "mid-mountain",
+      "source": "OpenStreetMap way 31895856 (\u516b\u65b9\u30b4\u30f3\u30c9\u30e9\u30ea\u30d5\u30c8\u300c\u30a2\u30c0\u30e0\u300d, Gondola Adam, gondola); DEM open-meteo https://api.open-meteo.com/v1/elevation?latitude=36.6981988&longitude=137.8192216"
+    }
   },
   {
-    "_id": { "$oid": "67c8a101000000000000000a" },
+    "_id": {
+      "$oid": "67c8a101000000000000000a"
+    },
     "resortName": "Nozawa Onsen",
     "State": "Nagano",
     "City": "Nozawa Onsen",
@@ -157,10 +240,19 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "Japan",
-    "Image": ""
+    "Image": "",
+    "forecastPoint": {
+      "lat": 36.9242231,
+      "lon": 138.4709345,
+      "elevationFt": 3668,
+      "label": "mid-mountain",
+      "source": "OpenStreetMap way 309721888 (\u30d1\u30e9\u30c0\u30a4\u30b9\u30d5\u30a9\u30fc, Paradise Four, chair_lift); DEM open-meteo https://api.open-meteo.com/v1/elevation?latitude=36.9242231&longitude=138.4709345"
+    }
   },
   {
-    "_id": { "$oid": "67c8a101000000000000000b" },
+    "_id": {
+      "$oid": "67c8a101000000000000000b"
+    },
     "resortName": "Shiga Kogen",
     "State": "Nagano",
     "City": "Yamanouchi",
@@ -173,10 +265,19 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "Japan",
-    "Image": ""
+    "Image": "",
+    "forecastPoint": {
+      "lat": 36.714367,
+      "lon": 138.4891784,
+      "elevationFt": 4967,
+      "label": "mid-mountain",
+      "source": "OpenStreetMap way 309503828 (\u4e38\u6c60\u7b2c1\u30c8\u30ea\u30d7\u30eb, Maruike 1st Triple, chair_lift); DEM open-meteo https://api.open-meteo.com/v1/elevation?latitude=36.714367&longitude=138.4891784"
+    }
   },
   {
-    "_id": { "$oid": "67c8a101000000000000000c" },
+    "_id": {
+      "$oid": "67c8a101000000000000000c"
+    },
     "resortName": "Myoko Kogen (Akakura)",
     "State": "Niigata",
     "City": "Myoko",
@@ -189,10 +290,19 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "Japan",
-    "Image": ""
+    "Image": "",
+    "forecastPoint": {
+      "lat": 36.899463,
+      "lon": 138.1671332,
+      "elevationFt": 3031,
+      "label": "mid-mountain",
+      "source": "OpenStreetMap way 455394424 (unnamed chair_lift, chair_lift); DEM open-meteo https://api.open-meteo.com/v1/elevation?latitude=36.899463&longitude=138.1671332"
+    }
   },
   {
-    "_id": { "$oid": "67c8a101000000000000000d" },
+    "_id": {
+      "$oid": "67c8a101000000000000000d"
+    },
     "resortName": "Myoko Suginohara",
     "State": "Niigata",
     "City": "Myoko",
@@ -205,10 +315,19 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "Japan",
-    "Image": ""
+    "Image": "",
+    "forecastPoint": {
+      "lat": 36.8626949,
+      "lon": 138.1281609,
+      "elevationFt": 4390,
+      "label": "mid-mountain",
+      "source": "OpenStreetMap way 455516963 (\u4e09\u7530\u539f\u7b2c2\u9ad8\u901f\u30ea\u30d5\u30c8, chair_lift); DEM open-meteo https://api.open-meteo.com/v1/elevation?latitude=36.8626949&longitude=138.1281609"
+    }
   },
   {
-    "_id": { "$oid": "67c8a101000000000000000e" },
+    "_id": {
+      "$oid": "67c8a101000000000000000e"
+    },
     "resortName": "Lotte Arai Resort",
     "State": "Niigata",
     "City": "Myoko",
@@ -221,10 +340,19 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "Japan",
-    "Image": ""
+    "Image": "",
+    "forecastPoint": {
+      "lat": 36.9897514,
+      "lon": 138.1535064,
+      "elevationFt": 2644,
+      "label": "mid-mountain",
+      "source": "OpenStreetMap way 554316915 (\u5c0f\u6bdb\u7121\u30ea\u30d5\u30c8, Kokenashi Lift, chair_lift); DEM open-meteo https://api.open-meteo.com/v1/elevation?latitude=36.9897514&longitude=138.1535064"
+    }
   },
   {
-    "_id": { "$oid": "67c8a101000000000000000f" },
+    "_id": {
+      "$oid": "67c8a101000000000000000f"
+    },
     "resortName": "Madarao Mountain Resort",
     "State": "Nagano",
     "City": "Iiyama",
@@ -237,10 +365,19 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "Japan",
-    "Image": ""
+    "Image": "",
+    "forecastPoint": {
+      "lat": 36.8441024,
+      "lon": 138.2793077,
+      "elevationFt": 3763,
+      "label": "mid-mountain",
+      "source": "OpenStreetMap way 993979149 (Super Quad, chair_lift); DEM open-meteo https://api.open-meteo.com/v1/elevation?latitude=36.8441024&longitude=138.2793077"
+    }
   },
   {
-    "_id": { "$oid": "67c8a1010000000000000010" },
+    "_id": {
+      "$oid": "67c8a1010000000000000010"
+    },
     "resortName": "Appi Kogen",
     "State": "Iwate",
     "City": "Hachimantai",
@@ -253,10 +390,19 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "Japan",
-    "Image": ""
+    "Image": "",
+    "forecastPoint": {
+      "lat": 39.9870262,
+      "lon": 140.9622026,
+      "elevationFt": 2969,
+      "label": "mid-mountain",
+      "source": "OpenStreetMap way 261598043 (\u30bb\u30f3\u30c8\u30e9\u30eb\u7b2c3\u30ea\u30d5\u30c8, Central Third Lift, chair_lift); DEM open-meteo https://api.open-meteo.com/v1/elevation?latitude=39.9870262&longitude=140.9622026"
+    }
   },
   {
-    "_id": { "$oid": "67c8a1010000000000000011" },
+    "_id": {
+      "$oid": "67c8a1010000000000000011"
+    },
     "resortName": "Zao Onsen",
     "State": "Yamagata",
     "City": "Yamagata",
@@ -269,10 +415,19 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "Japan",
-    "Image": ""
+    "Image": "",
+    "forecastPoint": {
+      "lat": 38.1719485,
+      "lon": 140.418297,
+      "elevationFt": 4075,
+      "label": "mid-mountain",
+      "source": "OpenStreetMap way 310636837 (\u30c0\u30a4\u30e4\u30e2\u30f3\u30c9\u7b2c\uff11\u30da\u30a2, chair_lift); DEM open-meteo https://api.open-meteo.com/v1/elevation?latitude=38.1719485&longitude=140.418297"
+    }
   },
   {
-    "_id": { "$oid": "67c8a1010000000000000012" },
+    "_id": {
+      "$oid": "67c8a1010000000000000012"
+    },
     "resortName": "Naeba Ski Resort",
     "State": "Niigata",
     "City": "Yuzawa",
@@ -285,10 +440,19 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "Japan",
-    "Image": ""
+    "Image": "",
+    "forecastPoint": {
+      "lat": 36.7890246,
+      "lon": 138.7709085,
+      "elevationFt": 4439,
+      "label": "mid-mountain",
+      "source": "OpenStreetMap way 391863929 (\u30d7\u30ea\u30f3\u30b9\u7b2c2\u30b4\u30f3\u30c9\u30e9, Prince Gondola No. 2, gondola); DEM open-meteo https://api.open-meteo.com/v1/elevation?latitude=36.7890246&longitude=138.7709085"
+    }
   },
   {
-    "_id": { "$oid": "67c8a1010000000000000013" },
+    "_id": {
+      "$oid": "67c8a1010000000000000013"
+    },
     "resortName": "Kagura Ski Resort",
     "State": "Niigata",
     "City": "Yuzawa",
@@ -301,6 +465,13 @@
     "Mountain Collective": false,
     "Indy": false,
     "Country": "Japan",
-    "Image": ""
+    "Image": "",
+    "forecastPoint": {
+      "lat": 36.8671009,
+      "lon": 138.7282348,
+      "elevationFt": 4656,
+      "label": "mid-mountain",
+      "source": "OpenStreetMap way 92592834 (\u304b\u3050\u3089\u7b2c1\u9ad8\u901f\u30ea\u30d5\u30c8, chair_lift); DEM open-meteo https://api.open-meteo.com/v1/elevation?latitude=36.8671009&longitude=138.7282348"
+    }
   }
 ]
