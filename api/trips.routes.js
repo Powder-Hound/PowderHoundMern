@@ -1,5 +1,5 @@
 import express from 'express';
-import { body, header, matchedData, validationResult } from 'express-validator';
+import { body, checkExact, header, matchedData, validationResult } from 'express-validator';
 import { catalog, resortSummary, passSources } from '../data/trips/resorts.v1.js';
 import { preferences } from '../data/trips/rules.v1.js';
 import { clientIp } from '../utils/clientIp.js';
@@ -9,6 +9,8 @@ import { assertNoLiveDuffelToken, isSyntheticGuest, MockDuffelStaysAdapter,
 import { publicLodgingLinks } from '../services/trips/lodging.js';
 import { readLodgingRows } from '../models/tripLodgingLink.model.js';
 import { planTrip } from '../services/trips/planner.js';
+import { chaseStormStore } from '../models/chaseStorm.model.js';
+import { ALERT_REF_PATTERN, STORM_REVISION_PATTERN, resolveStormContext } from '../services/trips/chase/stormContext.js';
 
 const slugs = catalog.map(({ slug }) => slug);
 const shortString = (path, max) => body(path).isString().bail().trim().isLength({ min: 1, max });
@@ -43,6 +45,12 @@ const planRules = [
   body('wants').optional().isArray({ max: preferences.wants.length }),
   oneOf('wants.*', preferences.wants),
 ];
+
+const chaseContextRules = checkExact([
+  shortString('alertRef', 64).optional().bail().matches(ALERT_REF_PATTERN),
+  shortString('expectedRevision', 64).optional().bail().matches(STORM_REVISION_PATTERN),
+  oneOf('resortSlug', slugs).optional(),
+], { locations: ['body'] });
 
 const searchRules = [
   oneOf('resortSlug', slugs),
@@ -109,7 +117,7 @@ function createTripLimiter(now) {
   };
 }
 
-export function mountTripPlanner(app, env, { now = Date.now, loadLodging = readLodgingRows } = {}) {
+export function mountTripPlanner(app, env, { now = Date.now, loadLodging = readLodgingRows, stormStore = chaseStormStore } = {}) {
   assertNoLiveDuffelToken(env);
   if (env.TRIP_PLANNER_ENABLED !== 'true') return;
 
@@ -139,6 +147,16 @@ export function mountTripPlanner(app, env, { now = Date.now, loadLodging = readL
       staySearchAvailable: mode === 'mock',
     }),
   })));
+
+  if (env.CHASE_ENGINE_ENABLED === 'true') {
+    router.post('/chase/context', validated([chaseContextRules], async (req, res) => {
+      if (!req.body || Array.isArray(req.body) || typeof req.body !== 'object') {
+        return res.status(400).json({ error: 'invalid_input', fields: ['body'] });
+      }
+      const { alertRef, expectedRevision, resortSlug } = matchedData(req);
+      return res.json(await resolveStormContext(alertRef, { expectedRevision, resortSlug }, { store: stormStore, now }));
+    }));
+  }
 
   if (adapter) {
     router.post('/stays/search', validated(searchRules, (req, res) => {
