@@ -3,9 +3,10 @@ import { User } from "../models/users.model.js";
 import argon2 from "argon2";
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
-import { digitsPhone } from "../utils/phone.js";
+import { digitsPhone, e164Phone } from "../utils/phone.js";
 import { applyEmailPreferenceFields, normalizeEmail } from "../utils/email.js";
 import { queueKitSync } from "../services/kitSync.js";
+import { SmsSuppression } from "../models/smsSuppression.model.js";
 import { applySignupAttribution } from "../utils/kitProfile.js";
 dotenv.config();
 
@@ -389,7 +390,43 @@ export const deleteUser = async (req, res) => {
 
   try {
     if (req.permissions === "admin" || req.userID === id) {
+      // Preserve opt-outs recorded before the independent suppression list existed.
+      const previousUser = await User.findById(id);
+      {
+        const phone = previousUser?.phoneNumber;
+        if (previousUser?.smsOptOut?.status === "out") {
+          const normalized = e164Phone(phone);
+          if (normalized) {
+            await SmsSuppression.updateOne(
+              { _id: normalized },
+              { $setOnInsert: {
+                smsOptedOutAt: previousUser.smsOptOut.at || new Date(),
+                smsOptOutSource: previousUser.smsOptOut.keyword === "TWILIO_21610" ? "twilio_21610" : "twilio_webhook",
+                smsOptOutKeyword: previousUser.smsOptOut.keyword,
+              } },
+              { upsert: true }
+            );
+          }
+        }
+      }
       const deletedUser = await User.findByIdAndDelete(id);
+      {
+        const phone = deletedUser?.phoneNumber;
+        if (deletedUser?.smsOptOut?.status === "out") {
+          const normalized = e164Phone(phone);
+          if (normalized) {
+            await SmsSuppression.updateOne(
+              { _id: normalized },
+              { $setOnInsert: {
+                smsOptedOutAt: deletedUser.smsOptOut.at || new Date(),
+                smsOptOutSource: deletedUser.smsOptOut.keyword === "TWILIO_21610" ? "twilio_21610" : "twilio_webhook",
+                smsOptOutKeyword: deletedUser.smsOptOut.keyword,
+              } },
+              { upsert: true }
+            );
+          }
+        }
+      }
       if (!deletedUser) {
         return res
           .status(404)

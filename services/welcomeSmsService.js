@@ -59,7 +59,10 @@ export async function clearTimestampClaim(UserModel, userId, field, claimedAt) {
 }
 
 export async function recordUnsubscribed(UserModel, userId, at) {
-  return UserModel.updateOne({ _id: userId }, smsUnsubscribedUpdate(at));
+  return UserModel.updateOne(
+    { _id: userId, "smsOptOut.status": { $ne: "out" } },
+    smsUnsubscribedUpdate(at)
+  );
 }
 
 /**
@@ -80,6 +83,9 @@ export async function sendClaimedSms({
 }) {
   try {
     const result = await send(to, body, mediaUrl ? { mediaUrl } : {});
+    if (result?.skipped) {
+      return { ok: false, unsubscribed: true, skipped: true, result };
+    }
     return { ok: true, result };
   } catch (error) {
     if (isRateLimitError(error)) {

@@ -157,3 +157,7 @@ node scripts/welcomeSmsCatchup.js --wave=1 --live
 node scripts/welcomeSmsCatchup.js --wave=2 --live
 node scripts/welcomeSmsCatchup.js --audience=zero-resorts --live --batch-size 25
 ```
+
+## Persistent SMS suppression and crew forwarding
+
+See [SMS consent](docs/sms-opt-out.md). Storm emails and texts also support crew forwarding. Storm texts keep their existing STOP line and segment limits.

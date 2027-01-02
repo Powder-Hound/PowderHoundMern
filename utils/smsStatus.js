@@ -1,4 +1,5 @@
-import { inboundRequestUrl } from "./smsInbound.js";
+import { inboundRequestUrl, consentPhoneQuery, isNumericSmsPhone } from "./smsInbound.js";
+import { persistPhoneOptOut } from "./smsConsent.js";
 import {
   TWILIO_UNSUBSCRIBED_ERROR,
   smsUnsubscribedUpdate,
@@ -30,6 +31,7 @@ export function createSmsStatusHandler({
   updateUsers,
   authToken,
   validateRequest,
+  blocks,
   now = () => new Date(),
 }) {
   return async function smsStatus(req, res) {
@@ -51,10 +53,20 @@ export function createSmsStatusHandler({
 
     if (statusCallbackErrorCode(params) === TWILIO_UNSUBSCRIBED_ERROR) {
       try {
-        const query = userPhoneQuery(params.To);
-        const matches = await findUsers(query);
-        if (matches?.length) {
-          await updateUsers(query, smsUnsubscribedUpdate(now()));
+        const persistent = Boolean(blocks && isNumericSmsPhone(params.To));
+        const query = persistent ? consentPhoneQuery(params.To) : userPhoneQuery(params.To);
+        const at = now();
+        if (persistent) {
+          await persistPhoneOptOut(blocks, params.To, { at, carrier: true });
+          await updateUsers(
+            { ...query, "smsOptOut.status": { $ne: "out" } },
+            smsUnsubscribedUpdate(at)
+          );
+        } else {
+          const matches = await findUsers(query);
+          if (matches?.length) {
+            await updateUsers(query, smsUnsubscribedUpdate(at));
+          }
         }
       } catch {
         console.error("SMS status callback 21610 update failed");

@@ -11,13 +11,14 @@ if (!process.env.SENDGRID_API_KEY) {
 
 sgMail.setApiKey(process.env.SENDGRID_API_KEY);
 
-export const sendEmail = async (to, subject, message) => {
+export const sendEmail = async (to, subject, message, html) => {
   try {
     const response = await sgMail.send({
       to,
       from: process.env.SENDGRID_SENDER_EMAIL,
       subject,
       text: message,
+      ...(html ? { html } : {}),
     });
     console.log(`📧 Email sent to ${to}:`, response);
     return response;

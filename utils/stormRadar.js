@@ -1,3 +1,7 @@
+// Public forecast IDs and aliases from PowAlertClient's FORECAST_RESORTS and RESORT_PAIRS.
+import crewSlugs from "../data/crewSlugs.json" with { type: "json" };
+import { buildCompactSmsCrewUrl, buildEmailCrewBlock, escapeHtml } from "./crewForward.js";
+
 /**
  * Storm grouping and the morning send rule for PowAlert.
  *
@@ -527,7 +531,7 @@ function smsFooter({ oneHill, url, phrase, hidden }) {
   return url;
 }
 
-function renderSmsCandidate(shown, hidden, oneHill, stick, flag) {
+function renderSmsCandidate(shown, hidden, oneHill, stick, flag, crewUrl) {
   const labels = flag.shorten ? shortenResortLabels(shown.map((row) => row.storm)) : null;
   const newLines = [];
   const otherLines = [];
@@ -550,7 +554,7 @@ function renderSmsCandidate(shown, hidden, oneHill, stick, flag) {
     parts.push(["Other PowAlerts You're Monitoring", ...otherLines].join("\n"));
   }
   const body = parts.join("\n");
-  const url = oneHill ? forecastUrlForResort(shown[0]?.storm?.resortId) : FORECAST_HUB_URL;
+  const url = crewUrl || (oneHill ? forecastUrlForResort(shown[0]?.storm?.resortId) : FORECAST_HUB_URL);
   const footer = smsFooter({ oneHill, url, phrase: flag.phrase, hidden });
   const withFooter = body ? `${body}\n${footer}` : footer;
   return `${withFooter}\n${SMS_OPT_OUT_LINE}`;
@@ -566,13 +570,13 @@ function truncateLabel(name, maxLen) {
  * Last-resort one-hill fit: keep the STOP line, URL, and storm facts,
  * and cut a still-too-long resort label so the body stays in 160 GSM-7.
  */
-function renderTruncatedOneHill(shown, stick, budget) {
+function renderTruncatedOneHill(shown, stick, budget, crewUrl) {
   const flag = { phrase: false, lead: false, weekday: false, shorten: true };
   const storm = shown[0]?.storm;
   const original = String(storm?.resortName ?? "");
   let low = 1;
   let high = original.length;
-  let best = renderSmsCandidate(shown, 0, true, stick, flag);
+  let best = renderSmsCandidate(shown, 0, true, stick, flag, crewUrl);
   while (low <= high) {
     const mid = Math.floor((low + high) / 2);
     const candidate = renderSmsCandidate(
@@ -583,7 +587,8 @@ function renderTruncatedOneHill(shown, stick, budget) {
       0,
       true,
       stick,
-      { ...flag, shorten: false }
+      { ...flag, shorten: false },
+      crewUrl
     );
     if (estimateSmsSegments(candidate).characters <= budget) {
       best = candidate;
@@ -595,7 +600,40 @@ function renderTruncatedOneHill(shown, stick, budget) {
   return best;
 }
 
-function renderStormSms(triggered, monitoring, stick) {
+function renderStormSms(triggered, monitoring, stick, crewUrl) {
+  if (!crewUrl) return renderStormSmsCandidateSet(triggered, monitoring, stick);
+  const tagged = [
+    ...triggered.map((storm) => ({ storm, section: "new" })),
+    ...monitoring.map((storm) => ({ storm, section: "other" })),
+  ];
+  if (!tagged.length) return "";
+  const oneHill = triggered.length === 1 && monitoring.length === 0;
+  const shown = tagged.slice(0, SMS_RESORT_CAP);
+  const hidden = tagged.length - shown.length;
+  const legacy = renderCapped(triggered, monitoring, SMS_RESORT_CAP, legacySmsLine, true);
+  const budget = stormSmsBudget(legacy, { oneHill });
+  const original = renderStormSmsCandidateSet(triggered, monitoring, stick);
+
+  // Preserve the details chosen by main. Replace only its forecast URL.
+  for (const flag of SMS_DETAIL_FLAGS) {
+    if (renderSmsCandidate(shown, hidden, oneHill, stick, flag) === original) {
+      const tracked = renderSmsCandidate(shown, hidden, oneHill, stick, flag, crewUrl);
+      const estimate = estimateSmsSegments(tracked);
+      if (estimate.encoding === "gsm7" && estimate.characters <= budget) return tracked;
+      if (!oneHill) return original;
+    }
+  }
+  if (oneHill) {
+    const tracked = renderStormSmsCandidateSet(triggered, monitoring, stick, crewUrl);
+    const estimate = estimateSmsSegments(tracked);
+    const current = estimateSmsSegments(original);
+    if (estimate.encoding === "gsm7" && estimate.characters <= budget
+        && estimate.characters <= current.characters) return tracked;
+  }
+  return original;
+}
+
+function renderStormSmsCandidateSet(triggered, monitoring, stick, crewUrl) {
   const oneHill = triggered.length === 1 && monitoring.length === 0;
   const tagged = [
     ...triggered.map((storm) => ({ storm, section: "new" })),
@@ -607,12 +645,12 @@ function renderStormSms(triggered, monitoring, stick) {
   const legacy = renderCapped(triggered, monitoring, SMS_RESORT_CAP, legacySmsLine, true);
   const budget = stormSmsBudget(legacy, { oneHill });
   const candidates = SMS_DETAIL_FLAGS.map((flag) =>
-    renderSmsCandidate(shown, hidden, oneHill, stick, flag)
+    renderSmsCandidate(shown, hidden, oneHill, stick, flag, crewUrl)
   );
   const picked = pickSmsWithinBudget(candidates, budget);
   if (!oneHill) return picked;
   if (estimateSmsSegments(picked).characters <= budget) return picked;
-  return renderTruncatedOneHill(shown, stick, budget);
+  return renderTruncatedOneHill(shown, stick, budget, crewUrl);
 }
 
 export function formatStormEmailLine(storm) {
@@ -678,9 +716,30 @@ export function buildStormMessages({
     emailBlocks.push("", `Open -> ${DASHBOARD_URL}`);
   }
 
+  const lead = rankedTriggered[0] || rankedMonitoring[0];
+  const slug = lead?.slug || crewSlugs[lead?.resortId];
+  const sms = renderStormSms(
+    rankedTriggered, rankedMonitoring, stick,
+    slug ? buildCompactSmsCrewUrl(slug) : undefined
+  );
+  let email = emailBlocks.join("\n");
+  let emailHtml;
+  if (slug) {
+    const resortName = lead.resortName;
+    const block = buildEmailCrewBlock({
+      resortName, slug, peakIn: roundInches(lead.peakInches),
+      windowText: formatStormDate(lead.start, lead.end),
+    });
+    const details = escapeHtml(emailBlocks.slice(0, -2).join("\n")).replaceAll("\n", "<br>");
+    emailHtml = `<div style="color:#102944">${details}<p><a href="${DASHBOARD_URL}">Open dashboard</a></p></div>${block.html}`;
+    email += `\n\n${block.text}`;
+
+  }
+
   return {
-    sms: renderStormSms(rankedTriggered, rankedMonitoring, stick),
-    email: emailBlocks.join("\n"),
+    sms,
+    email,
+    emailHtml,
     pushTitle: rankedTriggered.length ? "New PowAlerts!" : "",
     pushBody: renderCapped(rankedTriggered, rankedMonitoring, PUSH_RESORT_CAP, pushLine, true),
   };

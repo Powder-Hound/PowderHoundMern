@@ -649,12 +649,12 @@ describe("logged storm texts E1-E5", () => {
       [
         "New PowAlerts!",
         'Winter Park Resort 15" Tue Dec 22, 7 days out. Over your 12" stick.',
-        "https://powalert.com/forecast/winter-park",
+        "https://powalert.com/go?crew=winter-park",
         SMS_OPT_OUT_LINE,
       ].join("\n")
     );
     assert.equal(estimate.segments, 1);
-    assert.equal(estimate.characters, 146);
+    assert.equal(estimate.characters, 145);
     assert.equal(sms.includes("Send to your ski crew:"), false);
   });
 
@@ -744,12 +744,12 @@ describe("logged storm texts E1-E5", () => {
         "Other PowAlerts You're Monitoring",
         'Alta Ski Area 18" Mon Dec 21-22 (6d)',
         "+3 more. Send to your ski crew:",
-        "https://powalert.com/forecast",
+        "https://powalert.com/go?crew=aspen-snowmass",
         SMS_OPT_OUT_LINE,
       ].join("\n")
     );
     assert.equal(estimate.segments, 2);
-    assert.equal(estimate.characters, 259);
+    assert.equal(estimate.characters, 273);
     assert.equal(sms.includes("Hidden"), false);
   });
 
@@ -803,12 +803,12 @@ describe("logged storm texts E1-E5", () => {
         'Fernie Alpine Resort 14" Sat Dec 26 (11d)',
         'Whitefish Mountain Resort 14" Sat Dec 26 (11d)',
         "+12 more. Send to your ski crew:",
-        "https://powalert.com/forecast",
+        "https://powalert.com/go?crew=grand-targhee",
         SMS_OPT_OUT_LINE,
       ].join("\n")
     );
     assert.equal(estimate.segments, 2);
-    assert.equal(estimate.characters, 276);
+    assert.equal(estimate.characters, 289);
   });
 
   it("E5 marks the same hill today and 10 days out, today Sat 12 Dec 2026", () => {
@@ -836,12 +836,12 @@ describe("logged storm texts E1-E5", () => {
         'Steamboat 13" Tue Dec 22 (10d)',
         "Other PowAlerts You're Monitoring",
         'Steamboat 13" today',
-        "https://powalert.com/forecast",
+        "https://powalert.com/go?crew=steamboat",
         SMS_OPT_OUT_LINE,
       ].join("\n")
     );
     assert.equal(estimate.segments, 1);
-    assert.equal(estimate.characters, 151);
+    assert.equal(estimate.characters, 160);
     assert.equal(sms.includes("Send to your ski crew:"), false);
   });
 });
@@ -870,7 +870,7 @@ describe("one-hill reasons and name shortening", () => {
       [
         "New PowAlerts!",
         'Winter Park Resort 15" Wed Dec 16, tomorrow. Over your 12" stick.',
-        "https://powalert.com/forecast/winter-park",
+        "https://powalert.com/go?crew=winter-park",
         SMS_OPT_OUT_LINE,
       ].join("\n")
     );
