@@ -57,6 +57,20 @@ It reads `MONGODB_URI`, updates the raw `users` collection, and logs how many us
 
 `npm run stats:users` (`scripts/user-stats.js`) prints the same JSON. It reads `MONGODB_URI` and does not use `STATS_READ_TOKEN`, so it can be run once in a Render shell. It only runs `countDocuments`.
 
+## Japan resorts
+
+`data/japanResorts.json` is the Japan catalog. `scripts/seedJapanResorts.js` is dry-run by default. It upserts by stable `_id`, then by `resortName` + `Country: "Japan"`. Existing United States and Canada rows are left untouched.
+
+```
+node scripts/seedJapanResorts.js
+```
+
+`--write` performs the upserts. Do not run it against production until that write is approved.
+
+```
+node scripts/seedJapanResorts.js --write
+```
+
 ## Mid-mountain forecast points
 
 Forty resorts store an optional `forecastPoint` (`lat`, `lon`, `elevationFt`, `label`, `source`). Daily Visual Crossing ingest uses that coordinate when lat and lon are set, and otherwise keeps querying `Latitude`/`Longitude`. Base coordinates are not moved.

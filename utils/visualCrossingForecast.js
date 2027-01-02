@@ -25,7 +25,48 @@ export const VISUAL_CROSSING_ELEMENTS = [
   "conditions",
 ].join(",");
 
-export function visualCrossingDateWindow(now = new Date()) {
+/**
+ * Japan ski latitudes/longitudes. Visual Crossing Timeline dates are
+ * interpreted in the location timezone, so the request window has to be
+ * the resort's local calendar, not the server clock.
+ */
+export function timezoneForCoordinates(lat, lon) {
+  const latitude = Number(lat);
+  const longitude = Number(lon);
+  if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) return null;
+  if (
+    latitude >= 24 &&
+    latitude <= 46.5 &&
+    longitude >= 122 &&
+    longitude <= 146
+  ) {
+    return "Asia/Tokyo";
+  }
+  return null;
+}
+
+export function calendarDateInTimeZone(now, timeZone) {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(now);
+}
+
+export function addCalendarDays(ymd, days) {
+  const [year, month, day] = String(ymd).split("-").map(Number);
+  return new Date(Date.UTC(year, month - 1, day + days)).toISOString().slice(0, 10);
+}
+
+export function visualCrossingDateWindow(now = new Date(), timeZone = null) {
+  if (timeZone) {
+    const today = calendarDateInTimeZone(now, timeZone);
+    return {
+      startDate: addCalendarDays(today, -1),
+      endDate: addCalendarDays(today, 14),
+    };
+  }
   const startDate = new Date(now);
   startDate.setDate(now.getDate() - 1);
   const endDate = new Date(now);
