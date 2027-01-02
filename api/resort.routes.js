@@ -74,7 +74,7 @@ resortRouter.get("/find", verifyToken, findResort);
  *     summary: Public harvest list for signup chips
  *     responses:
  *       200:
- *         description: Harvest resorts retrieved successfully
+ *         description: Harvest resorts retrieved successfully. Each resort includes forecastElevationFt and forecastPointLabel.
  */
 resortRouter.get("/harvest", getHarvestResorts);
 
@@ -86,7 +86,7 @@ resortRouter.get("/harvest", getHarvestResorts);
  *     summary: Get a list of resorts
  *     responses:
  *       200:
- *         description: List retrieved successfully
+ *         description: List retrieved successfully. Each resort includes forecastElevationFt and forecastPointLabel.
  *       404:
  *         description: No resorts found
  */
@@ -100,7 +100,7 @@ resortRouter.get("/list", verifyToken, findListOfResorts);
  *     summary: Get all resorts
  *     responses:
  *       200:
- *         description: Resorts retrieved successfully
+ *         description: Resorts retrieved successfully. Each resort includes forecastElevationFt and forecastPointLabel for the coordinate used by the forecast.
  *       404:
  *         description: No resorts found
  */
@@ -121,7 +121,7 @@ resortRouter.get("/", verifyToken, getAllResorts);
  *         description: Resort ID
  *     responses:
  *       200:
- *         description: Resort details retrieved
+ *         description: Resort details retrieved, including forecastElevationFt and forecastPointLabel.
  *       404:
  *         description: Resort not found
  */

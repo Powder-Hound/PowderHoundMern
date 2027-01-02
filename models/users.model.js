@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 import { looseAttribution } from "../utils/kitProfile.js";
+import { DEFAULT_STICK_INCHES } from "../utils/stormRadar.js";
 
 const attributionPath = () => ({
   type: String,
@@ -111,6 +112,23 @@ const userSchema = new mongoose.Schema(
         default: false,
       },
     },
+    // Welcome MMS / 0-resort nudge / catch-up card. Null until Twilio accepts.
+    // Absent on older rows, which keeps them unchanged.
+    welcome_vcard_sent_at: {
+      type: Date,
+      required: false,
+      default: null,
+    },
+    zero_resort_nudge_sent_at: {
+      type: Date,
+      required: false,
+      default: null,
+    },
+    contact_card_sent_at: {
+      type: Date,
+      required: false,
+      default: null,
+    },
     // Inbound SMS STOP/START. Absent on older rows, which keeps them unchanged.
     smsOptOut: {
       type: new mongoose.Schema(
@@ -170,7 +188,7 @@ const userSchema = new mongoose.Schema(
       snowboarding: { type: Boolean, default: false },
     },
     alertThreshold: {
-      preferredResorts: { type: Number, default: 12 },
+      preferredResorts: { type: Number, default: DEFAULT_STICK_INCHES },
       anyResort: { type: Number, default: 18 },
       snowfallPeriod: {
         type: Number,
