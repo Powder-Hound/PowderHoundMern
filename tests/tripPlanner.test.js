@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { buildChasePlan } from '../services/trips/chase/plan.js';
+import { publishStormContext } from '../services/trips/chase/stormContext.js';
 import { memoryHttp } from './helpers/memoryHttp.js';
 import { after, test } from 'node:test';
 import express from 'express';
@@ -320,4 +323,147 @@ test('Chase route validates its body and delegates only valid lookups to the inj
   assert.equal(reply.headers.get('cache-control'), 'no-store');
   assert.deepEqual(reply.body, { status: 'fallback' });
   assert.match(lookups[0], /^[a-f0-9]{64}$/);
+});
+
+const chaseNow = () => Date.parse('2027-01-14T22:00:00Z');
+const chaseAt = new Date(chaseNow()).toISOString();
+const chaseFly = {
+  ...drive, endDate: '2027-01-17', origin: { type: 'fly', airport: 'JFK' }, lodgingStyle: 'walk-to-lift',
+  chase: { schemaVersion: 1, alertRef: 'synthetic_fixture_alert_ref' },
+};
+const chaseContext = {
+  resortSlug: 'snowbird', stormRevision: '1'.repeat(64), timezone: 'America/Denver',
+  targetDates: { start: '2027-01-15', end: '2027-01-17', peak: '2027-01-17' },
+  forecastIssuedAt: chaseAt, forecastCheckedAt: chaseAt, freshness: 'fresh',
+};
+const buildChase = (request = chaseFly, options) =>
+  buildChasePlan(request, chaseContext, { generatedAt: chaseAt, ...options });
+
+test('Phase 1 flight fixture matches exactly without the Chase namespace', async () => {
+  const expected = JSON.parse(await readFile(new URL('./fixtures/trip-plan-legacy.json', import.meta.url)));
+  const request = { ...chaseFly };
+  delete request.chase;
+  Object.assign(request, { stormDate: '2027-01-15', wants: ['rentals'],
+    party: [...drive.party, { ...drive.party[0], ability: 'advanced' }] });
+  assert.deepEqual(planTrip(request, { generatedAt, fixture: true, staySearchAvailable: true }), expected.plan);
+  const on = serve({ ...enabled, CHASE_ENGINE_ENABLED: 'true', DUFFEL_MODE: 'mock' },
+    { now: () => Date.parse(generatedAt), loadLodging: () => [] });
+  assert.deepEqual((await on('/plan', request)).body, { plan: { ...expected.plan, fixture: false } });
+});
+
+test('Chase is opt-in and validates private pass inputs before resolving storms', async () => {
+  const off = serve(enabled, { loadLodging: () => [] });
+  assert.equal((await off('/plan', chaseFly)).status, 404);
+  const on = serve({ ...enabled, CHASE_ENGINE_ENABLED: 'true' }, {
+    stormStore: { findByDigest: () => assert.fail('invalid requests must not look up a storm') },
+  });
+  for (const chase of [null, {}, { ...chaseFly.chase, person: 'private' },
+    { ...chaseFly.chase, passProducts: [{ slot: 1, family: 'ikon', variant: 'base', season: '2026-27' }] }]) {
+    assert.equal((await on('/plan', { ...chaseFly, chase })).status, 400);
+  }
+});
+
+test('Chase resolves the resort and revision and keeps lodging approvals out of the plan', async () => {
+  let row;
+  const stormStore = { upsert: (next) => { row = next; return true; },
+    findByDigest: (digest) => digest === row.refDigest ? row : null, findLatest: () => row };
+  const published = await publishStormContext({
+    stormStart: '2027-01-15', stormEnd: '2027-01-17', peakDate: '2027-01-17', peakInches: 9, totalInches: 12,
+  }, { resortSlug: 'snowbird', forecastIssuedAt: chaseAt, forecastCheckedAt: chaseAt,
+    forecastDays: [{ targetDate: '2027-01-15', windKph: 21, gustKph: 40, windDir: 270 }] },
+  { store: stormStore, now: chaseNow });
+  const on = serve({ ...enabled, CHASE_ENGINE_ENABLED: 'true', LODGING_LINKS_LIVE: 'true' }, {
+    stormStore, now: chaseNow, loadLodging: () => assert.fail('Chase must not load lodging approvals'),
+  });
+  const noProducts = await on('/plan', { ...chaseFly, chase: { schemaVersion: 1, alertRef: published.alertRef } });
+  assert.equal(noProducts.status, 200);
+  const request = { ...chaseFly, chase: { ...chaseFly.chase, alertRef: published.alertRef,
+    passProducts: [{ slot: 0, family: 'ikon', variant: 'base', season: '2026-27' }] } };
+  const response = await on('/plan', request);
+  assert.equal(response.status, 200);
+  assert.equal(response.body.plan.chase.stormRevision, published.stormRevision);
+  assert.equal(response.body.plan.chase.terrainCalls[0].dailyWind.windKph, 21);
+  assert.equal(response.body.plan.chase.passMatches[0].status, 'check');
+  assert.ok(!JSON.stringify(response.body).includes(published.alertRef));
+  const changed = await on('/plan', { ...request, chase: { ...request.chase, expectedRevision: '0'.repeat(64) } });
+  assert.deepEqual(changed.body, { error: 'storm_revised', chase: {
+    stormRevision: published.stormRevision, refresh: '/api/trips/chase/context',
+  } });
+  assert.equal(changed.status, 409);
+  assert.equal((await on('/plan', { ...request, resortSlug: 'alta' })).status, 404);
+});
+
+test('Chase shifts dates within explicit flexibility and keeps user storm-date edits', () => {
+  const shifted = buildChase({ ...chaseFly, flexDays: 1 });
+  assert.equal(shifted.chase.dates.shifted, true);
+  assert.equal(shifted.chase.flightWindows[0].outboundDate, '2027-01-15');
+  assert.equal(shifted.chase.flightWindows[0].returnDate, '2027-01-18');
+  const edited = buildChase({ ...chaseFly, stormDate: '2027-01-15', flexDays: 1 });
+  assert.equal(edited.chase.dates.shifted, false);
+  assert.equal(edited.chase.dates.stormDateSource, 'request');
+  assert.equal(buildChase().chase.dates.shifted, false);
+});
+
+test('Chase suppresses unpaid search URLs and omits actions in replay or for unknown airports', () => {
+  const live = buildChase();
+  assert.equal(live.chase.flightWindows[0].status, 'searchOnly');
+  assert.equal(live.chase.flightWindows[0].actions.length, 2);
+  assert.ok(live.chase.flightWindows[0].actions.every((action) =>
+    !action.compensated && action.status === 'unavailable' && !action.url));
+  assert.ok(!live.travel.links.some(({ kind }) => kind === 'flight'));
+  for (const plan of [buildChase(chaseFly, { fixture: true }),
+    buildChase({ ...chaseFly, origin: { type: 'fly', airport: 'ZZZ' } }),
+    buildChase({ ...chaseFly, origin: { type: 'fly' } })]) {
+    assert.equal(plan.chase.flightWindows[0].actions.length, 0);
+    assert.ok(!plan.travel.links.some(({ kind }) => kind === 'flight'));
+  }
+  assert.equal(buildChase({ ...chaseFly, origin: { type: 'fly', airport: 'ZZZ' } }).chase.flightWindows[0].status, 'check');
+});
+
+const chaseFact = (id, value) => ({
+  id, value, verified: true, verifiedAt: chaseAt, sourceUrl: 'https://example.test/evidence',
+  startDate: '2027-01-01', endDate: '2027-01-31',
+});
+
+test('Chase accounts for blackout dates and shared pass usage per slot and ski day', () => {
+  const product = { family: 'ikon', variant: 'base', season: '2026-27', slot: 0, usedDays: 4 };
+  const rule = { ...chaseFact('base-pass', {
+    family: 'ikon', variant: 'base', included: true, reservationRequired: false,
+    blackoutDates: ['2027-01-15'], sharedLimit: 5, resortLimit: null,
+  }), season: '2026-27' };
+  const request = { ...chaseFly, endDate: '2027-01-18', chase: { ...chaseFly.chase, passProducts: [product] } };
+  const result = buildChase(request, { evidence: { passRules: [rule] } }).chase.passMatches;
+  assert.deepEqual(result.map(({ status }) => status), ['uncovered', 'covered', 'uncovered']);
+  assert.equal(result[0].restriction, 'blackout');
+  assert.deepEqual(result[2].sharedDays, { remaining: 0 });
+  const noUsage = { ...request, chase: { ...request.chase, passProducts: [{ ...product, usedDays: undefined }] } };
+  assert.equal(buildChase(noUsage, { evidence: { passRules: [rule] } }).chase.passMatches[1].status, 'check');
+});
+
+test('Chase leaves daily wind gaps on check and blocks a verified closure', () => {
+  const point = { lat: 40, lon: -111, elevM: 2000 };
+  const sector = chaseFact('sector', { name: 'Fixture sector', aspect: 270,
+    exposure: { point, directions: [270], gustKph: 45 } });
+  const dailyWind = [
+    { date: '2027-01-15', windKph: 30, gustKph: 50, windDir: 270, point },
+    { date: '2027-01-16', windKph: 30, gustKph: null, windDir: 270, point },
+  ];
+  const open = buildChase(chaseFly, { dailyWind, evidence: { sectors: [sector] } });
+  assert.deepEqual(open.chase.terrainCalls.map(({ status }) => status), ['wind-exposure', 'check']);
+  assert.equal(open.chase.terrainCalls[1].dailyWind, undefined);
+  const road = chaseFact('road-closure', { scope: 'road', closed: true });
+  const closed = buildChase(chaseFly, { dailyWind, evidence: { sectors: [sector], closures: [road] } });
+  assert.ok(closed.chase.terrainCalls.every(({ blocked }) => blocked));
+  assert.equal(closed.chase.flightWindows[0].actions.length, 0);
+  assert.deepEqual(closed.travel.legs, []);
+  assert.equal(closed.dates.holdDate, undefined);
+});
+
+test('Chase requires winter route evidence for lodging fit and keeps resort-direct checks', () => {
+  const noRoute = chaseFact('listing', { property: 'Example lodge', base: 'Example base', style: 'walk-to-lift' });
+  const plan = buildChase(chaseFly, { evidence: { lodgingAccess: [noRoute] } });
+  assert.equal(plan.chase.lodgingFit.status, 'check');
+  assert.deepEqual(plan.chase.lodgingFit.fits, []);
+  assert.ok(!plan.why.some((reason) => reason.includes('lodging')));
+  assert.equal(plan.lodging.directLink?.compensated, false);
 });

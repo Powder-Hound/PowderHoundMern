@@ -54,6 +54,18 @@ function publicContext(row, alertRef, now) {
   };
 }
 
+function normalizedDays(forecastDays, start, end) {
+  // Snapshot rows use metric units and already carry resort-local target dates.
+  return forecastDays.filter(({ targetDate }) => isIsoDate(targetDate) && targetDate >= start && targetDate <= end)
+    .sort((a, b) => a.targetDate.localeCompare(b.targetDate))
+    .map((day) => [
+      day.targetDate, ...forecastFields.map((field) => number(day[field])),
+      [...new Set(Array.isArray(day.precipType) ? day.precipType.filter((value) => typeof value === 'string') : [])].sort(),
+      typeof day.conditions === 'string' ? day.conditions.trim() : null,
+      number(day.point?.lat), number(day.point?.lon), number(day.point?.elevM),
+    ]);
+}
+
 export function projectStormContext(record, {
   resortSlug, forecastIssuedAt, forecastCheckedAt, forecastDays = [], now = Date.now,
 } = {}) {
@@ -68,15 +80,7 @@ export function projectStormContext(record, {
     return null;
   }
 
-  // Snapshot rows use metric units and already carry resort-local target dates.
-  const days = forecastDays.filter(({ targetDate }) => isIsoDate(targetDate) && targetDate >= start && targetDate <= end)
-    .sort((a, b) => a.targetDate.localeCompare(b.targetDate))
-    .map((day) => [
-      day.targetDate, ...forecastFields.map((field) => number(day[field])),
-      [...new Set(Array.isArray(day.precipType) ? day.precipType.filter((value) => typeof value === 'string') : [])].sort(),
-      typeof day.conditions === 'string' ? day.conditions.trim() : null,
-      number(day.point?.lat), number(day.point?.lon), number(day.point?.elevM),
-    ]);
+  const days = normalizedDays(forecastDays, start, end);
 
   // Start anchors identity even when the forecast shifts the peak within the window.
   const stormKey = `${resortSlug}:${start}`;
@@ -101,12 +105,16 @@ export async function publishStormContext(record, opts, { store, now = Date.now,
   delete fields.freshness;
   const observedAt = new Date(context.forecastIssuedAt ?? context.forecastCheckedAt ?? time);
   const inserted = await store.upsert({
-    ...fields, refDigest: digest(alertRef), expiresAt: new Date(time + ttlMs), observedAt,
+    ...fields,
+    dailyWind: normalizedDays(opts.forecastDays ?? [], context.targetDates.start, context.targetDates.end)
+      .map(([date, , , , , , , windKph, gustKph, windDir, , , , lat, lon, elevM]) =>
+        ({ date, windKph, gustKph, windDir, point: { lat, lon, elevM } })),
+    refDigest: digest(alertRef), expiresAt: new Date(time + ttlMs), observedAt,
   });
   return inserted ? context : null;
 }
 
-export async function resolveStormContext(alertRef, { expectedRevision, resortSlug } = {}, { store, now = Date.now }) {
+export async function resolveStormContext(alertRef, { expectedRevision, resortSlug } = {}, { store, now = Date.now, includeDailyWind = false }) {
   const fallback = { status: 'fallback' };
   if (resortSlug !== undefined && !timezones.has(resortSlug)) return fallback;
   const time = Number(now());
@@ -138,5 +146,5 @@ export async function resolveStormContext(alertRef, { expectedRevision, resortSl
   const context = publicContext(row, alertRef ?? null, time);
   return expectedRevision && expectedRevision !== context.stormRevision
     ? { status: 'revised', context, refresh: true }
-    : { status: 'ok', context };
+    : { status: 'ok', context, ...(includeDailyWind && { dailyWind: row.dailyWind ?? [] }) };
 }

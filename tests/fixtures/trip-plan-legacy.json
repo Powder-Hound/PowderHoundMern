@@ -1,0 +1,791 @@
+{
+  "plan": {
+    "id": "46f8453cae220a7a07512521",
+    "resort": {
+      "slug": "snowbird",
+      "name": "Snowbird",
+      "state": "Utah",
+      "timezone": "America/Denver",
+      "sourceUrl": "https://www.snowbird.com/",
+      "airport": "SLC",
+      "season": "2026-27",
+      "catalogVersion": "2026-27.2",
+      "facts": {
+        "name": {
+          "value": "Snowbird",
+          "sourceUrl": "https://www.snowbird.com/",
+          "verifiedAt": "2026-12-04",
+          "verified": true
+        },
+        "state": {
+          "value": "UT",
+          "sourceUrl": "https://www.snowbird.com/",
+          "verifiedAt": "2026-12-04",
+          "verified": true
+        },
+        "timezone": {
+          "value": "America/Denver",
+          "sourceUrl": "https://www.snowbird.com/",
+          "verifiedAt": "2026-12-04",
+          "verified": true
+        },
+        "coordinates": {
+          "value": [
+            40.583,
+            -111.657
+          ],
+          "sourceUrl": "https://www.snowbird.com/",
+          "verifiedAt": null,
+          "verified": false
+        },
+        "road": {
+          "value": "UDOT Cottonwood Canyons",
+          "sourceUrl": "https://cottonwoodcanyons.udot.utah.gov/road-closures-uphill-restrictions/",
+          "verifiedAt": "2026-12-04",
+          "verified": true
+        },
+        "avalanche": {
+          "value": "Utah Avalanche Center",
+          "sourceUrl": "https://utahavalanchecenter.org/forecast",
+          "verifiedAt": "2026-12-04",
+          "verified": true
+        },
+        "transit": {
+          "value": "UTA ski bus",
+          "sourceUrl": "https://www.rideuta.com/Rider-Info/Ski-Service",
+          "verifiedAt": "2026-12-04",
+          "verified": true
+        },
+        "airport": {
+          "value": "SLC",
+          "sourceUrl": "https://www.snowbird.com/the-mountain/visitors-guide/getting-here/driving-tips/",
+          "verifiedAt": "2026-12-04",
+          "verified": true
+        },
+        "airportTravel": {
+          "value": "Snowbird airport directions",
+          "sourceUrl": "https://www.snowbird.com/the-mountain/visitors-guide/getting-here/driving-tips/",
+          "verifiedAt": "2026-12-04",
+          "verified": true
+        },
+        "liftStatus": {
+          "value": "Snowbird lift and trail report",
+          "sourceUrl": "https://www.snowbird.com/the-mountain/mountain-report/lift-trail-report/",
+          "verifiedAt": "2026-12-04",
+          "verified": true
+        },
+        "lodgingPage": {
+          "value": "The Cliff Lodge",
+          "sourceUrl": "https://www.snowbird.com/lodging-amenities/lodging/cliff-lodge/",
+          "verifiedAt": "2026-12-04",
+          "verified": true
+        },
+        "lessons": {
+          "value": "Snowbird mountain school",
+          "sourceUrl": "https://www.snowbird.com/guiding-lessons/programs/",
+          "verifiedAt": "2026-12-04",
+          "verified": true
+        },
+        "rentals": {
+          "value": "Snowbird rentals",
+          "sourceUrl": "https://www.snowbird.com/dining-shopping/rentals-shopping/ski-snowboard-rentals/",
+          "verifiedAt": "2026-12-04",
+          "verified": true
+        },
+        "trailMap": {
+          "value": "Snowbird trail map",
+          "sourceUrl": "https://www.snowbird.com/the-mountain/maps/winter-trail-map/",
+          "verifiedAt": "2026-12-04",
+          "verified": true
+        },
+        "snowboard": {
+          "value": null,
+          "sourceUrl": "https://www.snowbird.com/",
+          "verifiedAt": null,
+          "verified": false
+        },
+        "lessonBands": {
+          "value": null,
+          "sourceUrl": "https://www.snowbird.com/guiding-lessons/programs/",
+          "verifiedAt": null,
+          "verified": false
+        },
+        "terrain": {
+          "value": null,
+          "sourceUrl": "https://www.snowbird.com/",
+          "verifiedAt": null,
+          "verified": false
+        },
+        "lodgingStyles": {
+          "value": [
+            "walk-to-lift"
+          ],
+          "sourceUrl": "https://www.snowbird.com/lodging-amenities/lodging/cliff-lodge/",
+          "verifiedAt": "2026-12-04",
+          "verified": true
+        },
+        "dining": {
+          "value": "Creekside Café & Grill",
+          "sourceUrl": "https://www.snowbird.com/dining-shopping/dining/dining-overview/creekside-cafe-grill/",
+          "verifiedAt": "2026-12-04",
+          "verified": true
+        },
+        "operatingDates": {
+          "value": null,
+          "sourceUrl": "https://www.snowbird.com/",
+          "verifiedAt": null,
+          "verified": false
+        },
+        "guide": {
+          "value": "Snowbird Mountain Guides",
+          "sourceUrl": "https://www.snowbird.com/guiding-lessons/snowbird-mountain-guides/about/",
+          "verifiedAt": "2026-12-04",
+          "verified": true
+        },
+        "cat": {
+          "value": "Snowbird snowcat skiing",
+          "sourceUrl": "https://www.snowbird.com/guiding-lessons/programs/snowcat-skiing/",
+          "verifiedAt": "2026-12-04",
+          "verified": true
+        },
+        "heli": {
+          "value": "Powderbird helicopter skiing",
+          "sourceUrl": "https://www.snowbird.com/guiding-lessons/powderbird-helicopter-skiing/faq/",
+          "verifiedAt": "2026-12-04",
+          "verified": true
+        }
+      },
+      "passes": {
+        "epic": {
+          "value": null,
+          "sourceUrl": "https://www.epicpass.com/info/peak-restricted-dates.aspx",
+          "verifiedAt": null,
+          "verified": false
+        },
+        "ikon": {
+          "value": true,
+          "sourceUrl": "https://www.ikonpass.com/en/opening-closing-dates/",
+          "verifiedAt": "2026-12-04",
+          "verified": true
+        },
+        "mountain-collective": {
+          "value": true,
+          "sourceUrl": "https://mountaincollective.com/",
+          "verifiedAt": "2026-12-04",
+          "verified": true
+        },
+        "indy": {
+          "value": null,
+          "sourceUrl": "https://www.indyskipass.com/our-resorts",
+          "verifiedAt": null,
+          "verified": false
+        }
+      }
+    },
+    "alternatives": [
+      {
+        "slug": "alta",
+        "name": "Alta",
+        "state": "Utah",
+        "timezone": "America/Denver",
+        "sourceUrl": "https://www.alta.com/",
+        "airport": "SLC",
+        "season": "2026-27",
+        "catalogVersion": "2026-27.2",
+        "facts": {
+          "name": {
+            "value": "Alta",
+            "sourceUrl": "https://www.alta.com/",
+            "verifiedAt": "2026-12-04",
+            "verified": true
+          },
+          "state": {
+            "value": "UT",
+            "sourceUrl": "https://www.alta.com/",
+            "verifiedAt": "2026-12-04",
+            "verified": true
+          },
+          "timezone": {
+            "value": "America/Denver",
+            "sourceUrl": "https://www.alta.com/",
+            "verifiedAt": "2026-12-04",
+            "verified": true
+          },
+          "coordinates": {
+            "value": [
+              40.588,
+              -111.638
+            ],
+            "sourceUrl": "https://www.alta.com/",
+            "verifiedAt": null,
+            "verified": false
+          },
+          "road": {
+            "value": "UDOT Cottonwood Canyons",
+            "sourceUrl": "https://cottonwoodcanyons.udot.utah.gov/road-closures-uphill-restrictions/",
+            "verifiedAt": "2026-12-04",
+            "verified": true
+          },
+          "avalanche": {
+            "value": "Utah Avalanche Center",
+            "sourceUrl": "https://utahavalanchecenter.org/forecast",
+            "verifiedAt": "2026-12-04",
+            "verified": true
+          },
+          "transit": {
+            "value": "UTA ski bus",
+            "sourceUrl": "https://www.rideuta.com/Rider-Info/Ski-Service",
+            "verifiedAt": "2026-12-04",
+            "verified": true
+          },
+          "airport": {
+            "value": "SLC",
+            "sourceUrl": "https://www.alta.com/getting-here/slc-airport-to-alta",
+            "verifiedAt": "2026-12-04",
+            "verified": true
+          },
+          "airportTravel": {
+            "value": "Alta airport directions",
+            "sourceUrl": "https://www.alta.com/getting-here/slc-airport-to-alta",
+            "verifiedAt": "2026-12-04",
+            "verified": true
+          },
+          "liftStatus": {
+            "value": "Alta lift and terrain status",
+            "sourceUrl": "https://www.alta.com/lift-terrain-status?lv=true",
+            "verifiedAt": "2026-12-04",
+            "verified": true
+          },
+          "lessons": {
+            "value": "Alta ski school",
+            "sourceUrl": "https://www.alta.com/ski-school/kids-first-time-ski-adventures",
+            "verifiedAt": "2026-12-04",
+            "verified": true
+          },
+          "rentals": {
+            "value": "Alta rentals",
+            "sourceUrl": "https://www.alta.com/rentals-and-retail",
+            "verifiedAt": "2026-12-04",
+            "verified": true
+          },
+          "trailMap": {
+            "value": "Alta ski terrain",
+            "sourceUrl": "https://www.alta.com/getting-here/navigating-two-base-areas",
+            "verifiedAt": "2026-12-04",
+            "verified": true
+          },
+          "snowboard": {
+            "value": false,
+            "sourceUrl": "https://www.alta.com/mountain-policy",
+            "verifiedAt": "2026-12-04",
+            "verified": true
+          },
+          "lessonBands": {
+            "value": null,
+            "sourceUrl": "https://www.alta.com/ski-school/kids-first-time-ski-adventures",
+            "verifiedAt": null,
+            "verified": false
+          },
+          "terrain": {
+            "value": [
+              "beginner",
+              "intermediate",
+              "expert"
+            ],
+            "sourceUrl": "https://www.alta.com/about",
+            "verifiedAt": "2026-12-04",
+            "verified": true
+          },
+          "lodgingStyles": {
+            "value": null,
+            "sourceUrl": "https://www.alta.com/",
+            "verifiedAt": null,
+            "verified": false
+          },
+          "dining": {
+            "value": null,
+            "sourceUrl": "https://www.alta.com/",
+            "verifiedAt": null,
+            "verified": false
+          },
+          "operatingDates": {
+            "value": null,
+            "sourceUrl": "https://www.alta.com/",
+            "verifiedAt": null,
+            "verified": false
+          }
+        },
+        "passes": {
+          "epic": {
+            "value": null,
+            "sourceUrl": "https://www.epicpass.com/info/peak-restricted-dates.aspx",
+            "verifiedAt": null,
+            "verified": false
+          },
+          "ikon": {
+            "value": true,
+            "sourceUrl": "https://www.ikonpass.com/en/opening-closing-dates/",
+            "verifiedAt": "2026-12-04",
+            "verified": true
+          },
+          "mountain-collective": {
+            "value": true,
+            "sourceUrl": "https://mountaincollective.com/",
+            "verifiedAt": "2026-12-04",
+            "verified": true
+          },
+          "indy": {
+            "value": null,
+            "sourceUrl": "https://www.indyskipass.com/our-resorts",
+            "verifiedAt": null,
+            "verified": false
+          }
+        },
+        "reason": "Ikon lists Alta."
+      },
+      {
+        "slug": "jackson-hole",
+        "name": "Jackson Hole",
+        "state": "Wyoming",
+        "timezone": "America/Denver",
+        "sourceUrl": "https://www.jacksonhole.com/",
+        "airport": "JAC",
+        "season": "2026-27",
+        "catalogVersion": "2026-27.2",
+        "facts": {
+          "name": {
+            "value": "Jackson Hole",
+            "sourceUrl": "https://www.jacksonhole.com/",
+            "verifiedAt": "2026-12-04",
+            "verified": true
+          },
+          "state": {
+            "value": "WY",
+            "sourceUrl": "https://www.jacksonhole.com/",
+            "verifiedAt": "2026-12-04",
+            "verified": true
+          },
+          "timezone": {
+            "value": "America/Denver",
+            "sourceUrl": "https://www.jacksonhole.com/",
+            "verifiedAt": "2026-12-04",
+            "verified": true
+          },
+          "coordinates": {
+            "value": [
+              43.587,
+              -110.827
+            ],
+            "sourceUrl": "https://www.jacksonhole.com/",
+            "verifiedAt": null,
+            "verified": false
+          },
+          "road": {
+            "value": "Wyoming 511",
+            "sourceUrl": "https://map.wyoroad.info/",
+            "verifiedAt": "2026-12-04",
+            "verified": true
+          },
+          "avalanche": {
+            "value": "Bridger-Teton Avalanche Center",
+            "sourceUrl": "https://bridgertetonavalanchecenter.org/",
+            "verifiedAt": "2026-12-04",
+            "verified": true
+          },
+          "transit": {
+            "value": "START bus",
+            "sourceUrl": "https://www.jacksonwy.gov/404/Maps-Schedules",
+            "verifiedAt": "2026-12-04",
+            "verified": true
+          },
+          "airport": {
+            "value": "JAC",
+            "sourceUrl": "https://www.jacksonhole.com/by-air",
+            "verifiedAt": "2026-12-04",
+            "verified": true
+          },
+          "airportTravel": {
+            "value": "Jackson Hole airport directions",
+            "sourceUrl": "https://www.jacksonhole.com/by-air",
+            "verifiedAt": "2026-12-04",
+            "verified": true
+          },
+          "liftStatus": {
+            "value": "Jackson Hole mountain report",
+            "sourceUrl": "https://cams.jacksonhole.com/mountain-report",
+            "verifiedAt": "2026-12-04",
+            "verified": true
+          },
+          "lodgingPage": {
+            "value": "Jackson Hole slopeside lodging",
+            "sourceUrl": "https://www.jacksonhole.com/lodging/slopeside-lodging",
+            "verifiedAt": "2026-12-04",
+            "verified": true
+          },
+          "lessons": {
+            "value": "Jackson Hole mountain sports school",
+            "sourceUrl": "https://www.jacksonhole.com/mss-meeting-locations",
+            "verifiedAt": "2026-12-04",
+            "verified": true
+          },
+          "rentals": {
+            "value": "Jackson Hole rentals",
+            "sourceUrl": "https://www.jacksonhole.com/ski-and-snowboard-rentals",
+            "verifiedAt": "2026-12-04",
+            "verified": true
+          },
+          "trailMap": {
+            "value": "Jackson Hole trail maps",
+            "sourceUrl": "https://www.jacksonhole.com/maps",
+            "verifiedAt": "2026-12-04",
+            "verified": true
+          },
+          "snowboard": {
+            "value": null,
+            "sourceUrl": "https://www.jacksonhole.com/",
+            "verifiedAt": null,
+            "verified": false
+          },
+          "lessonBands": {
+            "value": null,
+            "sourceUrl": "https://www.jacksonhole.com/mss-meeting-locations",
+            "verifiedAt": null,
+            "verified": false
+          },
+          "terrain": {
+            "value": null,
+            "sourceUrl": "https://www.jacksonhole.com/",
+            "verifiedAt": null,
+            "verified": false
+          },
+          "lodgingStyles": {
+            "value": [
+              "walk-to-lift"
+            ],
+            "sourceUrl": "https://www.jacksonhole.com/lodging/slopeside-lodging",
+            "verifiedAt": "2026-12-04",
+            "verified": true
+          },
+          "dining": {
+            "value": null,
+            "sourceUrl": "https://www.jacksonhole.com/",
+            "verifiedAt": null,
+            "verified": false
+          },
+          "operatingDates": {
+            "value": null,
+            "sourceUrl": "https://www.jacksonhole.com/",
+            "verifiedAt": null,
+            "verified": false
+          },
+          "guide": {
+            "value": "Jackson Hole backcountry guides",
+            "sourceUrl": "https://www.jacksonhole.com/mountain-sports-school/backcountry",
+            "verifiedAt": "2026-12-04",
+            "verified": true
+          },
+          "cat": {
+            "value": "Wyo Cat Skiing",
+            "sourceUrl": "https://wyocatskiing.com/",
+            "verifiedAt": "2026-12-04",
+            "verified": true
+          }
+        },
+        "passes": {
+          "epic": {
+            "value": null,
+            "sourceUrl": "https://www.epicpass.com/info/peak-restricted-dates.aspx",
+            "verifiedAt": null,
+            "verified": false
+          },
+          "ikon": {
+            "value": true,
+            "sourceUrl": "https://www.ikonpass.com/en/opening-closing-dates/",
+            "verifiedAt": "2026-12-04",
+            "verified": true
+          },
+          "mountain-collective": {
+            "value": true,
+            "sourceUrl": "https://mountaincollective.com/",
+            "verifiedAt": "2026-12-04",
+            "verified": true
+          },
+          "indy": {
+            "value": null,
+            "sourceUrl": "https://www.indyskipass.com/our-resorts",
+            "verifiedAt": null,
+            "verified": false
+          }
+        },
+        "reason": "Ikon lists Jackson Hole."
+      }
+    ],
+    "why": [
+      "The resort lists SLC for arrivals.",
+      "Snowbird lists walk-to-lift lodging."
+    ],
+    "passFit": {
+      "status": "limited",
+      "label": "Ikon lists Snowbird",
+      "note": "Check your pass product, days left, blackout dates and reservations.",
+      "sourceUrl": "https://www.ikonpass.com/en/opening-closing-dates/"
+    },
+    "dates": {
+      "start": "2027-01-14",
+      "end": "2027-01-17",
+      "powderDay": "2027-01-15",
+      "holdDate": "2027-01-15"
+    },
+    "days": [
+      {
+        "date": "2027-01-14",
+        "title": "Travel day",
+        "notes": [
+          "Confirm your transfer pickup time.",
+          "Arrange lodging before you leave."
+        ],
+        "links": [
+          {
+            "label": "Snowbird airport directions",
+            "url": "https://www.snowbird.com/the-mountain/visitors-guide/getting-here/driving-tips/",
+            "kind": "transit",
+            "compensated": false,
+            "sourceUrl": "https://www.snowbird.com/the-mountain/visitors-guide/getting-here/driving-tips/"
+          },
+          {
+            "label": "UDOT Cottonwood Canyons",
+            "url": "https://cottonwoodcanyons.udot.utah.gov/road-closures-uphill-restrictions/",
+            "kind": "road",
+            "compensated": false,
+            "sourceUrl": "https://cottonwoodcanyons.udot.utah.gov/road-closures-uphill-restrictions/"
+          },
+          {
+            "label": "Snowbird lift and trail report",
+            "url": "https://www.snowbird.com/the-mountain/mountain-report/lift-trail-report/",
+            "kind": "resort",
+            "compensated": false,
+            "sourceUrl": "https://www.snowbird.com/the-mountain/mountain-report/lift-trail-report/"
+          },
+          {
+            "label": "UTA ski bus",
+            "url": "https://www.rideuta.com/Rider-Info/Ski-Service",
+            "kind": "transit",
+            "compensated": false,
+            "sourceUrl": "https://www.rideuta.com/Rider-Info/Ski-Service"
+          },
+          {
+            "label": "Snowbird rentals",
+            "url": "https://www.snowbird.com/dining-shopping/rentals-shopping/ski-snowboard-rentals/",
+            "kind": "resort",
+            "compensated": false,
+            "sourceUrl": "https://www.snowbird.com/dining-shopping/rentals-shopping/ski-snowboard-rentals/"
+          },
+          {
+            "label": "The Cliff Lodge",
+            "url": "https://www.snowbird.com/lodging-amenities/lodging/cliff-lodge/",
+            "kind": "resort",
+            "compensated": false,
+            "sourceUrl": "https://www.snowbird.com/lodging-amenities/lodging/cliff-lodge/"
+          }
+        ]
+      },
+      {
+        "date": "2027-01-15",
+        "title": "Ski Snowbird",
+        "notes": [
+          "Check the forecast before committing"
+        ],
+        "links": [
+          {
+            "label": "Snowbird lift and trail report",
+            "url": "https://www.snowbird.com/the-mountain/mountain-report/lift-trail-report/",
+            "kind": "resort",
+            "compensated": false,
+            "sourceUrl": "https://www.snowbird.com/the-mountain/mountain-report/lift-trail-report/"
+          },
+          {
+            "label": "UTA ski bus",
+            "url": "https://www.rideuta.com/Rider-Info/Ski-Service",
+            "kind": "transit",
+            "compensated": false,
+            "sourceUrl": "https://www.rideuta.com/Rider-Info/Ski-Service"
+          }
+        ]
+      },
+      {
+        "date": "2027-01-16",
+        "title": "Ski Snowbird",
+        "notes": [],
+        "links": [
+          {
+            "label": "Snowbird lift and trail report",
+            "url": "https://www.snowbird.com/the-mountain/mountain-report/lift-trail-report/",
+            "kind": "resort",
+            "compensated": false,
+            "sourceUrl": "https://www.snowbird.com/the-mountain/mountain-report/lift-trail-report/"
+          },
+          {
+            "label": "UTA ski bus",
+            "url": "https://www.rideuta.com/Rider-Info/Ski-Service",
+            "kind": "transit",
+            "compensated": false,
+            "sourceUrl": "https://www.rideuta.com/Rider-Info/Ski-Service"
+          }
+        ]
+      },
+      {
+        "date": "2027-01-17",
+        "title": "Head home",
+        "notes": [],
+        "links": [
+          {
+            "label": "Snowbird airport directions",
+            "url": "https://www.snowbird.com/the-mountain/visitors-guide/getting-here/driving-tips/",
+            "kind": "transit",
+            "compensated": false,
+            "sourceUrl": "https://www.snowbird.com/the-mountain/visitors-guide/getting-here/driving-tips/"
+          },
+          {
+            "label": "UDOT Cottonwood Canyons",
+            "url": "https://cottonwoodcanyons.udot.utah.gov/road-closures-uphill-restrictions/",
+            "kind": "road",
+            "compensated": false,
+            "sourceUrl": "https://cottonwoodcanyons.udot.utah.gov/road-closures-uphill-restrictions/"
+          }
+        ]
+      }
+    ],
+    "travel": {
+      "mode": "fly",
+      "links": [
+        {
+          "label": "UDOT Cottonwood Canyons",
+          "url": "https://cottonwoodcanyons.udot.utah.gov/road-closures-uphill-restrictions/",
+          "kind": "road",
+          "compensated": false,
+          "sourceUrl": "https://cottonwoodcanyons.udot.utah.gov/road-closures-uphill-restrictions/"
+        },
+        {
+          "label": "UTA ski bus",
+          "url": "https://www.rideuta.com/Rider-Info/Ski-Service",
+          "kind": "transit",
+          "compensated": false,
+          "sourceUrl": "https://www.rideuta.com/Rider-Info/Ski-Service"
+        },
+        {
+          "label": "Google Flights",
+          "url": "https://www.google.com/travel/flights?q=Flights+from+JFK+to+SLC+departing+2027-01-14+returning+2027-01-17",
+          "kind": "flight",
+          "compensated": false,
+          "sourceUrl": "https://www.google.com/travel/flights?q=Flights+from+JFK+to+SLC+departing+2027-01-14+returning+2027-01-17",
+          "commissionNote": "No commission"
+        },
+        {
+          "label": "Kiwi.com",
+          "url": "https://www.kiwi.com/en/search/results/jfk/slc/2027-01-14/2027-01-17",
+          "kind": "flight",
+          "compensated": false,
+          "sourceUrl": "https://www.kiwi.com/en/search/results/jfk/slc/2027-01-14/2027-01-17",
+          "commissionNote": "No commission"
+        }
+      ],
+      "legs": [
+        {
+          "mode": "fly",
+          "from": "JFK",
+          "to": "SLC",
+          "date": "2027-01-14",
+          "note": "Outbound flight"
+        },
+        {
+          "mode": "transfer",
+          "from": "SLC",
+          "to": "Snowbird",
+          "date": "2027-01-14",
+          "note": "Airport transfer"
+        },
+        {
+          "mode": "transfer",
+          "from": "Snowbird",
+          "to": "SLC",
+          "date": "2027-01-17",
+          "note": "Return transfer"
+        },
+        {
+          "mode": "fly",
+          "from": "SLC",
+          "to": "JFK",
+          "date": "2027-01-17",
+          "note": "Return flight"
+        }
+      ]
+    },
+    "lodging": {
+      "style": "walk-to-lift",
+      "placeholder": true,
+      "staySearchAvailable": true,
+      "label": "Lodging link pending",
+      "directLink": {
+        "label": "The Cliff Lodge",
+        "url": "https://www.snowbird.com/lodging-amenities/lodging/cliff-lodge/",
+        "kind": "resort",
+        "compensated": false,
+        "sourceUrl": "https://www.snowbird.com/lodging-amenities/lodging/cliff-lodge/"
+      }
+    },
+    "onMountain": {
+      "tickets": [
+        {
+          "label": "Resort lift tickets",
+          "url": "https://www.snowbird.com/",
+          "kind": "resort",
+          "compensated": false,
+          "sourceUrl": "https://www.snowbird.com/"
+        }
+      ],
+      "lessons": [],
+      "rentals": [
+        {
+          "label": "Snowbird rentals",
+          "url": "https://www.snowbird.com/dining-shopping/rentals-shopping/ski-snowboard-rentals/",
+          "kind": "resort",
+          "compensated": false,
+          "sourceUrl": "https://www.snowbird.com/dining-shopping/rentals-shopping/ski-snowboard-rentals/"
+        }
+      ],
+      "guides": []
+    },
+    "apres": [],
+    "checks": [
+      {
+        "label": "Check road closures and traction rules",
+        "sourceUrl": "https://cottonwoodcanyons.udot.utah.gov/road-closures-uphill-restrictions/"
+      },
+      {
+        "label": "Check lift and terrain openings",
+        "sourceUrl": "https://www.snowbird.com/the-mountain/mountain-report/lift-trail-report/"
+      },
+      {
+        "label": "Check terrain and snowboard access for your group",
+        "sourceUrl": "https://www.snowbird.com/the-mountain/maps/winter-trail-map/"
+      },
+      {
+        "label": "Check rental sizes and pickup hours",
+        "sourceUrl": "https://www.snowbird.com/dining-shopping/rentals-shopping/ski-snowboard-rentals/"
+      },
+      {
+        "label": "Check the forecast before committing",
+        "sourceUrl": "https://www.snowbird.com/"
+      },
+      {
+        "label": "Check flight times, ski baggage and ground transfers",
+        "sourceUrl": "https://www.snowbird.com/the-mountain/visitors-guide/getting-here/driving-tips/"
+      }
+    ],
+    "disclosures": [
+      "Check prices for your dates and group."
+    ],
+    "generatedAt": "2026-12-03T00:00:00.000Z",
+    "fixture": true
+  }
+}

@@ -46,3 +46,14 @@ export const copy = {
   closedResort: 'Resort closed for the selected dates. Change your dates.',
   operatorUnknown: 'Check activity options with the resort',
 };
+
+export const chaseCopy = {
+  flight: 'Check flight times, fares, seats, baggage fees and ground transfers.',
+  airport: 'Check your home airport and the resort gateway.',
+  forecast: 'Check the latest forecast and resort operations.',
+  terrain: 'Check lift and terrain status for this date.',
+  wind: 'Check wind exposure with the resort before choosing this sector.',
+  closure: 'A verified closure affects this choice.',
+  lodging: 'Check winter access, occupancy, availability, total price, fees and cancellation terms.',
+  pass: 'Check pass access.',
+};

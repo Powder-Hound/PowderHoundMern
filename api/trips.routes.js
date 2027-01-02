@@ -1,13 +1,14 @@
 import express from 'express';
 import { body, checkExact, header, matchedData, validationResult } from 'express-validator';
 import { catalog, resortSummary, passSources } from '../data/trips/resorts.v1.js';
-import { preferences } from '../data/trips/rules.v1.js';
+import { chaseRules, preferences } from '../data/trips/rules.v1.js';
 import { clientIp } from '../utils/clientIp.js';
 import { createMemoryStore } from '../utils/otpRateLimit.js';
 import { assertNoLiveDuffelToken, isSyntheticGuest, MockDuffelStaysAdapter,
   StayError, TestDuffelStaysAdapter } from '../services/trips/duffel.js';
 import { publicLodgingLinks } from '../services/trips/lodging.js';
 import { readLodgingRows } from '../models/tripLodgingLink.model.js';
+import { buildChasePlan } from '../services/trips/chase/plan.js';
 import { planTrip } from '../services/trips/planner.js';
 import { chaseStormStore } from '../models/chaseStorm.model.js';
 import { ALERT_REF_PATTERN, STORM_REVISION_PATTERN, resolveStormContext } from '../services/trips/chase/stormContext.js';
@@ -44,6 +45,29 @@ const planRules = [
   oneOf('lodgingStyle', preferences.lodging).optional(),
   body('wants').optional().isArray({ max: preferences.wants.length }),
   oneOf('wants.*', preferences.wants),
+];
+
+const chaseKeys = ['schemaVersion', 'alertRef', 'expectedRevision', 'passProducts'];
+const productKeys = ['slot', 'family', 'variant', 'season', 'usedDays', 'resortUsedDays', 'reservation'];
+const onlyKeys = (value, keys) => Object.keys(value).every((key) => keys.includes(key));
+const chasePlanRules = [
+  body('chase').optional().isObject({ strict: true }).bail().custom((value) => onlyKeys(value, chaseKeys)),
+  integer('chase.schemaVersion', 1, 1),
+  shortString('chase.alertRef', 64).bail().matches(ALERT_REF_PATTERN),
+  shortString('chase.expectedRevision', 64).optional().bail().matches(STORM_REVISION_PATTERN),
+  body('chase.passProducts').optional().isArray({ max: chaseRules.maxPassProducts }).bail().custom((products) => {
+    const keys = products.map((item) => JSON.stringify([item?.slot, item?.family, item?.variant, item?.season]));
+    return new Set(keys).size === keys.length;
+  }),
+  body('chase.passProducts.*').if(body('chase.passProducts').isArray()).isObject({ strict: true }).bail().custom((value) => onlyKeys(value, productKeys)),
+  body('chase.passProducts.*.slot').if(body('chase.passProducts').isArray()).custom((slot, { req }) =>
+    Number.isInteger(slot) && slot >= 0 && slot < req.body.party?.length),
+  body('chase.passProducts.*.family').if(body('chase.passProducts').isArray()).isString().bail().isIn(Object.keys(passSources)),
+  body('chase.passProducts.*.variant').if(body('chase.passProducts').isArray()).isString().bail().matches(/^[a-z0-9][a-z0-9-]{0,47}$/),
+  body('chase.passProducts.*.season').if(body('chase.passProducts').isArray()).isString().bail().matches(/^\d{4}-\d{2}$/),
+  integer('chase.passProducts.*.usedDays', 0, 366).optional(),
+  integer('chase.passProducts.*.resortUsedDays', 0, 366).optional(),
+  oneOf('chase.passProducts.*.reservation', chaseRules.reservationStates).optional(),
 ];
 
 const chaseContextRules = checkExact([
@@ -141,14 +165,36 @@ export function mountTripPlanner(app, env, { now = Date.now, loadLodging = readL
   });
   router.get('/resorts', (_req, res) => res.json({ resorts: catalog.map(resortSummary) }));
   router.get('/lodging-links', validated([], async (_req, res) => res.json({ links: publicLodgingLinks(await getRows(), live) })));
-  router.post('/plan', validated(planRules, async (req, res) => res.json({
+  const chaseEnabled = env.CHASE_ENGINE_ENABLED === 'true';
+  router.post('/plan', (req, _res, next) => {
+    return Object.hasOwn(req.body ?? {}, 'chase') ? next('route') : next();
+  }, validated(planRules, async (req, res) => res.json({
     plan: planTrip(planInput(req), {
       generatedAt: new Date(now()).toISOString(), lodgingLinks: await getRows(), lodgingLinksLive: live,
       staySearchAvailable: mode === 'mock',
     }),
   })));
+  router.post('/plan', (_req, res, next) => {
+    if (!chaseEnabled) return res.status(404).json({ error: 'chase_unavailable' });
+    return next();
+  }, validated([...planRules, ...chasePlanRules], async (req, res) => {
+    const input = planInput(req);
+    const time = now();
+    const generatedAt = new Date(time).toISOString();
+    const { alertRef, expectedRevision } = input.chase;
+    const result = await resolveStormContext(alertRef, { expectedRevision, resortSlug: input.resortSlug }, {
+      store: stormStore, now: () => time, includeDailyWind: true,
+    });
+    if (result.status === 'revised') {
+      return res.status(409).json({ error: 'storm_revised', chase: {
+        stormRevision: result.context.stormRevision, refresh: '/api/trips/chase/context',
+      } });
+    }
+    if (result.status !== 'ok') return res.status(404).json({ error: 'chase_unavailable' });
+    return res.json({ plan: buildChasePlan(input, result.context, { generatedAt, dailyWind: result.dailyWind }) });
+  }));
 
-  if (env.CHASE_ENGINE_ENABLED === 'true') {
+  if (chaseEnabled) {
     router.post('/chase/context', validated([chaseContextRules], async (req, res) => {
       if (!req.body || Array.isArray(req.body) || typeof req.body !== 'object') {
         return res.status(400).json({ error: 'invalid_input', fields: ['body'] });
