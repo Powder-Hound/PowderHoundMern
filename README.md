@@ -65,7 +65,7 @@ It reads `MONGODB_URI`, updates the raw `users` collection, and logs how many us
 node scripts/seedJapanResorts.js
 ```
 
-`--write` performs the upserts. Do not run it against production until that write is approved.
+Japan catalog rows include a mid-mountain `forecastPoint`. `--write` performs the upserts, including that point. Do not run it against production until that write is approved.
 
 ```
 node scripts/seedJapanResorts.js --write
@@ -73,7 +73,7 @@ node scripts/seedJapanResorts.js --write
 
 ## Mid-mountain forecast points
 
-Forty resorts store an optional `forecastPoint` (`lat`, `lon`, `elevationFt`, `label`, `source`). Daily Visual Crossing ingest uses that coordinate when lat and lon are set, and otherwise keeps querying `Latitude`/`Longitude`. Base coordinates are not moved.
+Most resorts store an optional `forecastPoint` (`lat`, `lon`, `elevationFt`, `label`, `source`) at a mid-mountain lift point. Daily Visual Crossing ingest uses that coordinate when lat and lon are set, and otherwise keeps querying `Latitude`/`Longitude`. Base coordinates are not moved. Resorts left on the base point are listed in `docs/forecast-point-review.md`.
 
 Resort payloads used by the signed-in mountains page, `GET /api/resorts`, `GET /api/resorts/list`, and the public `GET /api/resorts/harvest` list include:
 

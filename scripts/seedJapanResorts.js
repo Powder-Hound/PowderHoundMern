@@ -72,6 +72,7 @@ export async function runJapanResortSeed({
           Indy: row.Indy,
           Country: row.Country,
           Image: row.Image,
+          ...(row.forecastPoint ? { forecastPoint: row.forecastPoint } : {}),
         },
       },
       { upsert: true }

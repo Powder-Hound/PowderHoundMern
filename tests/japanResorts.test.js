@@ -56,6 +56,11 @@ describe("Japan resort catalog", () => {
       assert.ok(row.Latitude > 24 && row.Latitude < 46.5);
       assert.ok(row.Longitude > 122 && row.Longitude < 146);
       assert.match(row.Website, /^https:\/\//);
+      assert.equal(row.forecastPoint.label, "mid-mountain");
+      assert.ok(row.forecastPoint.lat > 24 && row.forecastPoint.lat < 46.5);
+      assert.ok(row.forecastPoint.lon > 122 && row.forecastPoint.lon < 146);
+      assert.ok(Number.isFinite(row.forecastPoint.elevationFt));
+      assert.match(row.forecastPoint.source, /OpenStreetMap/);
     }
   });
 
